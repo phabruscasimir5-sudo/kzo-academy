@@ -22,11 +22,11 @@ const KZO = {
   supabaseKey: 'sb_publishable_QI7lcpa-3GwyIjDw_eCshg_MMahkv7m',
   paymentReviewMinutes: 20,
   contactEmail: '',
-  paymentMethods: [
-    { id:'moncash', name:'MonCash', enabled:false, info:'', holder:'KZO Academy', color:'#DC2626', desc:'Voye montan kou a sou MonCash.', icon:'📲' },
-    { id:'natcash', name:'NatCash', enabled:false, info:'', holder:'KZO Academy', color:'#2563EB', desc:'Voye montan kou a sou NatCash.', icon:'📲' },
-    { id:'wise', name:'Wise', enabled:false, info:'', holder:'', color:'#10B981', desc:'Voye montan kou a sou Wise.', icon:'💸' },
-    { id:'wu', name:'Western Union', enabled:false, info:'', holder:'', color:'#F59E0B', desc:'Voye montan kou a ak Western Union.', icon:'🌐' },
+ paymentMethods: [
+    { id:'moncash', name:'MonCash', enabled:true, info:'+509 3679 0708', holder:'Phabrus Casimir', color:'#E30613', desc:'Voye montan kou a sou MonCash epi voye prèv peman an.', icon:'🟥' },
+    { id:'natcash', name:'NatCash', enabled:true, info:'+509 4267 4199', holder:'Phabrus Casimir', color:'#0072CE', desc:'Voye montan kou a sou NatCash epi voye prèv peman an.', icon:'🟦' },
+    { id:'wise', name:'Wise', enabled:true, info:'phabruscasimir5@gmail.com', holder:'Phabrus Casimir', color:'#9FE870', desc:'Voye montan kou a sou Wise epi voye prèv peman an.', icon:'🟩' },
+    { id:'wu', name:'Western Union', enabled:true, info:'Phabrus Casimir', holder:'Phabrus Casimir', color:'#FFDD00', desc:'Voye montan kou a ak Western Union sou non Phabrus Casimir.', icon:'🟨' },
     { id:'card', name:'Kat labank', enabled:false, info:'', holder:'KZO Academy', color:'#4F46E5', desc:'Enfòmasyon pou peman ak kat.', icon:'💳' }
   ]
 };
@@ -1917,4 +1917,129 @@ window.addEventListener('offline', () => {
 })();
 window.addEventListener('hashchange', render);
 </script>
+<!-- ==================== KZO IMAGES + LOGO PATCH ==================== -->
+<script>
+(function(){
+  'use strict';
+
+  // ---------- 1) IMaj REFERANS POU CHAK KATEGORI KOU ----------
+  // Ou ka ranplase URL sa yo ak pwòp imaj ou pita.
+  var COURSE_IMAGES = {
+    'info':   'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80', // IT / repair
+    'prog':   'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80', // programming code
+    'photo':  'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&q=80', // photography
+    'video':  'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&q=80', // video editing
+    'biz':    'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&q=80', // business
+    'web':    'https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80'  // web design
+  };
+
+  // ---------- 2) LOGO SVG OFISYÈL POU PEMAN ----------
+  var PAY_LOGOS = {
+    moncash: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#E30613"/><path d="M13 33V17l5.5 8L24 17l5.5 8L35 17v16" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    natcash: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#0072CE"/><path d="M15 33V15l18 18V15" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    wu:      '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#FFDD00"/><text x="24" y="31.5" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="17" font-weight="900" fill="#0a0a0a">WU</text></svg>',
+    wise:    '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#9FE870"/><path d="M18 14h14l-7 10h8L20 34l3.5-9H16z" fill="#163300"/></svg>'
+  };
+
+  // ---------- 3) FONKSYON POU ENJEKTE IMaj NAN KAT KOU YO ----------
+  function patchCourseImages(){
+    // Chak kat kou gen class "ccard". Nou ajoute yon <img> andedan ".ccover" si pa gen youn.
+    document.querySelectorAll('.ccard').forEach(function(card){
+      if(card.dataset.imgPatched === '1') return;
+      var cover = card.querySelector('.ccover');
+      if(!cover) return;
+
+      // Detekte kategori a soti nan class oswa kontni
+      var cat = '';
+      var catEl = card.querySelector('.ccat');
+      if(catEl){
+        var txt = (catEl.textContent || '').toLowerCase();
+        if(txt.indexOf('informat') > -1 || txt.indexOf('it') > -1) cat = 'info';
+        else if(txt.indexOf('program') > -1 || txt.indexOf('dev') > -1) cat = 'prog';
+        else if(txt.indexOf('photo') > -1) cat = 'photo';
+        else if(txt.indexOf('video') > -1 || txt.indexOf('montage') > -1) cat = 'video';
+        else if(txt.indexOf('business') > -1 || txt.indexOf('biz') > -1) cat = 'biz';
+        else if(txt.indexOf('web') > -1 || txt.indexOf('site') > -1) cat = 'web';
+      }
+
+      // Si pa gen kategori, pran yon imaj jenerik
+      var imgUrl = COURSE_IMAGES[cat] || COURSE_IMAGES['prog'];
+
+      // Kreye imaj la
+      var img = document.createElement('img');
+      img.src = imgUrl;
+      img.alt = catEl ? catEl.textContent : 'Course';
+      img.loading = 'lazy';
+      img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0.88;transition:transform .6s,opacity .35s;';
+
+      // Mete l andedan .ccover (anba lòt eleman si genyen)
+      cover.insertBefore(img, cover.firstChild);
+
+      // Asire gen yon gradyan pou tèks li
+      if(!cover.querySelector('.ccover-grad')){
+        var grad = document.createElement('div');
+        grad.className = 'ccover-grad';
+        grad.style.cssText = 'position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,13,31,.75));z-index:2;pointer-events:none;';
+        cover.appendChild(grad);
+      }
+
+      card.dataset.imgPatched = '1';
+    });
+  }
+
+  // ---------- 4) AJOUTE PLIS ESPAS NAN KAT KOU YO ----------
+  function patchSpacing(){
+    document.querySelectorAll('.ccard .cbody').forEach(function(body){
+      if(body.dataset.spacePatched === '1') return;
+      body.style.padding = '24px 22px';
+      body.style.gap = '12px';
+      body.dataset.spacePatched = '1';
+    });
+    document.querySelectorAll('.ccard .ccover').forEach(function(cover){
+      if(cover.dataset.spacePatched === '1') return;
+      cover.style.marginBottom = '4px';
+      cover.dataset.spacePatched = '1';
+    });
+  }
+
+  // ---------- 5) RANPLASE EMOJI PEMAN AK LOGO SVG ----------
+  function patchPaymentLogos(){
+    // Kat peman yo gen class "pmcard" ak atribi data-m
+    document.querySelectorAll('.pmcard').forEach(function(card){
+      if(card.dataset.logoPatched === '1') return;
+      var mid = card.dataset.m;
+      if(!mid) return;
+      var logo = PAY_LOGOS[mid];
+      if(!logo) return;
+
+      // Ranplase kontni .pmi a ak logo SVG a
+      var pmi = card.querySelector('.pmi');
+      if(pmi){
+        pmi.innerHTML = logo;
+        pmi.style.width = '50px';
+        pmi.style.height = '50px';
+        pmi.style.display = 'grid';
+        pmi.style.placeItems = 'center';
+      }
+      card.dataset.logoPatched = '1';
+    });
+  }
+
+  // ---------- 6) OBSÈVÈ POU RE-AJISTE LÈ DOM CHANJE ----------
+  function tick(){
+    patchCourseImages();
+    patchSpacing();
+    patchPaymentLogos();
+  }
+
+  var obs = new MutationObserver(tick);
+  obs.observe(document.body, { childList: true, subtree: true });
+  tick();
+  setTimeout(tick, 400);
+  setTimeout(tick, 1200);
+
+  console.log('[KZO Patch] ✓ Imaj kou + espas + logo peman aktive');
+})();
+</script>
+<!-- ==================== FIN KZO IMAGES + LOGO PATCH ==================== -->
 </body>
