@@ -23,16 +23,16 @@ const KZO = {
   paymentReviewMinutes: 20,
   contactEmail: '',
  paymentMethods: [
-    { id:'moncash', name:'MonCash', enabled:true, info:'+509 3679 0708', holder:'Phabrus Casimir', color:'#E30613', desc:'Voye montan kou a sou MonCash epi voye prèv peman an.', icon:'🟥' },
-    { id:'natcash', name:'NatCash', enabled:true, info:'+509 4267 4199', holder:'Phabrus Casimir', color:'#0072CE', desc:'Voye montan kou a sou NatCash epi voye prèv peman an.', icon:'🟦' },
-    { id:'wise', name:'Wise', enabled:true, info:'phabruscasimir5@gmail.com', holder:'Phabrus Casimir', color:'#9FE870', desc:'Voye montan kou a sou Wise epi voye prèv peman an.', icon:'🟩' },
-    { id:'wu', name:'Western Union', enabled:true, info:'Phabrus Casimir', holder:'Phabrus Casimir', color:'#FFDD00', desc:'Voye montan kou a ak Western Union sou non Phabrus Casimir.', icon:'🟨' },
-    { id:'card', name:'Kat labank', enabled:false, info:'', holder:'KZO Academy', color:'#4F46E5', desc:'Enfòmasyon pou peman ak kat.', icon:'💳' }
+    { id:'moncash', name:'MonCash', enabled:true, info:'+509 3679 0708', holder:'Phabrus Casimir', color:'#E30613', desc:'Fè transfè a sou nimewo sa a. Mete nimewo tranzaksyon an epi voye prèv peman an.', icon:'🟥' },
+    { id:'natcash', name:'NatCash', enabled:true, info:'+509 4267 4199', holder:'Phabrus Casimir', color:'#0072CE', desc:'Fè transfè a sou nimewo sa a. Mete nimewo tranzaksyon an epi voye prèv peman an.', icon:'🟦' },
+    { id:'wise', name:'Wise', enabled:false, info:'', holder:'Phabrus Casimir', color:'#9FE870', desc:'Peman Wise pa aktive.', icon:'🟩' },
+    { id:'wu', name:'Western Union', enabled:false, info:'', holder:'Phabrus Casimir', color:'#FFDD00', desc:'Peman Western Union pa aktive.', icon:'🟨' },
+    { id:'card', name:'Kat labank', enabled:false, info:'', holder:'KZO Academy', color:'#4F46E5', desc:'Peman pa kat poko disponib.', icon:'💳' }
   ]
 };
 </script>
 <style>
-:root{--bg:#050D1F;--bg2:#0A1428;--bg3:#0F1E3D;--surf:rgba(30,58,95,.35);--brd:rgba(96,165,250,.12);--brd2:rgba(96,165,250,.25);--txt:#fff;--soft:#C7D2E0;--mut:#7A90AD;--dim:#4A5875;--blue:#2563EB;--cyan:#22D3EE;--violet:#8B5CF6;--green:#10B981;--gold:#F59E0B;--red:#EF4444;--grad:linear-gradient(135deg,#2563EB,#8B5CF6);--gradH:linear-gradient(135deg,#2563EB,#06B6D4 50%,#8B5CF6);--sh:0 12px 32px rgba(0,0,0,.35);--shl:0 24px 56px -12px rgba(0,0,0,.6);--r:16px;--rl:24px;--rxl:32px;--tb:72px}
+:root{--bg:#03060F;--bg2:#07142D;--bg3:#0B2147;--surf:rgba(13,38,78,.62);--brd:rgba(59,130,246,.2);--brd2:rgba(250,204,21,.35);--txt:#fff;--soft:#D7E4F8;--mut:#9BB2D5;--dim:#60789F;--blue:#2563EB;--cyan:#60A5FA;--violet:#FACC15;--green:#22C55E;--gold:#FACC15;--red:#EF4444;--grad:linear-gradient(135deg,#0B3A91,#2563EB 55%,#FACC15);--gradH:linear-gradient(110deg,#60A5FA 0%,#2563EB 48%,#FDE047 100%);--sh:0 12px 32px rgba(0,0,0,.42);--shl:0 24px 56px -12px rgba(0,0,0,.72);--r:16px;--rl:24px;--rxl:32px;--tb:72px}
 [data-theme="light"]{--bg:#F8FAFC;--bg2:#fff;--bg3:#F1F5F9;--surf:rgba(255,255,255,.9);--brd:rgba(15,30,61,.09);--brd2:rgba(15,30,61,.18);--txt:#0A1428;--soft:#334155;--mut:#64748B;--dim:#94A3B8}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -48,10 +48,10 @@ img,svg{max-width:100%;display:block}
 .skip:focus{left:0}
 .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:orbF 24s ease-in-out infinite}
-.o1{width:600px;height:600px;background:radial-gradient(circle,#2563EB,transparent 70%);top:-200px;left:-150px}
-.o2{width:500px;height:500px;background:radial-gradient(circle,#8B5CF6,transparent 70%);top:20%;right:-180px;animation-delay:-6s}
-.o3{width:550px;height:550px;background:radial-gradient(circle,#06B6D4,transparent 70%);bottom:-200px;left:15%;animation-delay:-12s}
-.o4{width:400px;height:400px;background:radial-gradient(circle,#F59E0B,transparent 70%);bottom:15%;right:5%;animation-delay:-18s;opacity:.25}
+.o1{width:600px;height:600px;background:radial-gradient(circle,#1D4ED8,transparent 70%);top:-200px;left:-150px}
+.o2{width:500px;height:500px;background:radial-gradient(circle,#FACC15,transparent 70%);top:20%;right:-180px;animation-delay:-6s;opacity:.22}
+.o3{width:550px;height:550px;background:radial-gradient(circle,#1E40AF,transparent 70%);bottom:-200px;left:15%;animation-delay:-12s}
+.o4{width:400px;height:400px;background:radial-gradient(circle,#FDE047,transparent 70%);bottom:15%;right:5%;animation-delay:-18s;opacity:.3}
 [data-theme="light"] .orb{opacity:.3}
 @keyframes orbF{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(70px,-50px) scale(1.1)}66%{transform:translate(-50px,70px) scale(.95)}}
 .bggrid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45;background-image:linear-gradient(rgba(96,165,250,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%)}
@@ -354,6 +354,25 @@ html.motion-ready .reveal.on{opacity:1;transform:translate3d(0,0,0);will-change:
 .calm .btn:hover,.calm .ccard:hover,.calm .catcard:hover,.calm .step:hover{transform:none!important}.calm #kzocb::after{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;transform:none!important;scroll-snap-type:none!important}html.motion-ready .reveal:not(.on){opacity:1!important}.orb,.particles{display:none!important}#kzocb::after{display:none!important}.mtrack{animation:none!important}}
 
+
+/* KZO black, blue and yellow visual system */
+.btn.bp,.cbdg.hot,.hbdg{background:var(--grad);color:#fff;border-color:rgba(250,204,21,.35)}
+.btn.bg{border-color:rgba(250,204,21,.35)}
+.ccard:hover{border-color:rgba(250,204,21,.55);box-shadow:0 18px 42px rgba(2,8,23,.48),0 0 0 1px rgba(250,204,21,.12)}
+.sec-head .eyebrow,.ccat,.cptag{color:#FDE047}
+.hvis{position:relative;min-height:360px;isolation:isolate;border:1px solid rgba(250,204,21,.28);border-radius:30px;overflow:hidden;background:linear-gradient(145deg,#07142D,#0B2C63 58%,#101827);box-shadow:0 28px 70px rgba(0,0,0,.45)}
+.hero-carousel{position:absolute;inset:0;overflow:hidden}
+.hero-slide{position:absolute;inset:0;opacity:0;animation:hero35 35s linear infinite;animation-delay:var(--delay);will-change:opacity,transform}
+.hero-slide img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transform:scale(1.04)}
+.hero-slide:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,15,.92),rgba(3,6,15,.3) 75%),linear-gradient(0deg,rgba(3,6,15,.78),transparent 65%)}
+.hero-slide-label{position:absolute;z-index:2;left:26px;right:20px;bottom:28px;font-weight:900;font-size:clamp(18px,2.2vw,27px);color:#fff;text-shadow:0 2px 12px #000}
+.hero-slide-label small{display:block;color:#FDE047;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
+@keyframes hero35{0%,11%{opacity:1;transform:scale(1)}14.285%,100%{opacity:0;transform:scale(1.045)}}
+.hero-progress{position:absolute;z-index:4;left:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.16);overflow:hidden}
+.hero-progress:after{content:'';display:block;height:100%;width:100%;background:linear-gradient(90deg,#2563EB,#FDE047);transform-origin:left;animation:heroProgress 35s linear infinite}
+@keyframes heroProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.hero-slide,.hero-progress:after{animation:none}.hero-slide{opacity:0}.hero-slide:first-child{opacity:1}}
+@media(max-width:768px){.hvis{min-height:260px}.hero-slide-label{left:18px;bottom:20px}}
 </style>
 </head>
 <body>
@@ -1240,7 +1259,7 @@ function viewHome(){
         <div class="hstat"><b>🏆</b><span>Certificats</span></div>
       </div>
     </div>
-    <div class="hvis anim">${heroSVG()}<span class="fchip c1">🐍 Python</span><span class="fchip c2">📊 Excel</span><span class="fchip c3">🎓 Certificat</span></div>
+    <div class="hvis anim"><div class="hero-carousel" aria-label="Aperçu des formations">${featured.slice(0,7).map((c,i)=>{const photos={info:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=85',prog:'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1000&q=85',photo:'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1000&q=85',video:'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1000&q=85',biz:'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1000&q=85',web:'https://images.unsplash.com/photo-1547658719-da2b51169166?w=1000&q=85'};return '<div class="hero-slide" style="--delay:'+((i*5))+'s"><img src="'+(photos[c.cat]||photos.prog)+'" alt="'+esc(c.title[state.lang]||c.title.fr)+'" '+(i?'loading="lazy"':'fetchpriority="high"')+'><div class="hero-slide-label"><small>KZO Academy · Formation</small>'+esc(c.title[state.lang]||c.title.fr)+'</div></div>';}).join('')}</div><div class="hero-progress"></div></div>
   </div></div></section>
   <div class="marquee" aria-hidden="true"><div class="mtrack">${[0,1].map(() => state.courses.slice(0,20).map(c => '<span>' + c.icon + ' ' + esc(c.title[state.lang]||c.title.fr) + '</span>').join('')).join('')}</div></div>
   <section><div class="container">
@@ -1255,7 +1274,7 @@ function viewHome(){
   <section><div class="container"><div class="sec-head reveal"><h2>Comment ça marche</h2><p>Trois étapes, à votre rythme.</p></div>
   <div class="steps"><div class="step reveal"><h3>Choisissez un cours</h3><p>Parcourez les catégories et ouvrez la fiche d'un cours pour voir son programme complet.</p></div><div class="step reveal"><h3>Apprenez en vidéo</h3><p>Suivez les leçons dans l'ordre, sur téléphone ou ordinateur. Votre progression est enregistrée.</p></div><div class="step reveal"><h3>Recevez votre certificat</h3><p>À 100 % de progression, votre certificat est généré avec un lien de vérification public.</p></div></div></div></section>
   <section><div class="container"><div class="sec-head reveal"><h2>Questions fréquentes</h2></div><div class="faq reveal">
-  <details><summary>Comment payer un cours ?</summary><p>Par MonCash, NatCash, Wise, Western Union ou carte. Après le paiement, envoyez le numéro de transaction et une capture sur la page de paiement.</p></details>
+  <details><summary>Comment payer un cours ?</summary><p>Faites un transfert manuel par MonCash ou NatCash vers le numéro affiché. Saisissez le numéro de transaction et joignez une capture de la confirmation. L’accès est activé après vérification.</p></details>
   <details><summary>Quand mon accès est-il activé ?</summary><p>Après la validation de votre paiement, généralement dans les 20 minutes.</p></details>
   <details><summary>Le certificat est-il vérifiable ?</summary><p>Oui. Chaque certificat a un numéro et un lien de vérification public.</p></details>
   <details><summary>Quelles langues sont disponibles ?</summary><p>Les cours sont proposés en français, créole haïtien et anglais.</p></details>
@@ -1515,20 +1534,20 @@ function viewPayment(id){
         <div style="font-size:34px;font-weight:900;background:var(--gradH);-webkit-background-clip:text;background-clip:text;color:transparent">$${c.price}</div>
       </div>
     </div>
-    <h2 style="font-size:17px;font-weight:800;margin-bottom:14px">1️⃣ Choisissez votre méthode</h2>
+    <h2 style="font-size:17px;font-weight:800;margin-bottom:14px">1️⃣ Choisissez votre méthode de transfert</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px" id="pms">
       ${PM.length ? PM.map(m => '<div class="pmcard" data-m="' + esc(m.id) + '" role="button" tabindex="0"><div class="pmi">' + esc(m.icon) + '</div><b>' + esc(m.name) + '</b></div>').join('') : '<p style="color:var(--mut);grid-column:1/-1">Peman pa aktive ankò. Administratè a dwe mete enfòmasyon yo nan KZO.paymentMethods ki nan index.html.</p>'}
     </div>
     <div id="pinst" style="display:none">
-      <h2 style="font-size:17px;font-weight:800;margin-bottom:14px">2️⃣ Effectuez le paiement</h2>
+      <h2 style="font-size:17px;font-weight:800;margin-bottom:14px">2️⃣ Transférez le montant au numéro affiché</h2>
       <div style="background:var(--surf);border:1px solid var(--brd2);border-radius:var(--rl);padding:20px;margin-bottom:22px"><div id="pdet"></div></div>
-      <h2 style="font-size:17px;font-weight:800;margin-bottom:14px">3️⃣ Confirmez</h2>
+      <h2 style="font-size:17px;font-weight:800;margin-bottom:14px">3️⃣ Envoyez le numéro de transaction et la preuve</h2>
       <div style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:20px">
         <form id="payform">
           <input type="hidden" id="pc_id" value="${esc(id)}">
           <input type="hidden" id="pc_m" value="">
-          <div style="margin-bottom:16px"><label style="display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">N° de transaction *</label><input type="text" id="ptxn" required placeholder="Ex: MC123456789" style="width:100%;padding:12px 16px;border-radius:10px;background:var(--bg2);border:1px solid var(--brd);color:var(--txt);outline:none;font-size:14px"></div>
-          <div style="margin-bottom:16px"><label style="display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">Capture * (JPG, PNG, PDF · max 8 MB)</label><input type="file" id="pproof" required accept="image/*,.pdf" style="width:100%;padding:12px 16px;border-radius:10px;background:var(--bg2);border:1px solid var(--brd);color:var(--txt);outline:none;font-size:13px;cursor:pointer"></div>
+          <div style="margin-bottom:16px"><label style="display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">N° de transaction MonCash / NatCash *</label><input type="text" id="ptxn" required placeholder="Ex: MC123456789" style="width:100%;padding:12px 16px;border-radius:10px;background:var(--bg2);border:1px solid var(--brd);color:var(--txt);outline:none;font-size:14px"></div>
+          <div style="margin-bottom:16px"><label style="display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">Imaj resi transfè a * (JPG, PNG, WebP oswa PDF, 8 MB max)</label><input type="file" id="pproof" required accept="image/*,.pdf" style="width:100%;padding:12px 16px;border-radius:10px;background:var(--bg2);border:1px solid var(--brd);color:var(--txt);outline:none;font-size:13px;cursor:pointer"></div>
           <div style="margin-bottom:20px"><label style="display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">Commentaire (optionnel)</label><textarea id="pcom" rows="3" style="width:100%;padding:12px 16px;border-radius:10px;background:var(--bg2);border:1px solid var(--brd);color:var(--txt);outline:none;font-size:14px;resize:vertical;font-family:inherit"></textarea></div>
           <button type="submit" id="psub" class="btn bp bb bl">✓ Envoyer mon paiement</button>
         </form>
