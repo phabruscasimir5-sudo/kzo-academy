@@ -2,7 +2,7 @@
 <html lang="ht"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>KZO Academy | Sekirite Administratè</title>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#193656,#091321 55%);color:#edf5ff;font:15px/1.55 system-ui,sans-serif}.panel{width:min(100%,460px);padding:28px;border:1px solid #29415d;border-radius:22px;background:#12243a;box-shadow:0 24px 70px #0006}.brand{margin-bottom:24px;font-weight:850;letter-spacing:.5px}.logo{display:inline-grid;place-items:center;width:42px;height:42px;margin-right:10px;border-radius:13px;background:linear-gradient(140deg,#4388d3,#5bd4ce);color:#071625;font-size:22px;vertical-align:middle}h1{font-size:24px;margin:0 0 8px}p{color:#9bb0c8;margin:0 0 20px}label{display:block;margin:14px 0 7px;color:#c8d7e8;font-size:13px}input{width:100%;padding:14px;border:1px solid #38516e;border-radius:11px;background:#091727;color:white;font:inherit}button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:11px;background:linear-gradient(110deg,#4b9be8,#55d6d0);color:#071625;font-weight:850;font-size:14px}button:disabled{opacity:.6}.msg{display:none;margin-top:16px;padding:12px;border-radius:10px;background:#1a3048;color:#d8eaff;font-size:13px;overflow-wrap:anywhere}.back{display:inline-block;margin-top:20px;color:#55d6d0;text-decoration:none;font-size:13px}.hide{display:none!important}
 </style></head><body><main class="panel">
@@ -24,12 +24,19 @@ const request=document.getElementById('request'),change=document.getElementById(
 let client=null;
 function tell(t){message.textContent=t;message.style.display='block'}
 function showChange(){request.classList.add('hide');change.classList.remove('hide');message.style.display='none'}
-window.addEventListener('load',()=>{
+function initSupabase(){
  if(!window.supabase){tell('Bibliyotèk sekirite a pa chaje. Rafrechi paj la oswa eseye yon lòt koneksyon.');return}
  client=window.supabase.createClient(URL_SUPA,KEY_SUPA);
  client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session)showChange()});
  client.auth.getSession().then(({data})=>{if(data.session&&location.hash.includes('type=recovery'))showChange()}).catch(()=>tell('Nou pa rive verifye sesyon an. Louvri lyen imel la ankò.'));
-});
+}
+const supaScript=document.createElement('script');
+supaScript.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+supaScript.async=true;
+supaScript.onload=initSupabase;
+supaScript.onerror=()=>tell('Sèvis sekirite a pa chaje. Verifye entènèt ou epi rafrechi paj la.');
+document.head.appendChild(supaScript);
+setTimeout(()=>{if(!client)tell('Sèvis sekirite a pran twòp tan. Rafrechi paj la oswa eseye yon lòt koneksyon.')},10000);
 document.getElementById('send').addEventListener('click',async()=>{
  const button=document.getElementById('send'),email=document.getElementById('email').value.trim();
  if(!client){tell('Sistèm sekirite a poko pare. Rafrechi paj la.');return}
