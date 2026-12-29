@@ -42,7 +42,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:none;cursor:pointer}
 img,svg{max-width:100%;display:block}
 ::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2563EB,#8B5CF6);border-radius:10px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2563EB,#FACC15);border-radius:10px;border:2px solid var(--bg)}
 ::selection{background:var(--blue);color:#fff}
 .skip{position:absolute;left:-9999px;top:0;z-index:9999;padding:10px 20px;background:var(--blue);color:#fff;border-radius:0 0 8px 0;font-weight:700}
 .skip:focus{left:0}
@@ -81,7 +81,7 @@ section{padding:80px 0;position:relative;z-index:1}
 .sec-head h2 .grad{background:var(--gradH);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shimmer 5s linear infinite}
 .sec-head p{color:var(--mut);font-size:16px;max-width:60ch;margin:0 auto}
 .logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-1px}
-.logo .mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#2563EB,#06B6D4,#8B5CF6);display:grid;place-items:center;box-shadow:0 0 0 2px rgba(96,165,250,.25),0 10px 28px -8px rgba(37,99,235,.6)}
+.logo .mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#2563EB,#FDE047,#FACC15);display:grid;place-items:center;box-shadow:0 0 0 2px rgba(96,165,250,.25),0 10px 28px -8px rgba(37,99,235,.6)}
 .logo .mark svg{width:26px;height:26px}
 .logo .txt b{font-size:21px;font-weight:900;background:linear-gradient(180deg,#fff 0%,#C7D2E0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
 [data-theme="light"] .logo .txt b{background:linear-gradient(180deg,#0A1428 0%,#2563EB 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -105,7 +105,7 @@ section{padding:80px 0;position:relative;z-index:1}
 .lang button{padding:5px 10px;border-radius:7px;font-size:11px;font-weight:800;color:var(--mut)}
 .lang button.on{background:var(--grad);color:#fff}
 .hamb{display:none}
-#offlineBanner{position:fixed;top:0;left:0;right:0;z-index:9998;background:linear-gradient(90deg,#F59E0B,#EF4444);color:#fff;padding:8px 20px;text-align:center;font-size:13px;font-weight:700;display:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#offlineBanner{position:fixed;top:0;left:0;right:0;z-index:9998;background:linear-gradient(90deg,#FACC15,#EF4444);color:#fff;padding:8px 20px;text-align:center;font-size:13px;font-weight:700;display:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 #offlineBanner.on{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px;border-radius:13px;font-weight:700;font-size:14.5px;transition:.3s;white-space:nowrap;border:1.5px solid transparent;cursor:pointer;position:relative;overflow:hidden}
 .btn::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-100%);transition:.8s}
@@ -136,7 +136,7 @@ section{padding:80px 0;position:relative;z-index:1}
 .ccover::after{z-index:2;pointer-events:none}
 .cbdg{position:absolute;top:12px;left:12px;z-index:3;padding:5px 10px;border-radius:8px;font-size:10px;font-weight:800;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff}
 .cbdg.free{background:linear-gradient(135deg,#10B981,#059669)}
-.cbdg.hot{background:linear-gradient(135deg,#F59E0B,#EF4444)}
+.cbdg.hot{background:linear-gradient(135deg,#FACC15,#EF4444)}
 .cptag{position:absolute;top:12px;right:12px;z-index:3;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:900;background:rgba(0,0,0,.7);color:#fff}
 .cbody{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .ccat{font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan)}
@@ -157,7 +157,7 @@ section{padding:80px 0;position:relative;z-index:1}
 .catarr{font-size:12.5px;font-weight:800;color:var(--cyan)}
 .hero{padding:64px 0 80px;position:relative}
 .hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
-.hbdg{display:inline-flex;gap:10px;padding:9px 18px;border-radius:99px;background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(139,92,246,.15));border:1px solid rgba(96,165,250,.3);font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:24px}
+.hbdg{display:inline-flex;gap:10px;padding:9px 18px;border-radius:99px;background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(250,204,21,.15));border:1px solid rgba(96,165,250,.3);font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:24px}
 .hbdg .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
 .hero h1{font-size:clamp(34px,5.5vw,68px);line-height:1.05;letter-spacing:-2.5px;font-weight:900;margin-bottom:22px}
 .hero h1 .grad{background:var(--gradH);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shimmer 5s linear infinite}
@@ -165,10 +165,10 @@ section{padding:80px 0;position:relative;z-index:1}
 .hcta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:42px}
 .hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:28px;border-top:1px solid var(--brd)}
 .hstat{text-align:center;padding:6px 4px}
-.hstat b{display:block;font-size:clamp(20px,2.8vw,30px);font-weight:900;background:linear-gradient(135deg,#06B6D4,#2563EB);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hstat b{display:block;font-size:clamp(20px,2.8vw,30px);font-weight:900;background:linear-gradient(135deg,#FDE047,#2563EB);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hstat span{font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
 .hvis{position:relative;height:500px;animation:float 7s ease-in-out infinite}
-.ctasec{background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(139,92,246,.12));border:1px solid var(--brd2);border-radius:var(--rxl);padding:56px 36px;text-align:center}
+.ctasec{background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(250,204,21,.12));border:1px solid var(--brd2);border-radius:var(--rxl);padding:56px 36px;text-align:center}
 .ctasec h2{font-size:clamp(24px,3.5vw,42px);font-weight:900;margin-bottom:14px}
 .ctasec p{color:var(--mut);font-size:16px;margin-bottom:28px;max-width:52ch;margin-left:auto;margin-right:auto}
 .ctabtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -199,7 +199,7 @@ section{padding:80px 0;position:relative;z-index:1}
 .lesson .chk{flex-shrink:0;font-size:14px;color:var(--dim)}
 .lesson.done .chk{color:var(--green)}
 .cert{background:linear-gradient(135deg,#0b1020,#141a35 40%,#1d1440);border:2px solid rgba(255,255,255,.15);border-radius:24px;padding:52px 36px;text-align:center;position:relative;overflow:hidden;max-width:900px;margin:0 auto}
-.cert::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 15%,rgba(37,99,235,.5),transparent 45%),radial-gradient(circle at 85% 85%,rgba(139,92,246,.45),transparent 45%);opacity:.4}
+.cert::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 15%,rgba(37,99,235,.5),transparent 45%),radial-gradient(circle at 85% 85%,rgba(250,204,21,.45),transparent 45%);opacity:.4}
 .cert>*{position:relative;z-index:1}
 .cert .seal{width:96px;height:96px;border-radius:50%;background:var(--grad);margin:0 auto 18px;display:grid;place-items:center;font-size:46px;box-shadow:0 0 0 8px rgba(37,99,235,.15),0 0 0 16px rgba(37,99,235,.07)}
 .cert h1{font-size:clamp(24px,3.8vw,38px);font-weight:900;color:#fff;margin-bottom:10px}
@@ -490,7 +490,7 @@ function toast(msg, type='info', timeout=3500){
 }
  
 function confetti(){
-  const colors = ['#2563EB','#8B5CF6','#06B6D4','#F59E0B','#10B981','#EC4899'];
+  const colors = ['#2563EB','#FACC15','#FDE047','#FACC15','#10B981','#FDE047'];
   for(let i=0;i<100;i++){
     const c = document.createElement('div');
     c.className='confetti';
@@ -597,12 +597,12 @@ const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.fr[k] || k;
 // CATEGORIES
 // ============================================================
 const CATS = [
-{id:'info',icon:'💻',grad:'linear-gradient(135deg,#2563EB,#06B6D4)',name:{fr:'Informatique',ht:'Enfòmatik',en:'IT'},desc:{fr:'Réseau, Android, dépannage',ht:'Rezo, Android',en:'Network, Android'}},
-{id:'prog',icon:'⌨️',grad:'linear-gradient(135deg,#8B5CF6,#2563EB)',name:{fr:'Programmation',ht:'Pwogramasyon',en:'Programming'},desc:{fr:'HTML, CSS, Python, SQL',ht:'HTML, CSS, Python',en:'HTML, CSS, Python'}},
-{id:'photo',icon:'📷',grad:'linear-gradient(135deg,#06B6D4,#10B981)',name:{fr:'Photographie',ht:'Fotografi',en:'Photography'},desc:{fr:'Studio, lumière, retouche',ht:'Estidyo, limyè',en:'Studio, lighting'}},
-{id:'video',icon:'🎬',grad:'linear-gradient(135deg,#8B5CF6,#EC4899)',name:{fr:'Montage Vidéo',ht:'Montaj Videyo',en:'Video Editing'},desc:{fr:'CapCut, Premiere Pro',ht:'CapCut, Premiere',en:'CapCut, Premiere'}},
-{id:'biz',icon:'🛒',grad:'linear-gradient(135deg,#F59E0B,#EF4444)',name:{fr:'Business & Finance',ht:'Biznis & Finans',en:'Business & Finance'},desc:{fr:'E-commerce, trading',ht:'E-kòmès, trading',en:'E-commerce, trading'}},
-{id:'web',icon:'🌐',grad:'linear-gradient(135deg,#2563EB,#8B5CF6)',name:{fr:'Création Site Web',ht:'Kreyasyon Sit',en:'Web Creation'},desc:{fr:'WordPress, SEO',ht:'WordPress, SEO',en:'WordPress, SEO'}}];
+{id:'info',icon:'💻',grad:'linear-gradient(135deg,#2563EB,#FDE047)',name:{fr:'Informatique',ht:'Enfòmatik',en:'IT'},desc:{fr:'Réseau, Android, dépannage',ht:'Rezo, Android',en:'Network, Android'}},
+{id:'prog',icon:'⌨️',grad:'linear-gradient(135deg,#FACC15,#2563EB)',name:{fr:'Programmation',ht:'Pwogramasyon',en:'Programming'},desc:{fr:'HTML, CSS, Python, SQL',ht:'HTML, CSS, Python',en:'HTML, CSS, Python'}},
+{id:'photo',icon:'📷',grad:'linear-gradient(135deg,#FDE047,#10B981)',name:{fr:'Photographie',ht:'Fotografi',en:'Photography'},desc:{fr:'Studio, lumière, retouche',ht:'Estidyo, limyè',en:'Studio, lighting'}},
+{id:'video',icon:'🎬',grad:'linear-gradient(135deg,#FACC15,#FDE047)',name:{fr:'Montage Vidéo',ht:'Montaj Videyo',en:'Video Editing'},desc:{fr:'CapCut, Premiere Pro',ht:'CapCut, Premiere',en:'CapCut, Premiere'}},
+{id:'biz',icon:'🛒',grad:'linear-gradient(135deg,#FACC15,#EF4444)',name:{fr:'Business & Finance',ht:'Biznis & Finans',en:'Business & Finance'},desc:{fr:'E-commerce, trading',ht:'E-kòmès, trading',en:'E-commerce, trading'}},
+{id:'web',icon:'🌐',grad:'linear-gradient(135deg,#2563EB,#FACC15)',name:{fr:'Création Site Web',ht:'Kreyasyon Sit',en:'Web Creation'},desc:{fr:'WordPress, SEO',ht:'WordPress, SEO',en:'WordPress, SEO'}}];
  
 // ============================================================
 // PAYMENT METHODS
@@ -927,49 +927,49 @@ function rawModules(slug, cat){
 // COURSES
 // ============================================================
 const RAW = [
-{id:'346770b1-35d2-5dfc-b0e1-e12c50a8eec3',slug:'entretien-informatique',cat:'info',icon:'🖥️',grad:'linear-gradient(135deg,#2563EB,#06B6D4)',title:{fr:'Entretien & Dépannage PC',ht:'Antretyen PC',en:'PC Maintenance'},level:'beginner',hours:14,rating:4.8,students:1240,price:20,oldPrice:35,badge:'hot',desc:'Diagnostiquez, entretenez et réparez un ordinateur de A à Z.'},
-{id:'6a43dbfe-0890-5cd4-a1f5-2995c7251331',slug:'windows-formatage',cat:'info',icon:'⚙️',grad:'linear-gradient(135deg,#2563EB,#8B5CF6)',title:{fr:'Installation Windows',ht:'Windows',en:'Windows Installation'},level:'beginner',hours:10,rating:4.7,students:980,price:18,oldPrice:30,badge:'',desc:'Installez Windows proprement.'},
-{id:'886a10c7-5f95-5a02-a563-41c0d908d470',slug:'reseau-wifi',cat:'info',icon:'📡',grad:'linear-gradient(135deg,#06B6D4,#2563EB)',title:{fr:'Réseaux & Wi-Fi',ht:'Rezo & Wi-Fi',en:'Networks & Wi-Fi'},level:'intermediate',hours:16,rating:4.6,students:760,price:22,oldPrice:38,badge:'',desc:'Configurez et sécurisez des réseaux.'},
-{id:'9f343a8e-0794-55df-ad9a-3e865289249f',slug:'securite-info',cat:'info',icon:'🔐',grad:'linear-gradient(135deg,#10B981,#06B6D4)',title:{fr:'Sécurité informatique',ht:'Sekirite',en:'IT Security'},level:'intermediate',hours:12,rating:4.7,students:610,price:20,oldPrice:32,badge:'',desc:'Protégez vos données.'},
+{id:'346770b1-35d2-5dfc-b0e1-e12c50a8eec3',slug:'entretien-informatique',cat:'info',icon:'🖥️',grad:'linear-gradient(135deg,#2563EB,#FDE047)',title:{fr:'Entretien & Dépannage PC',ht:'Antretyen PC',en:'PC Maintenance'},level:'beginner',hours:14,rating:4.8,students:1240,price:20,oldPrice:35,badge:'hot',desc:'Diagnostiquez, entretenez et réparez un ordinateur de A à Z.'},
+{id:'6a43dbfe-0890-5cd4-a1f5-2995c7251331',slug:'windows-formatage',cat:'info',icon:'⚙️',grad:'linear-gradient(135deg,#2563EB,#FACC15)',title:{fr:'Installation Windows',ht:'Windows',en:'Windows Installation'},level:'beginner',hours:10,rating:4.7,students:980,price:18,oldPrice:30,badge:'',desc:'Installez Windows proprement.'},
+{id:'886a10c7-5f95-5a02-a563-41c0d908d470',slug:'reseau-wifi',cat:'info',icon:'📡',grad:'linear-gradient(135deg,#FDE047,#2563EB)',title:{fr:'Réseaux & Wi-Fi',ht:'Rezo & Wi-Fi',en:'Networks & Wi-Fi'},level:'intermediate',hours:16,rating:4.6,students:760,price:22,oldPrice:38,badge:'',desc:'Configurez et sécurisez des réseaux.'},
+{id:'9f343a8e-0794-55df-ad9a-3e865289249f',slug:'securite-info',cat:'info',icon:'🔐',grad:'linear-gradient(135deg,#10B981,#FDE047)',title:{fr:'Sécurité informatique',ht:'Sekirite',en:'IT Security'},level:'intermediate',hours:12,rating:4.7,students:610,price:20,oldPrice:32,badge:'',desc:'Protégez vos données.'},
 {id:'b8831ec0-0096-5c6f-919f-39509040f7ba',slug:'android-depannage',cat:'info',icon:'📱',grad:'linear-gradient(135deg,#2563EB,#10B981)',title:{fr:'Android — Dépannage',ht:'Android',en:'Android Repair'},level:'intermediate',hours:14,rating:4.5,students:540,price:25,oldPrice:40,badge:'',desc:'Réparez les téléphones Android.'},
-{id:'d3683e74-907e-54bd-9b33-76a271438411',slug:'sauvegarde',cat:'info',icon:'💾',grad:'linear-gradient(135deg,#8B5CF6,#2563EB)',title:{fr:'Sauvegarde & Restauration',ht:'Sovgad',en:'Backup & Restore'},level:'beginner',hours:8,rating:4.6,students:480,price:15,oldPrice:25,badge:'',desc:'Règle 3-2-1.'},
-{id:'2bede780-05df-5b91-8228-4592bef5461e',slug:'html-css-2',cat:'prog',icon:'🌐',grad:'linear-gradient(135deg,#8B5CF6,#2563EB)',title:{fr:'HTML & CSS — Fondations',ht:'HTML & CSS',en:'HTML & CSS'},level:'beginner',hours:12,rating:4.9,students:2130,price:15,oldPrice:25,badge:'hot',desc:'Construisez vos premières pages web.'},
-{id:'f98431eb-140f-5aaf-a92b-b45f8ca1f042',slug:'javascript',cat:'prog',icon:'⚡',grad:'linear-gradient(135deg,#F59E0B,#2563EB)',title:{fr:'JavaScript Moderne',ht:'JavaScript',en:'Modern JavaScript'},level:'intermediate',hours:18,rating:4.8,students:1580,price:20,oldPrice:35,badge:'',desc:'DOM, événements, async/await, API.'},
-{id:'26a19875-c81c-5945-a1a3-6ca7b32b5b44',slug:'python-2',cat:'prog',icon:'🐍',grad:'linear-gradient(135deg,#2563EB,#F59E0B)',title:{fr:'Python — Du débutant au projet',ht:'Python',en:'Python'},level:'beginner',hours:22,rating:4.9,students:1920,price:25,oldPrice:45,badge:'hot',desc:'Automatisation, fichiers, données.'},
-{id:'386306b2-0496-553f-85e7-fc9e97c2bab7',slug:'php-sql',cat:'prog',icon:'🗄️',grad:'linear-gradient(135deg,#8B5CF6,#06B6D4)',title:{fr:'PHP & MySQL',ht:'PHP & MySQL',en:'PHP & MySQL'},level:'intermediate',hours:20,rating:4.6,students:880,price:25,oldPrice:42,badge:'',desc:'Applications web dynamiques.'},
+{id:'d3683e74-907e-54bd-9b33-76a271438411',slug:'sauvegarde',cat:'info',icon:'💾',grad:'linear-gradient(135deg,#FACC15,#2563EB)',title:{fr:'Sauvegarde & Restauration',ht:'Sovgad',en:'Backup & Restore'},level:'beginner',hours:8,rating:4.6,students:480,price:15,oldPrice:25,badge:'',desc:'Règle 3-2-1.'},
+{id:'2bede780-05df-5b91-8228-4592bef5461e',slug:'html-css-2',cat:'prog',icon:'🌐',grad:'linear-gradient(135deg,#FACC15,#2563EB)',title:{fr:'HTML & CSS — Fondations',ht:'HTML & CSS',en:'HTML & CSS'},level:'beginner',hours:12,rating:4.9,students:2130,price:15,oldPrice:25,badge:'hot',desc:'Construisez vos premières pages web.'},
+{id:'f98431eb-140f-5aaf-a92b-b45f8ca1f042',slug:'javascript',cat:'prog',icon:'⚡',grad:'linear-gradient(135deg,#FACC15,#2563EB)',title:{fr:'JavaScript Moderne',ht:'JavaScript',en:'Modern JavaScript'},level:'intermediate',hours:18,rating:4.8,students:1580,price:20,oldPrice:35,badge:'',desc:'DOM, événements, async/await, API.'},
+{id:'26a19875-c81c-5945-a1a3-6ca7b32b5b44',slug:'python-2',cat:'prog',icon:'🐍',grad:'linear-gradient(135deg,#2563EB,#FACC15)',title:{fr:'Python — Du débutant au projet',ht:'Python',en:'Python'},level:'beginner',hours:22,rating:4.9,students:1920,price:25,oldPrice:45,badge:'hot',desc:'Automatisation, fichiers, données.'},
+{id:'386306b2-0496-553f-85e7-fc9e97c2bab7',slug:'php-sql',cat:'prog',icon:'🗄️',grad:'linear-gradient(135deg,#FACC15,#FDE047)',title:{fr:'PHP & MySQL',ht:'PHP & MySQL',en:'PHP & MySQL'},level:'intermediate',hours:20,rating:4.6,students:880,price:25,oldPrice:42,badge:'',desc:'Applications web dynamiques.'},
 {id:'8b68976c-c3c6-5095-a761-bfaee18affbc',slug:'wordpress',cat:'prog',icon:'🧩',grad:'linear-gradient(135deg,#2563EB,#10B981)',title:{fr:'WordPress & WooCommerce',ht:'WordPress',en:'WordPress'},level:'beginner',hours:16,rating:4.7,students:1120,price:22,oldPrice:36,badge:'',desc:'Créez des sites sans coder.'},
-{id:'610b905e-a927-5474-a5b3-b402e800bdbf',slug:'ia-intro-2',cat:'prog',icon:'🤖',grad:'linear-gradient(135deg,#8B5CF6,#06B6D4)',title:{fr:'Introduction à l\'IA',ht:'Entwodiksyon IA',en:'Introduction to AI'},level:'beginner',hours:6,rating:4.8,students:3400,price:0,oldPrice:0,badge:'free',desc:'Comprenez l\'IA au quotidien.'},
-{id:'4f67ed49-2e10-52ca-ab55-cfdd6df75a19',slug:'java',cat:'prog',icon:'☕',grad:'linear-gradient(135deg,#F59E0B,#EF4444)',title:{fr:'Java — POO',ht:'Java',en:'Java'},level:'intermediate',hours:25,rating:4.7,students:640,price:30,oldPrice:50,badge:'',desc:'Maîtrisez Java et la POO.'},
-{id:'eb53d5d2-4249-55b4-a06b-c22494cb1363',slug:'cpp',cat:'prog',icon:'⚙️',grad:'linear-gradient(135deg,#2563EB,#8B5CF6)',title:{fr:'C & C++',ht:'C & C++',en:'C & C++'},level:'advanced',hours:30,rating:4.6,students:420,price:35,oldPrice:60,badge:'',desc:'Programmation système.'},
-{id:'0cb8e6e3-8f21-5741-85b9-690ab26d8b35',slug:'git-github',cat:'prog',icon:'🔀',grad:'linear-gradient(135deg,#8B5CF6,#F59E0B)',title:{fr:'Git & GitHub',ht:'Git',en:'Git & GitHub'},level:'beginner',hours:6,rating:4.9,students:1240,price:12,oldPrice:20,badge:'',desc:'Contrôle de version.'},
-{id:'81b741d1-90aa-54e3-8def-90051f5fe444',slug:'linux',cat:'prog',icon:'🐧',grad:'linear-gradient(135deg,#F59E0B,#2563EB)',title:{fr:'Linux — Administration',ht:'Linux',en:'Linux Administration'},level:'intermediate',hours:18,rating:4.7,students:580,price:25,oldPrice:42,badge:'',desc:'Terminal et administration.'},
+{id:'610b905e-a927-5474-a5b3-b402e800bdbf',slug:'ia-intro-2',cat:'prog',icon:'🤖',grad:'linear-gradient(135deg,#FACC15,#FDE047)',title:{fr:'Introduction à l\'IA',ht:'Entwodiksyon IA',en:'Introduction to AI'},level:'beginner',hours:6,rating:4.8,students:3400,price:0,oldPrice:0,badge:'free',desc:'Comprenez l\'IA au quotidien.'},
+{id:'4f67ed49-2e10-52ca-ab55-cfdd6df75a19',slug:'java',cat:'prog',icon:'☕',grad:'linear-gradient(135deg,#FACC15,#EF4444)',title:{fr:'Java — POO',ht:'Java',en:'Java'},level:'intermediate',hours:25,rating:4.7,students:640,price:30,oldPrice:50,badge:'',desc:'Maîtrisez Java et la POO.'},
+{id:'eb53d5d2-4249-55b4-a06b-c22494cb1363',slug:'cpp',cat:'prog',icon:'⚙️',grad:'linear-gradient(135deg,#2563EB,#FACC15)',title:{fr:'C & C++',ht:'C & C++',en:'C & C++'},level:'advanced',hours:30,rating:4.6,students:420,price:35,oldPrice:60,badge:'',desc:'Programmation système.'},
+{id:'0cb8e6e3-8f21-5741-85b9-690ab26d8b35',slug:'git-github',cat:'prog',icon:'🔀',grad:'linear-gradient(135deg,#FACC15,#FACC15)',title:{fr:'Git & GitHub',ht:'Git',en:'Git & GitHub'},level:'beginner',hours:6,rating:4.9,students:1240,price:12,oldPrice:20,badge:'',desc:'Contrôle de version.'},
+{id:'81b741d1-90aa-54e3-8def-90051f5fe444',slug:'linux',cat:'prog',icon:'🐧',grad:'linear-gradient(135deg,#FACC15,#2563EB)',title:{fr:'Linux — Administration',ht:'Linux',en:'Linux Administration'},level:'intermediate',hours:18,rating:4.7,students:580,price:25,oldPrice:42,badge:'',desc:'Terminal et administration.'},
 {id:'f7a830f8-ad72-5561-bae2-e66e31534a43',slug:'dev-mobile',cat:'prog',icon:'📱',grad:'linear-gradient(135deg,#10B981,#2563EB)',title:{fr:'Développement Mobile',ht:'Devlopman Mobil',en:'Mobile Development'},level:'intermediate',hours:28,rating:4.8,students:720,price:40,oldPrice:65,badge:'',desc:'Apps Android et iOS.'},
 {id:'c5ee7317-7da0-58b8-93bd-b449164fbcd1',slug:'word-complet',cat:'info',icon:'📝',grad:'linear-gradient(135deg,#2563EB,#1e40af)',title:{fr:'Microsoft Word',ht:'Word',en:'Word'},level:'beginner',hours:12,rating:4.9,students:2340,price:15,oldPrice:25,badge:'',desc:'CV, lettres, rapports.'},
 {id:'ca9ee688-936c-5f76-8227-f22d5743a378',slug:'excel-complet',cat:'info',icon:'📊',grad:'linear-gradient(135deg,#10B981,#059669)',title:{fr:'Microsoft Excel',ht:'Excel',en:'Excel'},level:'beginner',hours:22,rating:4.9,students:3120,price:20,oldPrice:35,badge:'hot',desc:'Formules, tableaux, macros.'},
 {id:'7b588d7d-7948-507a-a516-17e99642beff',slug:'powerpoint',cat:'info',icon:'🎯',grad:'linear-gradient(135deg,#EF4444,#991b1b)',title:{fr:'PowerPoint',ht:'PowerPoint',en:'PowerPoint'},level:'beginner',hours:10,rating:4.7,students:1580,price:15,oldPrice:25,badge:'',desc:'Présentations captivantes.'},
-{id:'c50d04f4-e25e-5447-b322-0495c3ce0821',slug:'access-bdd',cat:'info',icon:'🗄️',grad:'linear-gradient(135deg,#F59E0B,#EF4444)',title:{fr:'Microsoft Access',ht:'Access',en:'Access'},level:'intermediate',hours:18,rating:4.6,students:680,price:25,oldPrice:40,badge:'',desc:'Bases de données.'},
+{id:'c50d04f4-e25e-5447-b322-0495c3ce0821',slug:'access-bdd',cat:'info',icon:'🗄️',grad:'linear-gradient(135deg,#FACC15,#EF4444)',title:{fr:'Microsoft Access',ht:'Access',en:'Access'},level:'intermediate',hours:18,rating:4.6,students:680,price:25,oldPrice:40,badge:'',desc:'Bases de données.'},
 {id:'edfe115d-92c3-563b-9a77-2f0ddf9ae6ff',slug:'outlook',cat:'info',icon:'📧',grad:'linear-gradient(135deg,#2563EB,#3b82f6)',title:{fr:'Microsoft Outlook',ht:'Outlook',en:'Outlook'},level:'beginner',hours:8,rating:4.7,students:890,price:12,oldPrice:20,badge:'',desc:'Email et agenda pro.'},
-{id:'55a47955-bd8d-523d-bc78-2f8e7792959d',slug:'dropshipping',cat:'biz',icon:'📦',grad:'linear-gradient(135deg,#F59E0B,#EF4444)',title:{fr:'Dropshipping & E-commerce',ht:'Dropshipping',en:'Dropshipping'},level:'beginner',hours:24,rating:4.7,students:1460,price:35,oldPrice:60,badge:'hot',desc:'Boutique en ligne complète.'},
-{id:'68becde1-99d0-59bc-a81a-6f4ee5eb4f8e',slug:'marketing-digital',cat:'biz',icon:'📈',grad:'linear-gradient(135deg,#EF4444,#F59E0B)',title:{fr:'Marketing Digital',ht:'Maketing',en:'Digital Marketing'},level:'intermediate',hours:20,rating:4.6,students:920,price:30,oldPrice:50,badge:'',desc:'Google Ads, Facebook Ads.'},
-{id:'fa498169-6f00-5318-aa83-8ec38be495b1',slug:'facebook-ads',cat:'biz',icon:'📘',grad:'linear-gradient(135deg,#2563EB,#8B5CF6)',title:{fr:'Facebook & Instagram Ads',ht:'Facebook Ads',en:'Facebook Ads'},level:'intermediate',hours:14,rating:4.7,students:1120,price:28,oldPrice:45,badge:'',desc:'Campagnes Meta.'},
-{id:'c9c008ac-94f0-5c82-a2a8-00483fe8bd1e',slug:'tiktok-ads',cat:'biz',icon:'🎵',grad:'linear-gradient(135deg,#EC4899,#8B5CF6)',title:{fr:'TikTok Ads',ht:'TikTok Ads',en:'TikTok Ads'},level:'beginner',hours:12,rating:4.8,students:1340,price:25,oldPrice:40,badge:'',desc:'Publicité TikTok.'},
+{id:'55a47955-bd8d-523d-bc78-2f8e7792959d',slug:'dropshipping',cat:'biz',icon:'📦',grad:'linear-gradient(135deg,#FACC15,#EF4444)',title:{fr:'Dropshipping & E-commerce',ht:'Dropshipping',en:'Dropshipping'},level:'beginner',hours:24,rating:4.7,students:1460,price:35,oldPrice:60,badge:'hot',desc:'Boutique en ligne complète.'},
+{id:'68becde1-99d0-59bc-a81a-6f4ee5eb4f8e',slug:'marketing-digital',cat:'biz',icon:'📈',grad:'linear-gradient(135deg,#EF4444,#FACC15)',title:{fr:'Marketing Digital',ht:'Maketing',en:'Digital Marketing'},level:'intermediate',hours:20,rating:4.6,students:920,price:30,oldPrice:50,badge:'',desc:'Google Ads, Facebook Ads.'},
+{id:'fa498169-6f00-5318-aa83-8ec38be495b1',slug:'facebook-ads',cat:'biz',icon:'📘',grad:'linear-gradient(135deg,#2563EB,#FACC15)',title:{fr:'Facebook & Instagram Ads',ht:'Facebook Ads',en:'Facebook Ads'},level:'intermediate',hours:14,rating:4.7,students:1120,price:28,oldPrice:45,badge:'',desc:'Campagnes Meta.'},
+{id:'c9c008ac-94f0-5c82-a2a8-00483fe8bd1e',slug:'tiktok-ads',cat:'biz',icon:'🎵',grad:'linear-gradient(135deg,#FDE047,#FACC15)',title:{fr:'TikTok Ads',ht:'TikTok Ads',en:'TikTok Ads'},level:'beginner',hours:12,rating:4.8,students:1340,price:25,oldPrice:40,badge:'',desc:'Publicité TikTok.'},
 {id:'038f775e-1085-54f6-9494-7090f3990086',slug:'shopify',cat:'biz',icon:'🛍️',grad:'linear-gradient(135deg,#10B981,#059669)',title:{fr:'Shopify',ht:'Shopify',en:'Shopify'},level:'beginner',hours:16,rating:4.8,students:980,price:30,oldPrice:50,badge:'',desc:'Créer sa boutique.'},
-{id:'93e20d80-da48-5fa2-974f-70cbbf87868a',slug:'email-marketing',cat:'biz',icon:'✉️',grad:'linear-gradient(135deg,#F59E0B,#2563EB)',title:{fr:'Email Marketing',ht:'Imèl Maketing',en:'Email Marketing'},level:'intermediate',hours:10,rating:4.6,students:760,price:22,oldPrice:36,badge:'',desc:'Automatisation et conversion.'},
-{id:'006ba974-6b47-5ca9-accf-a56cb66b3575',slug:'photographie-studio-2',cat:'photo',icon:'📷',grad:'linear-gradient(135deg,#06B6D4,#10B981)',title:{fr:'Photographie & Studio',ht:'Fotografi',en:'Photography & Studio'},level:'beginner',hours:26,rating:4.9,students:1310,price:30,oldPrice:52,badge:'hot',desc:'Réglages, lumière, portrait.'},
-{id:'5b5dd639-3b2d-5cbc-93d7-68e0de171680',slug:'retouche-lightroom',cat:'photo',icon:'🎨',grad:'linear-gradient(135deg,#8B5CF6,#EC4899)',title:{fr:'Retouche Lightroom',ht:'Retouch',en:'Lightroom'},level:'intermediate',hours:16,rating:4.8,students:840,price:20,oldPrice:34,badge:'',desc:'Colorimétrie et retouche.'},
-{id:'f8569558-b200-599b-ab71-35c503ea642e',slug:'photo-mariage',cat:'photo',icon:'💍',grad:'linear-gradient(135deg,#EC4899,#8B5CF6)',title:{fr:'Photo de mariage',ht:'Foto maryaj',en:'Wedding Photography'},level:'intermediate',hours:18,rating:4.9,students:640,price:35,oldPrice:58,badge:'',desc:'Couvrir un mariage.'},
-{id:'d548c333-3ffc-53f9-8a6a-779994045671',slug:'photo-produit',cat:'photo',icon:'📸',grad:'linear-gradient(135deg,#10B981,#06B6D4)',title:{fr:'Photo produit',ht:'Foto pwodwi',en:'Product Photography'},level:'intermediate',hours:12,rating:4.8,students:580,price:25,oldPrice:42,badge:'',desc:'Photos e-commerce.'},
-{id:'8eec87f2-f386-51d7-97e4-1ce01670ba71',slug:'montage-video',cat:'video',icon:'🎬',grad:'linear-gradient(135deg,#8B5CF6,#F59E0B)',title:{fr:'Montage vidéo — CapCut à Premiere',ht:'Montaj videyo',en:'Video Editing'},level:'beginner',hours:22,rating:4.8,students:1690,price:25,oldPrice:42,badge:'hot',desc:'Reels, TikTok, YouTube.'},
-{id:'49627bce-8b9b-5197-b0eb-d5f5838cba89',slug:'davinci-color',cat:'video',icon:'🌈',grad:'linear-gradient(135deg,#EC4899,#8B5CF6)',title:{fr:'DaVinci Resolve',ht:'DaVinci',en:'DaVinci Resolve'},level:'advanced',hours:18,rating:4.7,students:520,price:25,oldPrice:40,badge:'',desc:'Étalonnage cinéma.'},
-{id:'0ebd1fff-f6d4-5455-9d65-37e27cffbbb3',slug:'after-effects',cat:'video',icon:'✨',grad:'linear-gradient(135deg,#8B5CF6,#2563EB)',title:{fr:'After Effects',ht:'After Effects',en:'After Effects'},level:'advanced',hours:24,rating:4.8,students:680,price:35,oldPrice:60,badge:'',desc:'Animations et VFX.'},
+{id:'93e20d80-da48-5fa2-974f-70cbbf87868a',slug:'email-marketing',cat:'biz',icon:'✉️',grad:'linear-gradient(135deg,#FACC15,#2563EB)',title:{fr:'Email Marketing',ht:'Imèl Maketing',en:'Email Marketing'},level:'intermediate',hours:10,rating:4.6,students:760,price:22,oldPrice:36,badge:'',desc:'Automatisation et conversion.'},
+{id:'006ba974-6b47-5ca9-accf-a56cb66b3575',slug:'photographie-studio-2',cat:'photo',icon:'📷',grad:'linear-gradient(135deg,#FDE047,#10B981)',title:{fr:'Photographie & Studio',ht:'Fotografi',en:'Photography & Studio'},level:'beginner',hours:26,rating:4.9,students:1310,price:30,oldPrice:52,badge:'hot',desc:'Réglages, lumière, portrait.'},
+{id:'5b5dd639-3b2d-5cbc-93d7-68e0de171680',slug:'retouche-lightroom',cat:'photo',icon:'🎨',grad:'linear-gradient(135deg,#FACC15,#FDE047)',title:{fr:'Retouche Lightroom',ht:'Retouch',en:'Lightroom'},level:'intermediate',hours:16,rating:4.8,students:840,price:20,oldPrice:34,badge:'',desc:'Colorimétrie et retouche.'},
+{id:'f8569558-b200-599b-ab71-35c503ea642e',slug:'photo-mariage',cat:'photo',icon:'💍',grad:'linear-gradient(135deg,#FDE047,#FACC15)',title:{fr:'Photo de mariage',ht:'Foto maryaj',en:'Wedding Photography'},level:'intermediate',hours:18,rating:4.9,students:640,price:35,oldPrice:58,badge:'',desc:'Couvrir un mariage.'},
+{id:'d548c333-3ffc-53f9-8a6a-779994045671',slug:'photo-produit',cat:'photo',icon:'📸',grad:'linear-gradient(135deg,#10B981,#FDE047)',title:{fr:'Photo produit',ht:'Foto pwodwi',en:'Product Photography'},level:'intermediate',hours:12,rating:4.8,students:580,price:25,oldPrice:42,badge:'',desc:'Photos e-commerce.'},
+{id:'8eec87f2-f386-51d7-97e4-1ce01670ba71',slug:'montage-video',cat:'video',icon:'🎬',grad:'linear-gradient(135deg,#FACC15,#FACC15)',title:{fr:'Montage vidéo — CapCut à Premiere',ht:'Montaj videyo',en:'Video Editing'},level:'beginner',hours:22,rating:4.8,students:1690,price:25,oldPrice:42,badge:'hot',desc:'Reels, TikTok, YouTube.'},
+{id:'49627bce-8b9b-5197-b0eb-d5f5838cba89',slug:'davinci-color',cat:'video',icon:'🌈',grad:'linear-gradient(135deg,#FDE047,#FACC15)',title:{fr:'DaVinci Resolve',ht:'DaVinci',en:'DaVinci Resolve'},level:'advanced',hours:18,rating:4.7,students:520,price:25,oldPrice:40,badge:'',desc:'Étalonnage cinéma.'},
+{id:'0ebd1fff-f6d4-5455-9d65-37e27cffbbb3',slug:'after-effects',cat:'video',icon:'✨',grad:'linear-gradient(135deg,#FACC15,#2563EB)',title:{fr:'After Effects',ht:'After Effects',en:'After Effects'},level:'advanced',hours:24,rating:4.8,students:680,price:35,oldPrice:60,badge:'',desc:'Animations et VFX.'},
 {id:'8a5b663a-cc92-51f8-b9d5-94c81cad32dc',slug:'trading-debutant',cat:'biz',icon:'📈',grad:'linear-gradient(135deg,#10B981,#059669)',title:{fr:'Trading pour Débutants',ht:'Trading Debitan',en:'Trading for Beginners'},level:'beginner',hours:20,rating:4.8,students:1820,price:35,oldPrice:60,badge:'hot',desc:'Bourse, Forex, Crypto.'},
-{id:'ce5e48e8-8537-5f8f-a4ed-4f5c7e146151',slug:'trading-avance',cat:'biz',icon:'💹',grad:'linear-gradient(135deg,#F59E0B,#EF4444)',title:{fr:'Trading Avancé & Crypto',ht:'Trading Avanse',en:'Advanced Trading'},level:'advanced',hours:30,rating:4.7,students:940,price:45,oldPrice:80,badge:'',desc:'Stratégies avancées.'},
+{id:'ce5e48e8-8537-5f8f-a4ed-4f5c7e146151',slug:'trading-avance',cat:'biz',icon:'💹',grad:'linear-gradient(135deg,#FACC15,#EF4444)',title:{fr:'Trading Avancé & Crypto',ht:'Trading Avanse',en:'Advanced Trading'},level:'advanced',hours:30,rating:4.7,students:940,price:45,oldPrice:80,badge:'',desc:'Stratégies avancées.'},
 {id:'2086ecad-1e9d-5f02-a702-505d08c8014f',slug:'analyse-technique',cat:'biz',icon:'📊',grad:'linear-gradient(135deg,#10B981,#2563EB)',title:{fr:'Analyse Technique',ht:'Analiz Teknik',en:'Technical Analysis'},level:'intermediate',hours:16,rating:4.8,students:1120,price:30,oldPrice:50,badge:'',desc:'Chandeliers, indicateurs.'},
-{id:'3baae60f-e6be-5f16-83fb-744499dec280',slug:'creation-comptes',cat:'info',icon:'🔑',grad:'linear-gradient(135deg,#8B5CF6,#EC4899)',title:{fr:'Créer tous vos comptes',ht:'Kreye kont',en:'Create Accounts'},level:'beginner',hours:8,rating:4.9,students:2890,price:15,oldPrice:25,badge:'hot',desc:'Gmail, iCloud, Microsoft.'},
-{id:'a9e2197c-0988-50c6-9232-a81571c7d7b1',slug:'creation-cartes',cat:'info',icon:'💳',grad:'linear-gradient(135deg,#2563EB,#8B5CF6)',title:{fr:'Cartes bancaires',ht:'Kat labank',en:'Banking Cards'},level:'intermediate',hours:10,rating:4.7,students:1240,price:25,oldPrice:40,badge:'',desc:'Créer et utiliser des cartes.'},
-{id:'193d9031-3fb9-5767-8e33-3c061f5e1c72',slug:'cybersecurite-comptes',cat:'info',icon:'🛡️',grad:'linear-gradient(135deg,#EF4444,#8B5CF6)',title:{fr:'Protéger ses comptes',ht:'Pwoteje kont',en:'Protect Accounts'},level:'beginner',hours:8,rating:4.8,students:760,price:18,oldPrice:30,badge:'',desc:'2FA et sécurité.'},
+{id:'3baae60f-e6be-5f16-83fb-744499dec280',slug:'creation-comptes',cat:'info',icon:'🔑',grad:'linear-gradient(135deg,#FACC15,#FDE047)',title:{fr:'Créer tous vos comptes',ht:'Kreye kont',en:'Create Accounts'},level:'beginner',hours:8,rating:4.9,students:2890,price:15,oldPrice:25,badge:'hot',desc:'Gmail, iCloud, Microsoft.'},
+{id:'a9e2197c-0988-50c6-9232-a81571c7d7b1',slug:'creation-cartes',cat:'info',icon:'💳',grad:'linear-gradient(135deg,#2563EB,#FACC15)',title:{fr:'Cartes bancaires',ht:'Kat labank',en:'Banking Cards'},level:'intermediate',hours:10,rating:4.7,students:1240,price:25,oldPrice:40,badge:'',desc:'Créer et utiliser des cartes.'},
+{id:'193d9031-3fb9-5767-8e33-3c061f5e1c72',slug:'cybersecurite-comptes',cat:'info',icon:'🛡️',grad:'linear-gradient(135deg,#EF4444,#FACC15)',title:{fr:'Protéger ses comptes',ht:'Pwoteje kont',en:'Protect Accounts'},level:'beginner',hours:8,rating:4.8,students:760,price:18,oldPrice:30,badge:'',desc:'2FA et sécurité.'},
 {id:'dce99da6-0376-5f0b-b519-35eaa0521056',slug:'electronique-base',cat:'prog',icon:'🔌',grad:'linear-gradient(135deg,#0ea5e9,#6366f1)',title:{fr:'Électronique & Arduino',ht:'Arduino',en:'Electronics & Arduino'},level:'beginner',hours:16,rating:4.8,students:720,price:30,oldPrice:50,badge:'',desc:'Circuits et projets.'},
-{id:'a7a1e7d3-70cb-54e7-aa91-425cbfa51dec',slug:'raspberry-pi',cat:'prog',icon:'🥧',grad:'linear-gradient(135deg,#EC4899,#0ea5e9)',title:{fr:'Raspberry Pi & IoT',ht:'Raspberry Pi',en:'Raspberry Pi'},level:'intermediate',hours:20,rating:4.7,students:480,price:35,oldPrice:58,badge:'',desc:'Domotique et IoT.'},
+{id:'a7a1e7d3-70cb-54e7-aa91-425cbfa51dec',slug:'raspberry-pi',cat:'prog',icon:'🥧',grad:'linear-gradient(135deg,#FDE047,#0ea5e9)',title:{fr:'Raspberry Pi & IoT',ht:'Raspberry Pi',en:'Raspberry Pi'},level:'intermediate',hours:20,rating:4.7,students:480,price:35,oldPrice:58,badge:'',desc:'Domotique et IoT.'},
 {id:'deae1407-51fb-5bba-a706-b77c3f8e2c4c',slug:'robotique',cat:'prog',icon:'🤖',grad:'linear-gradient(135deg,#6366f1,#0ea5e9)',title:{fr:'Robotique',ht:'Robotik',en:'Robotics'},level:'intermediate',hours:22,rating:4.9,students:560,price:40,oldPrice:65,badge:'',desc:'Construisez vos robots.'}];
  
 // ============================================================
@@ -1526,7 +1526,7 @@ function viewPayment(id){
   return `
   <section style="padding-top:56px"><div class="container" style="max-width:900px">
     <div style="margin-bottom:20px;font-size:13px;color:var(--mut)"><a href="#/course/${esc(c.slug)}" style="color:var(--cyan)">← ${esc(title)}</a></div>
-    <div style="background:linear-gradient(135deg,rgba(37,99,235,.1),rgba(139,92,246,.1));border:1px solid var(--brd2);border-radius:var(--rxl);padding:28px;margin-bottom:28px">
+    <div style="background:linear-gradient(135deg,rgba(37,99,235,.1),rgba(250,204,21,.1));border:1px solid var(--brd2);border-radius:var(--rxl);padding:28px;margin-bottom:28px">
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
         <div style="width:76px;height:76px;border-radius:18px;background:${c.grad};display:grid;place-items:center;font-size:38px">${c.icon}</div>
         <div style="flex:1;min-width:200px"><div style="font-size:11.5px;font-weight:800;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px">Paiement</div><h1 style="font-size:21px;font-weight:900">${esc(title)}</h1></div>
@@ -1556,7 +1556,7 @@ function viewPayment(id){
       <div style="background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(245,158,11,.05));border:1px solid rgba(245,158,11,.4);border-radius:var(--rl);padding:40px;text-align:center">
         <div style="font-size:60px;margin-bottom:16px">⏳</div>
         <h2 style="font-size:21px;font-weight:900;margin-bottom:10px">Paiement en attente</h2>
-        <p style="color:var(--mut);font-size:14px;line-height:1.7;max-width:480px;margin:0 auto 20px">Vérification dans les <b style="color:#F59E0B">20 minutes</b>. Votre accès est activé dès la validation du paiement.</p>
+        <p style="color:var(--mut);font-size:14px;line-height:1.7;max-width:480px;margin:0 auto 20px">Vérification dans les <b style="color:#FACC15">20 minutes</b>. Votre accès est activé dès la validation du paiement.</p>
         <div style="background:var(--surf);border-radius:12px;padding:14px;max-width:360px;margin:0 auto 20px"><div style="font-size:11.5px;color:var(--mut);margin-bottom:4px">N° référence</div><div id="pref" style="font-family:monospace;font-weight:800;font-size:14px;color:var(--cyan)"></div></div>
         <a href="#/dashboard" class="btn bp">Tableau de bord</a>
       </div>
@@ -1627,7 +1627,7 @@ function viewDash(){
 function viewNotFound(){ return '<section style="padding-top:120px;text-align:center"><div class="container"><div style="font-size:110px;margin-bottom:18px">🧭</div><h1 style="font-size:28px;font-weight:900;margin-bottom:14px">Page introuvable</h1><a href="#/" class="btn bp bl">Accueil</a></div></section>'; }
  
 function heroSVG(){
-  return '<svg viewBox="0 0 500 500" style="width:100%;height:100%"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1E3D"/><stop offset="1" stop-color="#050D1F"/></linearGradient></defs><circle cx="250" cy="250" r="200" fill="url(#g1)" opacity=".15"><animate attributeName="r" values="200;220;200" dur="5s" repeatCount="indefinite"/></circle><circle cx="380" cy="150" r="100" fill="url(#g2)" opacity=".2"><animate attributeName="r" values="100;120;100" dur="4s" repeatCount="indefinite"/></circle><rect x="90" y="120" width="320" height="260" rx="20" fill="url(#g3)" stroke="rgba(96,165,250,.3)" stroke-width="1.5"/><rect x="115" y="150" width="90" height="10" rx="5" fill="#8B5CF6"><animate attributeName="width" values="90;140;90" dur="3s" repeatCount="indefinite"/></rect><rect x="115" y="172" width="180" height="7" rx="3.5" fill="#06B6D4" opacity=".8"/><rect x="130" y="190" width="120" height="7" rx="3.5" fill="#2563EB" opacity=".9"/><rect x="130" y="206" width="200" height="7" rx="3.5" fill="#8B5CF6" opacity=".7"/><rect x="115" y="224" width="80" height="7" rx="3.5" fill="#F59E0B" opacity=".85"/><circle cx="320" cy="240" r="36" fill="rgba(96,165,250,.15)" stroke="rgba(96,165,250,.5)" stroke-width="2"><animate attributeName="r" values="36;42;36" dur="2s" repeatCount="indefinite"/></circle><path d="M310 226v28l24-14z" fill="#fff"/></svg>';
+  return '<svg viewBox="0 0 500 500" style="width:100%;height:100%"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#FDE047"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FACC15"/><stop offset="1" stop-color="#FDE047"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1E3D"/><stop offset="1" stop-color="#050D1F"/></linearGradient></defs><circle cx="250" cy="250" r="200" fill="url(#g1)" opacity=".15"><animate attributeName="r" values="200;220;200" dur="5s" repeatCount="indefinite"/></circle><circle cx="380" cy="150" r="100" fill="url(#g2)" opacity=".2"><animate attributeName="r" values="100;120;100" dur="4s" repeatCount="indefinite"/></circle><rect x="90" y="120" width="320" height="260" rx="20" fill="url(#g3)" stroke="rgba(96,165,250,.3)" stroke-width="1.5"/><rect x="115" y="150" width="90" height="10" rx="5" fill="#FACC15"><animate attributeName="width" values="90;140;90" dur="3s" repeatCount="indefinite"/></rect><rect x="115" y="172" width="180" height="7" rx="3.5" fill="#FDE047" opacity=".8"/><rect x="130" y="190" width="120" height="7" rx="3.5" fill="#2563EB" opacity=".9"/><rect x="130" y="206" width="200" height="7" rx="3.5" fill="#FACC15" opacity=".7"/><rect x="115" y="224" width="80" height="7" rx="3.5" fill="#FACC15" opacity=".85"/><circle cx="320" cy="240" r="36" fill="rgba(96,165,250,.15)" stroke="rgba(96,165,250,.5)" stroke-width="2"><animate attributeName="r" values="36;42;36" dur="2s" repeatCount="indefinite"/></circle><path d="M310 226v28l24-14z" fill="#fff"/></svg>';
 }
  
 // ============================================================
@@ -1792,7 +1792,7 @@ function initParticles(){
     p.style.left = Math.random()*100 + '%';
     p.style.animationDuration = (10 + Math.random()*12) + 's';
     p.style.animationDelay = (Math.random()*12) + 's';
-    p.style.background = ['rgba(37,99,235,.7)','rgba(139,92,246,.7)','rgba(6,182,212,.7)'][Math.floor(Math.random()*3)];
+    p.style.background = ['rgba(37,99,235,.7)','rgba(250,204,21,.7)','rgba(37,99,235,.7)'][Math.floor(Math.random()*3)];
     p.style.width = (2 + Math.random()*5) + 'px';
     p.style.height = p.style.width;
     c.appendChild(p);
