@@ -367,7 +367,7 @@ html.motion-ready .reveal.on{opacity:1;transform:translate3d(0,0,0);will-change:
 .hero-slide:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,15,.92),rgba(3,6,15,.3) 75%),linear-gradient(0deg,rgba(3,6,15,.78),transparent 65%)}
 .hero-slide-label{position:absolute;z-index:2;left:26px;right:20px;bottom:28px;font-weight:900;font-size:clamp(18px,2.2vw,27px);color:#fff;text-shadow:0 2px 12px #000}
 .hero-slide-label small{display:block;color:#FDE047;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
-@keyframes hero35{0%,11%{opacity:1;transform:scale(1)}14.285%,100%{opacity:0;transform:scale(1.045)}}
+@keyframes hero35{0%,13.333%{opacity:1;transform:scale(1)}16.666%,100%{opacity:0;transform:scale(1.045)}}
 .hero-progress{position:absolute;z-index:4;left:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.16);overflow:hidden}
 .hero-progress:after{content:'';display:block;height:100%;width:100%;background:linear-gradient(90deg,#2563EB,#FDE047);transform-origin:left;animation:heroProgress 35s linear infinite}
 @keyframes heroProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -1243,6 +1243,7 @@ function viewHome(){
     return '<section style="padding-top:64px"><div class="container"><div class="sec-head"><div class="eyebrow">🎯 Chargement</div><h2>Chargement…</h2></div>' + skeletonCards(6) + '</div></section>';
   }
   const featured = state.courses.slice(0,8);
+  const heroFeatured = CATS.map(cat => state.courses.find(c => c.cat === cat.id)).filter(Boolean);
   const totalLessons = state.courses.reduce((a,c) => a + c.modules.reduce((x,m)=>x+m.lessons.length,0), 0);
   return `
   <section class="hero"><div class="container"><div class="hgrid">
@@ -1258,7 +1259,7 @@ function viewHome(){
         <div class="hstat"><b>🏆</b><span>Certificats</span></div>
       </div>
     </div>
-    <div class="hvis anim"><div class="hero-carousel" aria-label="Aperçu des formations">${featured.slice(0,7).map((c,i)=>{const photos={info:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=85',prog:'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1000&q=85',photo:'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1000&q=85',video:'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1000&q=85',biz:'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1000&q=85',web:'https://images.unsplash.com/photo-1547658719-da2b51169166?w=1000&q=85'};return '<div class="hero-slide" style="--delay:'+((i*5))+'s"><img src="'+(photos[c.cat]||photos.prog)+'" alt="'+esc(c.title[state.lang]||c.title.fr)+'" '+(i?'loading="lazy"':'fetchpriority="high"')+'><div class="hero-slide-label"><small>KZO Academy · Formation</small>'+esc(c.title[state.lang]||c.title.fr)+'</div></div>';}).join('')}</div><div class="hero-progress"></div></div>
+    <div class="hvis anim"><div class="hero-carousel" aria-label="Aperçu des formations">${heroFeatured.map((c,i)=>{const photos={info:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=85',prog:'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1000&q=85',photo:'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1000&q=85',video:'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1000&q=85',biz:'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1000&q=85',web:'https://images.unsplash.com/photo-1547658719-da2b51169166?w=1000&q=85'};return '<div class="hero-slide" style="--delay:'+((i*5))+'s"><img src="'+(photos[c.cat]||photos.prog)+'" alt="'+esc(c.title[state.lang]||c.title.fr)+'" '+(i?'loading="lazy"':'fetchpriority="high"')+'><div class="hero-slide-label"><small>KZO Academy · Formation</small>'+esc(c.title[state.lang]||c.title.fr)+'</div></div>';}).join('')}</div><div class="hero-progress"></div></div>
   </div></div></section>
   <div class="marquee" aria-hidden="true"><div class="mtrack">${[0,1].map(() => state.courses.slice(0,20).map(c => '<span>' + c.icon + ' ' + esc(c.title[state.lang]||c.title.fr) + '</span>').join('')).join('')}</div></div>
   <section><div class="container">
