@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#050D1F">
 <meta name="description" content="KZO Academy — Plateforme de formation moderne. Apprenez, pratiquez et réussissez avec des cours en français, créole et anglais.">
 <title>KZO Academy — Apprendre • Pratiquer • Réussir</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563EB'/%3E%3Ctext x='50' y='72' text-anchor='middle' font-family='Arial' font-size='62' font-weight='900' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23111D32'/%3E%3Cpath d='M9 18c8-3 15-2 23 3v34c-8-5-15-6-23-3zM55 18c-8-3-15-2-23 3v34c8-5 15-6 23-3z' fill='none' stroke='%23F7FAFF' stroke-width='3'/%3E%3Cpath d='m23 32 5-5-5-5m18 0-5 5 5 5' fill='none' stroke='%2372D6F5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark light">
@@ -32,7 +32,7 @@ const KZO = {
 };
 </script>
 <style>
-:root{--bg:#03060F;--bg2:#07142D;--bg3:#0B2147;--surf:rgba(13,38,78,.62);--brd:rgba(59,130,246,.2);--brd2:rgba(250,204,21,.35);--txt:#fff;--soft:#D7E4F8;--mut:#9BB2D5;--dim:#60789F;--blue:#2563EB;--cyan:#60A5FA;--violet:#FACC15;--green:#22C55E;--gold:#FACC15;--red:#EF4444;--grad:linear-gradient(135deg,#0B3A91,#2563EB 55%,#FACC15);--gradH:linear-gradient(110deg,#60A5FA 0%,#2563EB 48%,#FDE047 100%);--sh:0 12px 32px rgba(0,0,0,.42);--shl:0 24px 56px -12px rgba(0,0,0,.72);--r:16px;--rl:24px;--rxl:32px;--tb:72px}
+:root{--bg:#080D17;--bg2:#101A2B;--bg3:#17243A;--surf:rgba(20,34,54,.78);--brd:rgba(143,174,205,.16);--brd2:rgba(105,196,226,.34);--txt:#F4F7FB;--soft:#D5DFEA;--mut:#9BAEC3;--dim:#71849B;--blue:#4D91C8;--cyan:#79CBE6;--violet:#9AAFD0;--green:#55B98A;--gold:#E9B96B;--red:#D97878;--grad:linear-gradient(135deg,#315F8D,#4D91C8 68%,#79CBE6);--gradH:linear-gradient(110deg,#A8D8EA 0%,#6FB8D7 52%,#E9C58A 100%);--sh:0 12px 32px rgba(0,0,0,.3);--shl:0 24px 56px -12px rgba(0,0,0,.58);--r:16px;--rl:24px;--rxl:32px;--tb:72px}
 [data-theme="light"]{--bg:#F8FAFC;--bg2:#fff;--bg3:#F1F5F9;--surf:rgba(255,255,255,.9);--brd:rgba(15,30,61,.09);--brd2:rgba(15,30,61,.18);--txt:#0A1428;--soft:#334155;--mut:#64748B;--dim:#94A3B8}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -81,11 +81,11 @@ section{padding:80px 0;position:relative;z-index:1}
 .sec-head h2 .grad{background:var(--gradH);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shimmer 5s linear infinite}
 .sec-head p{color:var(--mut);font-size:16px;max-width:60ch;margin:0 auto}
 .logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-1px}
-.logo .mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#2563EB,#FDE047,#FACC15);display:grid;place-items:center;box-shadow:0 0 0 2px rgba(96,165,250,.25),0 10px 28px -8px rgba(37,99,235,.6)}
-.logo .mark svg{width:26px;height:26px}
-.logo .txt b{font-size:21px;font-weight:900;background:linear-gradient(180deg,#fff 0%,#C7D2E0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+.logo .mark{width:50px;height:50px;border-radius:15px;background:linear-gradient(145deg,#294968,#172B43);display:grid;place-items:center;border:1px solid rgba(121,203,230,.28);box-shadow:0 8px 24px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.12)}
+.logo .mark svg{width:34px;height:34px}.logo .txt b em{font-style:normal;color:#83CDE5}.logo .txt small{letter-spacing:2px;color:#9EB8CE}
+.logo .txt b{font-size:19px;font-weight:900;color:#F4F7FB;display:block;letter-spacing:-.5px}
 [data-theme="light"] .logo .txt b{background:linear-gradient(180deg,#0A1428 0%,#2563EB 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo .txt small{font-size:9.5px;font-weight:700;letter-spacing:2.5px;color:var(--cyan);text-transform:uppercase}
+.logo .txt small{font-size:8px;font-weight:800;letter-spacing:1.8px;color:#9EB8CE;text-transform:uppercase}
 #topbar{position:sticky;top:0;z-index:200;height:var(--tb);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--brd)}
 .tbin{max-width:1320px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;gap:16px}
 .nav{display:flex;gap:2px;margin-left:14px}
@@ -355,24 +355,46 @@ html.motion-ready .reveal.on{opacity:1;transform:translate3d(0,0,0);will-change:
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;transform:none!important;scroll-snap-type:none!important}html.motion-ready .reveal:not(.on){opacity:1!important}.orb,.particles{display:none!important}#kzocb::after{display:none!important}.mtrack{animation:none!important}}
 
 
-/* KZO black, blue and yellow visual system */
-.btn.bp,.cbdg.hot,.hbdg{background:var(--grad);color:#fff;border-color:rgba(250,204,21,.35)}
-.btn.bg{border-color:rgba(250,204,21,.35)}
-.ccard:hover{border-color:rgba(250,204,21,.55);box-shadow:0 18px 42px rgba(2,8,23,.48),0 0 0 1px rgba(250,204,21,.12)}
-.sec-head .eyebrow,.ccat,.cptag{color:#FDE047}
-.hvis{position:relative;min-height:360px;isolation:isolate;border:1px solid rgba(250,204,21,.28);border-radius:30px;overflow:hidden;background:linear-gradient(145deg,#07142D,#0B2C63 58%,#101827);box-shadow:0 28px 70px rgba(0,0,0,.45)}
+/* KZO Academy refined visual identity */
+:root{--blue:#4D91C8;--cyan:#79CBE6;--gold:#E9B96B;--brd2:rgba(121,203,230,.3);--grad:linear-gradient(135deg,#315F8D,#4D91C8 68%,#79CBE6);--gradH:linear-gradient(110deg,#B6DCEB 0%,#79CBE6 56%,#E9C58A 100%)}
+[data-theme="light"]{--blue:#3677AC;--cyan:#397FA8;--gold:#A97837;--grad:linear-gradient(135deg,#315F8D,#4D91C8 68%,#79CBE6);--gradH:linear-gradient(110deg,#315F8D,#4D91C8 65%,#A97837)}
+.btn.bp,.cbdg.hot,.hbdg{background:var(--grad);color:#fff;border-color:rgba(121,203,230,.25)}
+.btn.bg{border-color:rgba(121,203,230,.22)}
+.ccard:hover{border-color:rgba(121,203,230,.42);box-shadow:0 18px 42px rgba(2,8,23,.4),0 0 0 1px rgba(121,203,230,.08)}
+.sec-head .eyebrow,.ccat{color:#9BD7E9}.cptag{color:#F2D4A5}
+.o1{background:radial-gradient(circle,rgba(65,132,183,.55),transparent 70%)}.o2{background:radial-gradient(circle,rgba(117,192,215,.3),transparent 70%);opacity:.16}.o3{background:radial-gradient(circle,rgba(51,86,132,.42),transparent 70%)}.o4{background:radial-gradient(circle,rgba(215,171,105,.2),transparent 70%);opacity:.15}
+.bggrid{opacity:.2;background-image:linear-gradient(rgba(121,203,230,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(121,203,230,.055) 1px,transparent 1px)}
+.particles .ptc{background:rgba(121,203,230,.55)!important;box-shadow:0 0 9px rgba(121,203,230,.35)}
+.logo .mark{position:relative;overflow:hidden;animation:brandBreath 5s ease-in-out infinite}
+.logo .mark:after{content:'';position:absolute;inset:-60%;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);transform:translateX(-65%);animation:brandSweep 7s ease-in-out infinite}
+@keyframes brandBreath{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.12)}50%{box-shadow:0 10px 28px rgba(54,119,172,.22),inset 0 1px 0 rgba(255,255,255,.18)}}
+@keyframes brandSweep{0%,65%,100%{transform:translateX(-65%)}80%{transform:translateX(65%)}}
+.hvis{position:relative;min-height:390px;isolation:isolate;border:1px solid rgba(121,203,230,.22);border-radius:30px;overflow:hidden;background:linear-gradient(145deg,#101A2B,#1B3551 58%,#17243A);box-shadow:0 28px 70px rgba(0,0,0,.38);transform:translateZ(0)}
 .hero-carousel{position:absolute;inset:0;overflow:hidden}
-.hero-slide{position:absolute;inset:0;opacity:0;animation:hero35 35s linear infinite;animation-delay:var(--delay);will-change:opacity,transform}
-.hero-slide img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transform:scale(1.04)}
-.hero-slide:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,15,.92),rgba(3,6,15,.3) 75%),linear-gradient(0deg,rgba(3,6,15,.78),transparent 65%)}
-.hero-slide-label{position:absolute;z-index:2;left:26px;right:20px;bottom:28px;font-weight:900;font-size:clamp(18px,2.2vw,27px);color:#fff;text-shadow:0 2px 12px #000}
-.hero-slide-label small{display:block;color:#FDE047;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
-@keyframes hero35{0%,13.333%{opacity:1;transform:scale(1)}16.666%,100%{opacity:0;transform:scale(1.045)}}
-.hero-progress{position:absolute;z-index:4;left:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.16);overflow:hidden}
-.hero-progress:after{content:'';display:block;height:100%;width:100%;background:linear-gradient(90deg,#2563EB,#FDE047);transform-origin:left;animation:heroProgress 35s linear infinite}
+.hero-slide{position:absolute;inset:0;opacity:0;animation:hero35 35s ease-in-out infinite;animation-delay:var(--delay);will-change:opacity,transform}
+.hero-slide img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.08);transform:scale(1.13);animation:heroKenBurns 35s ease-in-out infinite;animation-delay:var(--delay)}
+.hero-slide:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,23,.86),rgba(8,13,23,.18) 82%),linear-gradient(0deg,rgba(8,13,23,.82),transparent 68%)}
+.hero-slide-label{position:absolute;z-index:2;left:26px;right:20px;bottom:28px;font-weight:900;font-size:clamp(18px,2.2vw,27px);color:#fff;text-shadow:0 2px 12px #000;animation:labelLift 35s ease-in-out infinite;animation-delay:var(--delay)}
+.hero-slide-label small{display:block;color:#A9DDED;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
+@keyframes hero35{0%,2%{opacity:0}5%,13.2%{opacity:1}16.4%,100%{opacity:0}}
+@keyframes heroKenBurns{0%,16%{transform:scale(1.13) translate3d(-1%,0,0)}16.5%,100%{transform:scale(1.22) translate3d(1%,-1%,0)}}
+@keyframes labelLift{0%,4%{opacity:0;transform:translateY(16px)}8%,14%{opacity:1;transform:translateY(0)}17%,100%{opacity:0;transform:translateY(-8px)}}
+.hero-progress{position:absolute;z-index:4;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.16);overflow:hidden}
+.hero-progress:after{content:'';display:block;height:100%;width:100%;background:linear-gradient(90deg,#4D91C8,#79CBE6,#E9B96B);transform-origin:left;animation:heroProgress 35s linear infinite}
 @keyframes heroProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.hero-slide,.hero-progress:after{animation:none}.hero-slide{opacity:0}.hero-slide:first-child{opacity:1}}
-@media(max-width:768px){.hvis{min-height:260px}.hero-slide-label{left:18px;bottom:20px}}
+.ccover{background:#101A2B}
+.ccover .ccart{filter:saturate(.82) contrast(1.06)}
+.ccard:hover .ccart{transform:scale(1.08)}
+.ccard .ccover:before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(135deg,rgba(15,32,52,.08),rgba(8,13,23,.35))}
+.ccard .ccover .cico{backdrop-filter:blur(14px)}
+.btn.bp{box-shadow:0 10px 24px -12px rgba(77,145,200,.62)}
+.btn.bp:hover{box-shadow:0 16px 34px -12px rgba(77,145,200,.68)}
+.eyebrow{background:rgba(121,203,230,.08);border-color:rgba(121,203,230,.18);color:#A6D9E9}
+.reveal{transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.25,1)}
+.reveal.on{animation:revealSettle .7s cubic-bezier(.2,.75,.25,1) both}
+@keyframes revealSettle{from{opacity:.25;transform:translateY(24px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.hero-slide,.hero-slide img,.hero-slide-label,.hero-progress:after,.logo .mark,.logo .mark:after{animation:none!important}.hero-slide{opacity:0}.hero-slide:first-child{opacity:1}.hero-slide:first-child img,.hero-slide:first-child .hero-slide-label{animation:none!important;transform:none;opacity:1}}
+@media(max-width:768px){.hvis{min-height:280px}.hero-slide-label{left:18px;bottom:20px}.logo .mark{width:44px;height:44px}.logo .mark svg{width:30px;height:30px}}
 </style>
 </head>
 <body>
@@ -387,8 +409,8 @@ html.motion-ready .reveal.on{opacity:1;transform:translate3d(0,0,0);will-change:
 <header id="topbar">
 <div class="tbin">
 <a href="#/" class="logo" aria-label="KZO Academy — Accueil">
-<span class="mark"><svg viewBox="0 0 100 100" fill="none"><path d="M30 20v60M30 50l30-30M30 50l30 30" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 22l4 8 9 1-6.5 6 1.5 9L68 42l-8 4 1.5-9-6.5-6 9-1z" fill="#FBBF24"/></svg></span>
-<span class="txt"><b>KZO</b><small>ACADEMY</small></span>
+<span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M9 17.5c8-3.2 15.7-2.2 23 3v34c-7.3-5.2-15-6.2-23-3v-34Z" stroke="#F7FAFF" stroke-width="3.2" stroke-linejoin="round"/><path d="M55 17.5c-8-3.2-15.7-2.2-23 3v34c7.3-5.2 15-6.2 23-3v-34Z" stroke="#F7FAFF" stroke-width="3.2" stroke-linejoin="round"/><path d="m23 32 5-5-5-5M41 22l-5 5 5 5M29 39l6-14" stroke="#72D6F5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="10" r="3" fill="#F4B860"/></svg></span>
+<span class="txt"><b>KZO <em>ACADEMY</em></b><small>LEARN · BUILD · GROW</small></span>
 </a>
 <nav class="nav" id="nav" aria-label="Navigation principale"></nav>
 <div class="tbr">
@@ -1259,7 +1281,7 @@ function viewHome(){
         <div class="hstat"><b>🏆</b><span>Certificats</span></div>
       </div>
     </div>
-    <div class="hvis anim"><div class="hero-carousel" aria-label="Aperçu des formations">${heroFeatured.map((c,i)=>{const photos={info:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=85',prog:'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1000&q=85',photo:'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1000&q=85',video:'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1000&q=85',biz:'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1000&q=85',web:'https://images.unsplash.com/photo-1547658719-da2b51169166?w=1000&q=85'};return '<div class="hero-slide" style="--delay:'+((i*5))+'s"><img src="'+(photos[c.cat]||photos.prog)+'" alt="'+esc(c.title[state.lang]||c.title.fr)+'" '+(i?'loading="lazy"':'fetchpriority="high"')+'><div class="hero-slide-label"><small>KZO Academy · Formation</small>'+esc(c.title[state.lang]||c.title.fr)+'</div></div>';}).join('')}</div><div class="hero-progress"></div></div>
+    <div class="hvis anim"><div class="hero-carousel" aria-label="Aperçu des formations">${heroFeatured.map((c,i)=>{const photos={info:'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=88',prog:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=88',photo:'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1200&q=88',video:'https://images.unsplash.com/photo-1536240478700-b869070f9279?w=1200&q=88',biz:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=88',web:'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=1200&q=88'};return '<div class="hero-slide" style="--delay:'+((i*5))+'s"><img src="'+(photos[c.cat]||photos.prog)+'" alt="'+esc(c.title[state.lang]||c.title.fr)+'" '+(i?'loading="lazy"':'fetchpriority="high"')+'><div class="hero-slide-label"><small>KZO Academy · Formation</small>'+esc(c.title[state.lang]||c.title.fr)+'</div></div>';}).join('')}</div><div class="hero-progress"></div></div>
   </div></div></section>
   <div class="marquee" aria-hidden="true"><div class="mtrack">${[0,1].map(() => state.courses.slice(0,20).map(c => '<span>' + c.icon + ' ' + esc(c.title[state.lang]||c.title.fr) + '</span>').join('')).join('')}</div></div>
   <section><div class="container">
@@ -1967,12 +1989,38 @@ window.addEventListener('hashchange', render);
   // ---------- 1) IMaj REFERANS POU CHAK KATEGORI KOU ----------
   // Ou ka ranplase URL sa yo ak pwòp imaj ou pita.
   var COURSE_IMAGES = {
-    'info':   'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80', // IT / repair
-    'prog':   'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80', // programming code
-    'photo':  'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&q=80', // photography
-    'video':  'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&q=80', // video editing
-    'biz':    'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&q=80', // business
-    'web':    'https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80'  // web design
+    'info': [
+      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=88',
+      'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=88',
+      'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=88',
+      'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&q=88'
+    ],
+    'prog': [
+      'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=88',
+      'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=900&q=88',
+      'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900&q=88',
+      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&q=88'
+    ],
+    'photo': [
+      'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=900&q=88',
+      'https://images.unsplash.com/photo-1502982520700-bfff97f2ecac?w=900&q=88',
+      'https://images.unsplash.com/photo-1510127034890-5fae9f4c4c7d?w=900&q=88'
+    ],
+    'video': [
+      'https://images.unsplash.com/photo-1536240478700-b869070f9279?w=900&q=88',
+      'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=900&q=88',
+      'https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=900&q=88'
+    ],
+    'biz': [
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=88',
+      'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&q=88',
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=88'
+    ],
+    'web': [
+      'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=900&q=88',
+      'https://images.unsplash.com/photo-1547658719-da2b51169166?w=900&q=88',
+      'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=88'
+    ]
   };
 
   // ---------- 2) LOGO SVG OFISYÈL POU PEMAN ----------
@@ -1994,7 +2042,11 @@ window.addEventListener('hashchange', render);
       // Kategori a soti dirèkteman nan done kou a.
       var cat = card.dataset.cat || 'prog';
       var catEl = card.querySelector('.ccat');
-      var imgUrl = COURSE_IMAGES[cat] || COURSE_IMAGES['prog'];
+      var pool = COURSE_IMAGES[cat] || COURSE_IMAGES['prog'];
+      var titleText = (card.querySelector('.cbody h3') || card).textContent || '';
+      var hash = 0;
+      for(var hi=0;hi<titleText.length;hi++) hash = ((hash<<5)-hash+titleText.charCodeAt(hi))|0;
+      var imgUrl = pool[Math.abs(hash)%pool.length];
 
       // Kreye imaj la
       var img = document.createElement('img');
@@ -2069,7 +2121,7 @@ window.addEventListener('hashchange', render);
   setTimeout(tick, 400);
   setTimeout(tick, 1200);
 
-  console.log('[KZO Patch] ✓ Imaj kou + espas + logo peman aktive');
+  console.log('[KZO Academy] ✓ Brand rafine, imaj futuris ak animasyon aktive');
 })();
 </script>
 <!-- ==================== FIN KZO IMAGES + LOGO PATCH ==================== -->
