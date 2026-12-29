@@ -4,6 +4,7 @@ const allowedOrigins = new Set([
   "https://kzo-academy.com",
   "https://kzo-academy-ht.vercel.app",
   "https://kzo-academy.vercel.app",
+  "https://kzo-academy-git-security-preview-kzo-academy.vercel.app",
 ]);
 
 const corsHeaders = (origin: string | null) => ({
