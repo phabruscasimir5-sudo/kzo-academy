@@ -35,7 +35,7 @@
 <script>
 const SUPABASE_URL='https://fppqdvmqirertpukikjq.supabase.co';
 const SUPABASE_KEY='sb_publishable_QI7lcpa-3GwyIjDw_eCshg_MMahkv7m';
-const client=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+let client;
 const request=document.getElementById('request'),change=document.getElementById('change'),message=document.getElementById('message');
 function tell(text){message.textContent=text;message.style.display='block'}
 function showChange(){request.classList.add('hide');change.classList.remove('hide');message.style.display='none'}
