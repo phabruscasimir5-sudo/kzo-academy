@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ht">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#091321">
+<title>KZO Academy | Sekirite Administratè</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#091321;--panel:#12243a;--line:#29415d;--text:#edf5ff;--muted:#9bb0c8;--cyan:#55d6d0;--blue:#60a5fa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 0,#193656,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif}.panel{width:min(100%,460px);background:linear-gradient(145deg,#142941,#0e1c2d);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 24px 70px #0006}.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.logo{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#4388d3,#5bd4ce);color:#071625;font-size:23px;font-weight:900}.brand b{display:block;letter-spacing:.5px}.brand small,.muted{color:var(--muted)}h1{font-size:25px;margin:0 0 7px}p{margin:0 0 20px;color:var(--muted)}label{display:block;font-size:13px;margin:15px 0 7px;color:#c8d7e8}input{width:100%;padding:14px;border:1px solid #38516e;border-radius:11px;background:#091727;color:white;font:inherit;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55d6d022}button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:11px;background:linear-gradient(110deg,#4b9be8,#55d6d0);color:#071625;font-weight:850;font-size:14px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.msg{display:none;margin-top:16px;padding:12px;border-radius:10px;background:#1a3048;color:#d8eaff;font-size:13px;overflow-wrap:anywhere}.back{display:inline-block;margin-top:20px;color:var(--cyan);text-decoration:none;font-size:13px}.hide{display:none!important}
+</style>
+</head>
+<body>
+<main class="panel">
+<div class="brand"><div class="logo">K</div><div><b>KZO ACADEMY</b><small>ADMIN SECURITY</small></div></div>
+<section id="request">
+<h1>Pwoteje espas administratè a</h1>
+<p>Antre adrès imel administratè a. N ap voye yon lyen sekirize pou ou kreye oswa chanje modpas ou.</p>
+<label for="email">Imel administratè</label>
+<input id="email" type="email" autocomplete="email" value="phabruscasimir5@gmail.com" required>
+<button id="send">Voye lyen pou kreye modpas</button>
+</section>
+<section id="change" class="hide">
+<h1>Kreye nouvo modpas</h1>
+<p>Chwazi yon modpas ou pap itilize sou lòt sit. Pa pataje li ak pèsonn.</p>
+<label for="password">Nouvo modpas</label>
+<input id="password" type="password" autocomplete="new-password" minlength="8" placeholder="Omwen 8 karaktè">
+<label for="confirm">Konfime modpas la</label>
+<input id="confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Ekri modpas la ankò">
+<button id="save">Anrejistre nouvo modpas</button>
+</section>
+<div id="message" class="msg" role="status" aria-live="polite"></div>
+<a class="back" href="/admin/">← Retounen nan tablodbò a</a>
+</main>
+<script>
+const SUPABASE_URL='https://fppqdvmqirertpukikjq.supabase.co';
+const SUPABASE_KEY='sb_publishable_QI7lcpa-3GwyIjDw_eCshg_MMahkv7m';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const request=document.getElementById('request'),change=document.getElementById('change'),message=document.getElementById('message');
+function tell(text){message.textContent=text;message.style.display='block'}
+function showChange(){request.classList.add('hide');change.classList.remove('hide');message.style.display='none'}
+client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'&&session)showChange()});
+(async()=>{const {data}=await client.auth.getSession();if(data.session&&location.hash.includes('type=recovery'))showChange()})();
+document.getElementById('send').addEventListener('click',async()=>{
+ const button=document.getElementById('send'),email=document.getElementById('email').value.trim();
+ if(!email){tell('Antre adrès imel administratè a.');return}
+ button.disabled=true;button.textContent='Ap voye...';
+ const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/admin/access.html'});
+ button.disabled=false;button.textContent='Voye lyen pou kreye modpas';
+ tell(error?'Nou pa t kapab voye imel la. Verifye koneksyon an epi eseye ankò.':'Si adrès imel la egziste, Supabase ap voye yon lyen pou kreye nouvo modpas la. Tcheke bwat resepsyon ak spam ou.');
+});
+document.getElementById('save').addEventListener('click',async()=>{
+ const button=document.getElementById('save'),password=document.getElementById('password').value,confirm=document.getElementById('confirm').value;
+ if(password.length<8){tell('Modpas la dwe gen omwen 8 karaktè.');return}
+ if(password!==confirm){tell('De modpas yo pa menm.');return}
+ button.disabled=true;button.textContent='Ap anrejistre...';
+ const {error}=await client.auth.updateUser({password});
+ button.disabled=false;button.textContent='Anrejistre nouvo modpas';
+ if(error){tell('Nou pa t kapab chanje modpas la. Louvri lyen imel la ankò epi eseye.');return}
+ tell('Modpas la chanje. Ou ka retounen nan tablodbò a.');document.getElementById('password').value='';document.getElementById('confirm').value='';
+});
+</script>
+</body></html>
