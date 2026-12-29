@@ -409,9 +409,9 @@ html.motion-ready .reveal.on{opacity:1;transform:translate3d(0,0,0);will-change:
  
 <button id="kzocb" aria-label="Ouvrir l'assistant KZO">💬</button>
 <div id="kzocp" role="dialog" aria-label="Assistant KZO">
-<div class="ch"><div class="av" aria-hidden="true">🤖</div><div><b>KZO Assistant</b><small>IA · 24/7</small></div><button class="cls" id="kzoclose" aria-label="Fermer">×</button></div>
-<div class="cbody2" id="kzobody"><div class="cmsg a">Bonjour 👋 Posez-moi une question sur nos formations !</div></div>
-<div class="chfoot"><input id="kzoinput" placeholder="Posez votre question…" aria-label="Votre message"><button id="kzosend" aria-label="Envoyer">➤</button></div>
+<div class="ch"><div class="av" aria-hidden="true">🤖</div><div><b>KZO Assistant</b><small>Assistant · bêta</small></div><button class="cls" id="kzoclose" aria-label="Fermer">×</button></div>
+<div class="cbody2" id="kzobody" role="log" aria-live="polite" aria-relevant="additions"><div class="cmsg a">Bonjour 👋 Posez-moi une question sur nos formations !</div></div>
+<div class="chfoot"><input id="kzoinput" maxlength="1200" placeholder="Posez votre question…" aria-label="Votre message"><button id="kzosend" aria-label="Envoyer">➤</button></div>
 </div>
  
 <div id="toasts" role="region" aria-live="polite" aria-label="Notifications"></div>
@@ -1798,7 +1798,7 @@ function initParticles(){
   function add(role, content){ 
     const d = document.createElement('div'); 
     d.className = 'cmsg ' + role; 
-    d.innerHTML = content; 
+    d.textContent = content; 
     body.appendChild(d); 
     body.scrollTop = body.scrollHeight;
   }
