@@ -1222,9 +1222,8 @@ function courseCard(c, delay){
   const cat = CATS.find(x => x.id === c.cat) || CATS[0];
   const p = courseProgress(c.slug);
   const coverId = CATS.some(x => x.id === c.cat) ? c.cat : CATS[0].id;
-  return '<a href="#/course/' + c.slug + '" class="ccard anim" style="animation-delay:' + delay + 's">' +
+  return '<a href="#/course/' + c.slug + '" class="ccard anim" data-cat="' + esc(c.cat) + '" style="animation-delay:' + delay + 's">' +
     '<div class="ccover"><div class="ccbg" style="background:' + c.grad + '"></div>' +
-      '<img class="ccart" src="assets/course-covers/' + coverId + '.svg" alt="' + esc(cat.name[state.lang]) + '" loading="lazy" decoding="async">' +
       '<span class="cico">' + c.icon + '</span>' +
       (c.price===0 ? '<span class="cbdg free">' + t('free') + '</span>' : (c.badge==='hot' ? '<span class="cbdg hot">🔥</span>' : '')) +
       '<span class="cptag">' + (c.price===0 ? t('free') : '$' + c.price) + '</span></div>' +
@@ -1991,20 +1990,9 @@ window.addEventListener('hashchange', render);
       var cover = card.querySelector('.ccover');
       if(!cover) return;
 
-      // Detekte kategori a soti nan class oswa kontni
-      var cat = '';
+      // Kategori a soti dirèkteman nan done kou a.
+      var cat = card.dataset.cat || 'prog';
       var catEl = card.querySelector('.ccat');
-      if(catEl){
-        var txt = (catEl.textContent || '').toLowerCase();
-        if(txt.indexOf('informat') > -1 || txt.indexOf('it') > -1) cat = 'info';
-        else if(txt.indexOf('program') > -1 || txt.indexOf('dev') > -1) cat = 'prog';
-        else if(txt.indexOf('photo') > -1) cat = 'photo';
-        else if(txt.indexOf('video') > -1 || txt.indexOf('montage') > -1) cat = 'video';
-        else if(txt.indexOf('business') > -1 || txt.indexOf('biz') > -1) cat = 'biz';
-        else if(txt.indexOf('web') > -1 || txt.indexOf('site') > -1) cat = 'web';
-      }
-
-      // Si pa gen kategori, pran yon imaj jenerik
       var imgUrl = COURSE_IMAGES[cat] || COURSE_IMAGES['prog'];
 
       // Kreye imaj la
