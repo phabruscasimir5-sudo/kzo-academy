@@ -1838,18 +1838,41 @@ function initParticles(){
     }
     return 'Reformulez, ou essayez: <b>"Quels sont vos tarifs ?"</b>, <b>"Parle-moi de Python"</b>, ou <b>"Comment obtenir un certificat ?"</b>';
   }
-  function ask(q){ 
-    if(!q.trim()) return; 
-    add('u', esc(q)); 
-    input.value = ''; 
+  async function ask(q){
+    q = String(q || '').trim();
+    if(!q) return;
+    if(q.length > 1200){
+      add('a', 'Votre message est trop long. Limitez-le à 1 200 caractères.');
+      return;
+    }
+    add('u', esc(q));
+    input.value = '';
+    send.disabled = true;
     const thinking = document.createElement('div');
     thinking.className = 'cmsg a';
-    thinking.innerHTML = '<span style="opacity:.6">●●●</span>';
-    body.appendChild(thinking); body.scrollTop = body.scrollHeight;
-    setTimeout(() => {
+    thinking.textContent = 'KZO Assistant réfléchit…';
+    body.appendChild(thinking);
+    body.scrollTop = body.scrollHeight;
+    try {
+      const { data, error } = await sb.functions.invoke('kzo-assistant', {
+        body: { message: q, language: state.lang }
+      });
       thinking.remove();
-      add('a', reply(q));
-    }, 400 + Math.random()*400);
+      if(error) throw error;
+      if(!data || typeof data.answer !== 'string') throw new Error('Réponse invalide');
+      const answer = document.createElement('div');
+      answer.className = 'cmsg a';
+      answer.textContent = data.answer;
+      body.appendChild(answer);
+      body.scrollTop = body.scrollHeight;
+    } catch(err) {
+      thinking.remove();
+      add('a', 'L’assistant IA est temporairement indisponible. Réessayez plus tard ou contactez notre équipe.');
+      console.error('KZO assistant request failed:', err);
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
   }
   send.addEventListener('click', () => ask(input.value));
   input.addEventListener('keypress', e => { if(e.key === 'Enter'){ e.preventDefault(); ask(input.value); } });
