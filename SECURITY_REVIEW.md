@@ -14,6 +14,15 @@ Production status: unchanged during this review.
 7. The admin page uses Supabase Auth and checks the profile role. Database RLS remains the actual authorization boundary; hiding the admin UI is not sufficient.
 8. The existing assistant claims to be "IA 24/7" despite using fixed local responses. This wording should be corrected until the server AI endpoint is configured.
 
+## Free preview hardening completed
+
+- Chat messages are now inserted with `textContent`, not `innerHTML`. This prevents message text from being interpreted as HTML.
+- The assistant input has a 1,200-character browser limit, matching the server-side validation.
+- The chat log now exposes an accessible live region for new messages.
+- The assistant label now says beta instead of claiming guaranteed 24/7 AI availability.
+
+These changes are committed only to `security-preview`. They do not deploy the Edge Function, configure an AI provider key, change Supabase, or affect production.
+
 ## AI endpoint prepared
 
 The Edge Function source is in `supabase/functions/kzo-assistant/index.ts`.
