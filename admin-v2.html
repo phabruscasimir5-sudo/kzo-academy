@@ -692,11 +692,10 @@ window.makeStudent = async (id) => {
  
 // ---------- PROOFS (bucket privé → lien signé 5 min) ----------
 window.openProof = async (v) => {
-  const m = String(v).match(/payment-proofs\/(.+?)(?:\?|$)/);
-  const path = m ? decodeURIComponent(m[1]) : String(v);
-  const { data, error } = await sb.storage.from('payment-proofs').createSignedUrl(path, 300);
-  if(error || !data){ toast('Prèv la pa disponib','err'); return; }
-  window.open(data.signedUrl, '_blank', 'noopener');
+ const m=String(v).match(/payment-proofs\\/(.+?)(?:\\?|$)/); const path=m?decodeURIComponent(m[1]):String(v).replace(/^\\/+/, '');
+ const {data,error}=await sb.storage.from('payment-proofs').createSignedUrl(path,300);
+ if(error||!data){toast('Prèv la pa disponib','err');return;}
+ openModal('<h2>Prèv peman</h2><img class="proof-preview" style="width:100%;max-height:72vh;object-fit:contain" src="'+esc(data.signedUrl)+'" alt="Prèv peman"><div class="modal-actions"><button class="btn btn-ghost" onclick="closeModal()">Fèmen</button><a class="btn btn-primary" href="'+esc(data.signedUrl)+'" target="_blank" rel="noopener">Louvri imaj</a></div>');
 };
 // Déconnexion automatique après 30 min d'inactivité
 (function(){ let t; const reset = () => { clearTimeout(t); if(state.user) t = setTimeout(async () => { await sb.auth.signOut(); location.reload(); }, 30*60*1000); };
@@ -704,41 +703,22 @@ window.openProof = async (v) => {
  
 // ---------- PAYMENTS ----------
 async function renderPayments(){
-  const { data: payments } = await sb.from('payments')
-    .select('*, profiles(full_name, email), courses(title)')
-    .order('created_at',{ascending:false});
-  const p = payments||[];
-  $('#main').innerHTML = `
-    <div class="head"><div><h1>💰 Peman</h1><p>${p.length} peman</p></div></div>
-    <div class="grid g4" style="margin-bottom:24px">
-      <div class="card stat"><b>${p.filter(x=>x.status==='pending').length}</b><span>An atant</span></div>
-      <div class="card stat"><b>${p.filter(x=>x.status==='approved').length}</b><span>Valide</span></div>
-      <div class="card stat"><b>${p.filter(x=>x.status==='rejected').length}</b><span>Refize</span></div>
-      <div class="card stat"><b>${money(p.filter(x=>x.status==='approved').reduce((a,x)=>a+Number(x.amount||0),0))}</b><span>Revni</span></div>
-    </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Elèv</th><th>Kou</th><th>Metòd</th><th>Ref</th><th>Montan</th><th>Prèv</th><th>Dat</th><th>Estati</th><th>Aksyon</th></tr></thead>
-        <tbody>
-          ${p.map(x=>`
-            <tr>
-              <td><b>${esc(x.profiles?.full_name||'—')}</b><br><span style="color:var(--muted);font-size:11.5px">${esc(x.profiles?.email||'')}</span></td>
-              <td>${esc(x.courses?.title||'—')}</td>
-              <td><span class="pill">${esc(x.method||'—')}</span></td>
-              <td style="font-family:monospace;font-size:11.5px">${esc(x.transaction_id||'—')}</td>
-              <td><b>${money(x.amount)}</b></td>
-              <td>${x.proof_url ? '<button class="btn btn-ghost btn-sm" data-p="'+esc(x.proof_url)+'" onclick="openProof(this.dataset.p)">📎</button>' : '—'}</td>
-              <td>${fmtDate(x.created_at)}</td>
-              <td><span class="pill ${payStatusPill(x.status)}">${payStatusLabel(x.status)}</span></td>
-              <td>${x.status==='pending' ? '<div style="display:flex;gap:6px"><button class="btn btn-green btn-sm" onclick="approvePay(\''+x.id+'\')">✓</button><button class="btn btn-red btn-sm" onclick="rejectPay(\''+x.id+'\')">✗</button></div>' : '<span style="color:var(--dim);font-size:12px">—</span>'}</td>
-            </tr>
-          `).join('') || '<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--muted)">Pa gen peman</td></tr>'}
-        </tbody>
-      </table>
-    </div>
-  `;
+ const {data:payments,error}=await sb.from('payments').select('*, profiles(full_name,email), courses(title)').order('created_at',{ascending:false});
+ if(error)throw error; const p=payments||[];
+ const proofs=await Promise.all(p.filter(x=>x.proof_url).map(async x=>{
+  const raw=String(x.proof_url); const m=raw.match(/payment-proofs\\/(.+?)(?:\\?|$)/); const path=m?decodeURIComponent(m[1]):raw.replace(/^\\/+/, '');
+  const {data}=await sb.storage.from('payment-proofs').createSignedUrl(path,300); return {id:x.id,url:data?.signedUrl||'',raw:raw,student:x.profiles?.full_name||x.profiles?.email||'Elèv',course:x.courses?.title||'Kou',ref:x.transaction_id||'—',amount:x.amount};
+ }));
+ const proofCards=proofs.filter(x=>x.url).map(x=>'<button class="card" style="text-align:left;padding:10px;min-width:0" data-p="'+esc(x.raw)+'" onclick="openProof(this.dataset.p)"><img src="'+esc(x.url)+'" class="proof-thumb" style="width:100%;height:130px;object-fit:cover;margin-bottom:9px" alt="Prèv peman"><b style="display:block;font-size:12px">'+esc(x.student)+'</b><span style="display:block;color:var(--muted);font-size:11px;margin-top:4px">ID: '+esc(x.ref)+'</span><span style="display:block;font-size:12px;margin-top:5px">'+money(x.amount)+' · '+esc(x.course)+'</span></button>').join('');
+ $('#main').innerHTML=`
+ <div class="head"><div><div class="section-kicker">Kontwòl finansye</div><h1>💰 Peman ak prèv</h1><p>${p.length} dosye peman, ${proofs.length} prèv resevwa.</p></div><button class="btn btn-ghost" onclick="render()">↻ Rafrechi</button></div>
+ <div class="grid g4" style="margin-bottom:20px"><div class="card stat"><b>${p.filter(x=>x.status==='pending').length}</b><span>An atant</span></div><div class="card stat"><b>${p.filter(x=>x.status==='approved').length}</b><span>Valide</span></div><div class="card stat"><b>${p.filter(x=>x.status==='rejected').length}</b><span>Refize</span></div><div class="card stat"><b>${money(p.filter(x=>x.status==='approved').reduce((a,x)=>a+Number(x.amount||0),0))}</b><span>Revni</span></div></div>
+ <div class="card" style="margin-bottom:20px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px"><div><div class="section-kicker">Galri prèv yo</div><h3 style="font-size:16px">Imaj ak ID tranzaksyon</h3></div><span class="pill blue">${proofs.length} prèv</span></div><div class="grid g4">${proofCards||'<p style="color:var(--muted)">Pa gen imaj prèv peman ki disponib.</p>'}</div></div>
+ <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px"><h3>Tout tranzaksyon</h3><input class="input" id="paymentSearch" placeholder="Chèche non, ID, kou..." style="max-width:280px"></div><div class="tbl-wrap"><table><thead><tr><th>Elèv</th><th>Kou</th><th>Metòd</th><th>ID tranzaksyon</th><th>Montan</th><th>Prèv</th><th>Dat</th><th>Estati</th><th>Aksyon</th></tr></thead><tbody id="paymentRows">
+ ${p.map(x=>`<tr data-search="${esc((x.profiles?.full_name+' '+x.profiles?.email+' '+x.transaction_id+' '+x.courses?.title).toLowerCase())}"><td><b>${esc(x.profiles?.full_name||'—')}</b><br><small style="color:var(--muted)">${esc(x.profiles?.email||'')}</small></td><td>${esc(x.courses?.title||'—')}</td><td><span class="pill">${esc(x.method||'—')}</span></td><td style="font-family:monospace;font-size:11.5px">${esc(x.transaction_id||'—')}</td><td><b>${money(x.amount)}</b></td><td>${x.proof_url?'<button class="btn btn-ghost btn-sm" data-p="'+esc(x.proof_url)+'" onclick="openProof(this.dataset.p)">Gade imaj</button>':'—'}</td><td>${fmtDate(x.created_at)}</td><td><span class="pill ${payStatusPill(x.status)}">${payStatusLabel(x.status)}</span></td><td>${x.status==='pending'?'<div style="display:flex;gap:6px"><button class="btn btn-green btn-sm" onclick="approvePay(\''+x.id+'\')">✓</button><button class="btn btn-red btn-sm" onclick="rejectPay(\''+x.id+'\')">✕</button></div>':'—'}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">Pa gen peman.</td></tr>'}
+ </tbody></table></div></div>`;
+ $('#paymentSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();$$('#paymentRows tr').forEach(tr=>tr.style.display=(tr.dataset.search||'').includes(q)?'':'none');});
 }
- 
 // SÈL vèsyon approvePay — pa gen doublon
 window.approvePay = async (id) => {
   if(!confirm('Valide peman sa a epi bay aksè?')) return;
