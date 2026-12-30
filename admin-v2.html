@@ -10,7 +10,9 @@
   (function () {
     const canonical = 'https://kzo-academy-git-security-preview-kzo-academy.vercel.app';
     if (window.location.origin !== canonical) {
-      const target = canonical + '/admin-v2.html';
+      // Konsève code/state OAuth yo lè Vercel voye retou a sou yon lòt URL.
+      const target = canonical + window.location.pathname.replace(/^\//, '/')
+        + window.location.search + window.location.hash;
       window.location.replace(target);
     }
   })();
@@ -221,7 +223,14 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
 // ============================================================
 // CONFIG
 // ============================================================
-const sb = supabase.createClient(KZO.supabaseUrl, KZO.supabaseKey);
+const sb = supabase.createClient(KZO.supabaseUrl, KZO.supabaseKey, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true,
+    flowType: 'pkce'
+  }
+});
 const state = { user:null, profile:null, page:'dashboard' };
  
 // ---------- HELPERS ----------
@@ -259,18 +268,34 @@ hambBtn.addEventListener('click', () => { side.classList.toggle('open'); overlay
 overlay.addEventListener('click', closeSide);
  
 // ---------- AUTH ----------
+let authCheckRunning = false;
 async function checkAuth(){
-  const { data: { session } } = await sb.auth.getSession();
-  if(!session){ showLogin(); return; }
-  state.user = session.user;
-  const { data: profile } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
-  if(!profile || profile.role !== 'admin'){
-    await sb.auth.signOut();
-    showLogin('Ou pa gen dwa admin.');
-    return;
+  if(authCheckRunning) return;
+  authCheckRunning = true;
+  try {
+    const { data, error: sessionError } = await sb.auth.getSession();
+    if(sessionError) throw sessionError;
+    const session = data?.session;
+    if(!session){ showLogin(); return; }
+    state.user = session.user;
+    const { data: profile, error: profileError } = await sb
+      .from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+    if(profileError) throw profileError;
+    if(!profile || profile.role !== 'admin'){
+      await sb.auth.signOut();
+      state.user = null;
+      state.profile = null;
+      showLogin('Kont Google sa a pa gen dwa administratè.');
+      return;
+    }
+    state.profile = profile;
+    showApp();
+  } catch (error) {
+    console.error('KZO admin auth error:', error);
+    showLogin('Koneksyon an pa fini. Tanpri rechaje paj la. Detay: ' + (error?.message || 'Erè enkoni'));
+  } finally {
+    authCheckRunning = false;
   }
-  state.profile = profile;
-  showApp();
 }
 function showLogin(err){
   $('#loginScreen').style.display = 'grid';
