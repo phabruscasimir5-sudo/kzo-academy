@@ -7,11 +7,11 @@
 <meta name="description" content="KZO Academy — Plateforme de formation moderne. Apprenez, pratiquez et réussissez avec des cours en français, créole et anglais.">
 <title>KZO Academy — Apprendre • Pratiquer • Réussir</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23111D32'/%3E%3Cpath d='M9 18c8-3 15-2 23 3v34c-8-5-15-6-23-3zM55 18c-8-3-15-2-23 3v34c8-5 15-6 23-3z' fill='none' stroke='%23F7FAFF' stroke-width='3'/%3E%3Cpath d='m23 32 5-5-5-5m18 0-5 5 5 5' fill='none' stroke='%2372D6F5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website"><meta property="og:title" content="KZO Academy — Apprendre • Pratiquer • Réussir"><meta property="og:description" content="Formations pratiques en français, créole et anglais, avec certificat vérifiable.">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'"></script>
 <script>
 // KZO Academy — konfigirasyon lokal.
 // Ranplase de valè Supabase yo ak URL ak publishable key nouvo pwojè a.
@@ -1726,11 +1726,27 @@ document.addEventListener('click', async (e) => {
     const { data: { session } } = await sb.auth.getSession();
     if(!session){ toast('Connectez-vous d\'abord', 'err'); location.hash = '#/login'; return; }
     if(price === 0){
-      if(!state.favorites.includes(id)) state.favorites.push(id);
-      saveLocal();
-      if(/^[0-9a-f-]{36}$/i.test(id)){ try { await sb.from('enrollments').insert({ user_id:session.user.id, course_id:id }); } catch(x){} }
-      toast('✓ Inscription réussie !', 'ok');
-      location.hash = '#/learn/' + slug;
+      if(!/^[0-9a-f-]{36}$/i.test(id)){
+        toast('Ce cours gratuit doit être publié dans la base de données avant inscription.', 'err');
+        return;
+      }
+      eb.disabled = true;
+      const previousText = eb.textContent;
+      eb.textContent = 'Inscription…';
+      try {
+        const { error: enrollError } = await sb.from('enrollments')
+          .upsert({ user_id:session.user.id, course_id:id }, { onConflict:'user_id,course_id', ignoreDuplicates:true });
+        if(enrollError) throw enrollError;
+        if(!state.favorites.includes(id)) state.favorites.push(id);
+        saveLocal();
+        toast('✓ Inscription réussie !', 'ok');
+        location.hash = '#/learn/' + slug;
+      } catch(enrollError) {
+        console.error('KZO enrollment error:', enrollError);
+        toast('Inscription impossible : ' + (enrollError?.message || 'erreur de base de données'), 'err', 7000);
+        eb.disabled = false;
+        eb.textContent = previousText;
+      }
       return;
     }
     location.hash = '#/payment/' + id;
@@ -1778,7 +1794,7 @@ document.addEventListener('click', async (e) => {
   if(e.target.closest('#gbtn')){
     e.preventDefault();
     try {
-      const r = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:window.location.origin + window.location.pathname } });
+      const r = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:'https://kzo-academy.vercel.app/' } });
       if(r.error) toast('Erreur: ' + r.error.message, 'err');
     } catch(err){ toast('Erreur: ' + err.message, 'err'); }
   }
@@ -2016,15 +2032,26 @@ window.addEventListener('offline', () => {
     }
   } catch(e){ console.warn('Auth init:', e); }
   
-  sb.auth.onAuthStateChange(async (event, session) => {
+  sb.auth.onAuthStateChange((event, session) => {
     if(event === 'SIGNED_IN' && session){
-      state.user = { 
-        id:session.user.id, email:session.user.email, 
-        name:session.user.user_metadata?.full_name || session.user.email 
+      state.user = {
+        id:session.user.id, email:session.user.email,
+        name:session.user.user_metadata?.full_name || session.user.email
       };
-      state.courses = await loadCourses();
-      await loadProgressFromServer();
-      await flushSyncQueue();
+      render();
+      // Evite d'attendre des requêtes Supabase dans le callback Auth.
+      setTimeout(async () => {
+        try {
+          state.courses = await loadCourses();
+          await loadProgressFromServer();
+          await flushSyncQueue();
+          render();
+        } catch(authLoadError) {
+          console.error('KZO post-login load error:', authLoadError);
+          toast('Connexion réussie, mais le chargement des cours a échoué. Rechargez la page.', 'err', 7000);
+        }
+      }, 0);
+      return;
     }
     if(event === 'SIGNED_OUT'){ state.user = null; clearLocalUserData(); }
     render();
