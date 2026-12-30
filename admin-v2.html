@@ -934,8 +934,10 @@ async function renderSettings(){
     </div>
     <div class="card" style="max-width:600px;margin-top:20px;border-color:rgba(239,68,68,.3)">
       <h3 style="font-size:15px;font-weight:800;margin-bottom:12px;color:#f87171">Sekirite</h3>
-      <div class="field"><label>Nouvo modpas</label><input class="input" id="s_pass" type="password"></div>
-      <button class="btn btn-ghost" id="s_pass_btn">Chanje modpas</button>
+      <div class="field"><label>Nouvo modpas, 8 karaktè minimòm</label><input class="input" id="s_pass" type="password" minlength="8" autocomplete="new-password" placeholder="Antre nouvo modpas la"></div>
+      <div class="field"><label>Konfime nouvo modpas</label><input class="input" id="s_pass_confirm" type="password" minlength="8" autocomplete="new-password" placeholder="Reantre nouvo modpas la"></div>
+      <p style="color:var(--muted);font-size:12px;margin:0 0 14px">Ou pa bezwen antre ansyen modpas la. Opsyon sa a mache apre ou fin konekte nan kont administratè ou.</p>
+      <button class="btn btn-ghost" id="s_pass_btn">Mete nouvo modpas la</button>
     </div>
   `;
   $('#s_save').addEventListener('click', async () => {
@@ -948,11 +950,19 @@ async function renderSettings(){
   });
   $('#s_pass_btn').addEventListener('click', async () => {
     const pass = $('#s_pass').value;
-    if(pass.length < 6){ toast('Modpas dwe gen 6+ karaktè','err'); return; }
+    const confirmPass = $('#s_pass_confirm').value;
+    if(pass.length < 8){ toast('Modpas la dwe gen omwen 8 karaktè.','err'); return; }
+    if(pass !== confirmPass){ toast('De modpas yo pa menm.','err'); return; }
+    const btn = $('#s_pass_btn');
+    btn.disabled = true;
+    btn.textContent = 'M ap mete modpas la…';
     const { error } = await sb.auth.updateUser({ password: pass });
+    btn.disabled = false;
+    btn.textContent = 'Mete nouvo modpas la';
     if(error){ toast('Erè: '+error.message,'err'); return; }
-    toast('Modpas chanje ✓','ok');
+    toast('Nouvo modpas la aktive.','ok');
     $('#s_pass').value = '';
+    $('#s_pass_confirm').value = '';
   });
 }
  
