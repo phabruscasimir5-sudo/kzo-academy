@@ -39,7 +39,7 @@ const KZO = {
   ]
 };
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous" onerror="document.getElementById('loginError').textContent='Bibliyotèk koneksyon an pa chaje. Verifye entènèt la epi rechaje paj la.';document.getElementById('loginError').style.display='block'"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" crossorigin="anonymous" onerror="window.__kzoSupabaseLoadFailed=true;this.onerror=function(){window.__kzoSupabaseLoadFailed=true};this.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'"></script>
 <style>
 :root{--bg:#08080d;--bg2:#0e0e16;--bg3:#14141f;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.075);--border:rgba(255,255,255,.09);--border2:rgba(255,255,255,.16);--text:#f4f5fa;--muted:#98a0b8;--dim:#6b7288;--blue:#2f6bff;--violet:#7c3aed;--cyan:#06b6d4;--orange:#f97316;--green:#22c55e;--red:#ef4444;--yellow:#eab308;--grad:linear-gradient(135deg,var(--blue),var(--violet))}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -224,7 +224,14 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
 // ============================================================
 // CONFIG
 // ============================================================
-const sb = supabase.createClient(KZO.supabaseUrl, KZO.supabaseKey, {
+if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+  document.addEventListener('DOMContentLoaded', () => {
+    const box = document.getElementById('loginError');
+    if (box) { box.textContent = 'Bibliyotèk koneksyon an pa rive chaje. Eseye ouvri paj la nan Chrome oswa verifye koneksyon entènèt la.'; box.style.display = 'block'; }
+  });
+  throw new Error('Supabase SDK did not load from either CDN');
+}
+const sb = window.supabase.createClient(KZO.supabaseUrl, KZO.supabaseKey, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
