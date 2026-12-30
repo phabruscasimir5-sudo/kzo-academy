@@ -69,7 +69,7 @@ a{color:inherit;text-decoration:none}
 .grid{display:grid;gap:16px}
 .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;backdrop-filter:blur(10px)}
+.card{background:linear-gradient(145deg,rgba(23,29,48,.94),rgba(13,17,30,.96));border:1px solid rgba(132,151,194,.18);border-radius:18px;padding:21px;backdrop-filter:blur(14px);box-shadow:0 16px 42px rgba(0,0,0,.16);transition:border-color .2s}.card:hover{border-color:rgba(96,165,250,.3)}.stat{position:relative;overflow:hidden}.stat b{font-size:32px}.side{background:linear-gradient(180deg,#0d1425,#090d18);border-right:1px solid rgba(125,150,200,.18)}.nav a{padding:12px 14px;border:1px solid transparent}.nav a.on{box-shadow:0 10px 24px rgba(47,107,255,.2)}.head h1{font-size:clamp(22px,2vw,30px)}.tbl-wrap{box-shadow:0 14px 38px rgba(0,0,0,.12)}.metric-bar{height:9px;background:rgba(148,163,184,.13);border-radius:20px;overflow:hidden}.metric-bar span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#38bdf8,#6366f1,#a78bfa)}.proof-thumb{width:58px;height:48px;object-fit:cover;border-radius:9px;border:1px solid var(--border2)}.section-kicker{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#8da6df;font-weight:850;margin-bottom:7px}
 .stat b{font-size:28px;font-weight:900;letter-spacing:-1px;display:block}
 .stat span{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
 .stat .ic{font-size:22px;float:right;opacity:.7}
@@ -179,6 +179,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
       <a href="#" data-page="dashboard" class="on"><span>📊</span> Dashboard</a>
       <a href="#" data-page="courses"><span>📚</span> Kou yo</a>
       <a href="#" data-page="students"><span>👥</span> Elèv yo</a>
+      <a href="#" data-page="progress"><span>📈</span> Pwogrè elèv</a>
       <a href="#" data-page="instructors"><span>🧑‍🏫</span> Fòmatè</a>
       <div class="section">Jesyon</div>
       <a href="#" data-page="payments"><span>💳</span> Peman <span id="payBadge" class="pill yellow" style="margin-left:auto;display:none">0</span></a>
@@ -362,6 +363,7 @@ async function render(){
       case 'dashboard': await renderDashboard(); break;
       case 'courses': await renderCourses(); break;
       case 'students': await renderStudents(); break;
+      case 'progress': await renderProgress(); break;
       case 'instructors': await renderInstructors(); break;
       case 'payments': await renderPayments(); break;
       case 'access': await renderAccess(); break;
@@ -424,6 +426,28 @@ async function renderDashboard(){
   `;
 }
  
+async function renderProgress(){
+ const [sr,er,pr,vr,cr]=await Promise.all([
+  sb.from('profiles').select('id,full_name,email').eq('role','student').order('full_name'),
+  sb.from('enrollments').select('id,user_id,course_id,enrolled_at'),
+  sb.from('lesson_progress').select('user_id,course_id,video_id,completed_at'),
+  sb.from('course_videos').select('id,course_id').eq('published',true),
+  sb.from('courses').select('id,title,icon')
+ ]);
+ for(const r of [sr,er,pr,vr,cr])if(r.error)throw r.error;
+ const students=sr.data||[], enrollments=er.data||[], progress=pr.data||[], videos=vr.data||[], courses=cr.data||[];
+ const cm=Object.fromEntries(courses.map(c=>[c.id,c]));
+ const vc=videos.reduce((a,v)=>{a[v.course_id]=(a[v.course_id]||0)+1;return a;},{});
+ const done=progress.reduce((a,p)=>{const k=p.user_id+'|'+p.course_id;a[k]=a[k]||new Set();a[k].add(p.video_id);return a;},{});
+ const rows=enrollments.map(e=>{const total=vc[e.course_id]||0,n=done[e.user_id+'|'+e.course_id]?.size||0;return {e:e,u:students.find(x=>x.id===e.user_id),c:cm[e.course_id],n:n,total:total,pct:total?Math.min(100,Math.round(n/total*100)):0};}).filter(x=>x.u);
+ const avg=rows.length?Math.round(rows.reduce((a,x)=>a+x.pct,0)/rows.length):0;
+ let html='<div class="head"><div><div class="section-kicker">Analiz ak siveyans</div><h1>Pwogrè elèv yo</h1><p>Swiv leson elèv yo fini pou chak kou.</p></div><button class="btn btn-ghost" onclick="render()">Rafrechi</button></div>';
+ html+='<div class="grid g4" style="margin-bottom:20px"><div class="card stat"><b>'+students.length+'</b><span>Elèv</span></div><div class="card stat"><b>'+enrollments.length+'</b><span>Enskripsyon kou</span></div><div class="card stat"><b>'+progress.length+'</b><span>Leson fini</span></div><div class="card stat"><b>'+avg+'%</b><span>Mwayèn pwogrè</span></div></div>';
+ html+='<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap"><h3>Detay pa elèv ak kou</h3><input class="input" id="progressSearch" placeholder="Chèche elèv oswa kou..." style="max-width:280px"></div><div class="tbl-wrap"><table><thead><tr><th>Elèv</th><th>Kou</th><th>Leson fini</th><th>Pwogrè</th><th>Enskri depi</th></tr></thead><tbody id="progressRows">';
+ html+=rows.map(x=>'<tr data-search="'+esc((x.u.full_name+' '+x.u.email+' '+(x.c?.title||'')).toLowerCase())+'"><td><b>'+esc(x.u.full_name||'Elèv')+'</b><br><small style="color:var(--muted)">'+esc(x.u.email||'')+'</small></td><td>'+esc((x.c?.icon||'')+' '+(x.c?.title||'Kou retire'))+'</td><td>'+x.n+'/'+x.total+'</td><td style="min-width:150px"><div style="display:flex;align-items:center;gap:9px"><div class="metric-bar" style="flex:1"><span style="width:'+x.pct+'%"></span></div><b>'+x.pct+'%</b></div></td><td>'+fmtDate(x.e.enrolled_at)+'</td></tr>').join('')||'<tr><td colspan="5" class="empty">Pa gen enskripsyon pou montre.</td></tr>';
+ html+='</tbody></table></div></div>'; $('#main').innerHTML=html;
+ $('#progressSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();$$('#progressRows tr').forEach(tr=>tr.style.display=(tr.dataset.search||'').includes(q)?'':'none');});
+}
 // ---------- COURSES ----------
 async function renderCourses(){
   const { data: courses } = await sb.from('courses').select('*, categories(name_fr)').order('created_at',{ascending:false});
