@@ -138,6 +138,8 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
     </div>
     <h1>Koneksyon Admin</h1>
     <p>Antre ak kont administratè ou</p>
+    <button class="btn btn-block" id="googleLoginBtn" type="button" style="background:#fff;color:#202124;border:1px solid #dadce0;margin-bottom:18px;font-weight:700">G  Kontinye ak Google</button>
+    <div style="display:flex;align-items:center;gap:10px;margin:-5px 0 16px;color:var(--muted);font-size:11px"><span style="height:1px;background:var(--border);flex:1"></span>OSWA AK EMAIL<span style="height:1px;background:var(--border);flex:1"></span></div>
     <div class="field">
       <label>Email</label>
       <input type="email" class="input" id="loginEmail" placeholder="admin@kzo.academy" autocomplete="email">
@@ -273,6 +275,21 @@ function showApp(){
   $('#userAvatar').textContent = (state.profile.full_name || 'A').charAt(0).toUpperCase();
   navigate('dashboard');
 }
+$('#googleLoginBtn').addEventListener('click', async () => {
+  const btn = $('#googleLoginBtn');
+  btn.disabled = true;
+  btn.textContent = 'Ap konekte ak Google…';
+  $('#loginError').style.display = 'none';
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: window.location.origin + window.location.pathname }
+  });
+  if(error){
+    btn.disabled = false;
+    btn.textContent = 'G  Kontinye ak Google';
+    showLogin('Google pa kapab konekte: ' + error.message);
+  }
+});
 $('#loginBtn').addEventListener('click', async () => {
   const email = $('#loginEmail').value.trim();
   const pass = $('#loginPass').value;
