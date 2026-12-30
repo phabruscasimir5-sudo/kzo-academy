@@ -1794,7 +1794,7 @@ document.addEventListener('click', async (e) => {
   if(e.target.closest('#gbtn')){
     e.preventDefault();
     try {
-      const r = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:'https://kzo-academy.vercel.app/' } });
+      const r = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:'https://kzo-academy-ht.vercel.app/' } });
       if(r.error) toast('Erreur: ' + r.error.message, 'err');
     } catch(err){ toast('Erreur: ' + err.message, 'err'); }
   }
