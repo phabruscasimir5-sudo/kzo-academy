@@ -1311,7 +1311,7 @@ function courseCard(c, delay){
       '<span class="cptag">' + (c.price===0 ? t('free') : '$' + c.price) + '</span></div>' +
     '<div class="cbody"><div class="ccat">' + esc(cat.name[state.lang]) + '</div>' +
       '<h3>' + esc(title) + '</h3>' +
-      '<div class="cmeta"><span>📚 ' + p.total + '</span><span>⏱ ' + (c.hours ? c.hours + 'h' : '—')</span><span>⭐ ' + c.rating + '</span></div>' +
+      '<div class="cmeta"><span>📚 ' + p.total + '</span><span>⏱ ' + (c.hours ? c.hours + 'h' : '—') + '</span><span>⭐ ' + c.rating + '</span></div>' +
       (p.percent>0 ? '<div style="margin-top:6px"><div class="pbar" style="height:5px"><div style="width:' + p.percent + '%"></div></div><div style="font-size:11px;color:var(--mut);margin-top:4px">' + p.percent + '%</div></div>' : '') +
       '<div class="cfoot"><span class="cpr">' + (c.price===0 ? t('free') : '$' + c.price) + (c.oldPrice ? '<s>$' + c.oldPrice + '</s>' : '') + '</span>' +
       '<span class="btn bp bs">' + (p.percent>0 ? t('continue') : t('enroll')) + '</span></div></div></a>';
