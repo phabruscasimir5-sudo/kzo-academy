@@ -1201,7 +1201,7 @@ async function loadCourses(){
       });
     }
   }catch(e){console.warn('Supabase error:',e);}
-  const fallback=RAW.map(c=>({...c,modules:getModules(c.slug,c.cat)}));
+  const fallback=RAW.map(c=>({...c,modules:[]}));
   const slugs=supa.map(c=>c.slug);
   const unique=fallback.filter(c=>!slugs.includes(c.slug));
   return [...supa,...unique];
