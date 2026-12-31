@@ -911,7 +911,7 @@ const MODULES = {
 {t:'Publipostage',yt:'VoJv-FKQ7aQ',d:900,p:'youtube'}]}]
 };
  
-const getModules = (s,c) => rawModules(s,c).map(m => ({...m, lessons:m.ls}));
+const getModules = (s,c) => { const source = rawModules(s,c); const safeSource = Array.isArray(source) ? source : (rawModules('', 'info') || []); return safeSource.map(m => ({...m, ls:Array.isArray(m.ls)?m.ls:[], lessons:Array.isArray(m.lessons)?m.lessons:(Array.isArray(m.ls)?m.ls:[])})); };
 function rawModules(slug, cat){
   if(MODULES[slug]) return MODULES[slug];
   const generic = {
