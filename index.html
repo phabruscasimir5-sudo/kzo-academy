@@ -1444,6 +1444,7 @@ function viewLearn(slug, lessonIdx){
   const c = state.courses.find(x => x.slug === slug);
   if(!c) return viewNotFound();
   if(!state.favorites.includes(c.id) && c.price>0) return '<section><div class="container" style="padding-top:120px;text-align:center"><div style="font-size:68px;margin-bottom:18px">🔒</div><h1 style="font-size:26px;font-weight:900;margin-bottom:14px">Inscription requise</h1><a href="#/course/' + c.slug + '" class="btn bp bl">Voir le cours</a></div></section>';
+  const modules = Array.isArray(c.modules) ? c.modules.filter(m=>m&&typeof m==='object').map(m=>({...m,lessons:Array.isArray(m.lessons)?m.lessons:(Array.isArray(m.ls)?m.ls:[])})) : [];
   const p = courseProgress(slug);
   const all = p.allLessons;
   if(all.length===0) return '<section><div class="container" style="padding-top:120px;text-align:center"><div style="font-size:68px;margin-bottom:18px">📚</div><h1 style="font-size:22px;font-weight:900">Aucune leçon</h1></div></section>';
