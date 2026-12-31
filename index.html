@@ -911,7 +911,7 @@ const MODULES = {
 {t:'Publipostage',yt:'VoJv-FKQ7aQ',d:900,p:'youtube'}]}]
 };
  
-const getModules = (s,c) => { const source = rawModules(s,c); const safeSource = Array.isArray(source) ? source : (rawModules('', 'info') || []); return safeSource.map(m => ({...m, ls:Array.isArray(m.ls)?m.ls:[], lessons:Array.isArray(m.lessons)?m.lessons:(Array.isArray(m.ls)?m.ls:[])})); };
+const getModules = (s,c) => { const source = rawModules(s,c); const safeSource = Array.isArray(source) ? source : (rawModules('', 'info') || []); return safeSource.filter(m=>m&&typeof m==='object').map(m => { const lessons=Array.isArray(m.lessons)?m.lessons:(Array.isArray(m.ls)?m.ls:[]); return {...m,ls:lessons,lessons}; }); };
 function rawModules(slug, cat){
   if(MODULES[slug]) return MODULES[slug];
   const generic = {
@@ -1189,10 +1189,10 @@ async function loadCourses(){
       sb.from('courses').select('*').order('sort_order').order('created_at',{ascending:false}),
       sb.from('course_videos').select('*').eq('published',true).order('sort_order')
     ]);
-    if(!courseRes.error && courseRes.data){
+    if(!courseRes.error && Array.isArray(courseRes.data)){
       const byCourse=new Map();
-      if(!videoRes.error) for(const v of videoRes.data||[]){ if(!byCourse.has(v.course_id)) byCourse.set(v.course_id,[]); byCourse.get(v.course_id).push(v); }
-      supa=courseRes.data.map(c=>{
+      if(!videoRes.error && Array.isArray(videoRes.data)) for(const v of videoRes.data){ if(v && !byCourse.has(v.course_id)) byCourse.set(v.course_id,[]); if(v) byCourse.get(v.course_id).push(v); }
+      supa=courseRes.data.filter(c=>c&&typeof c==='object').map(c=>{
         const cat=CATS.find(x=>x.id===c.category_id)||CATS[0];
         const stored=groupCourseVideos(byCourse.get(c.id)||[]);
         return {id:String(c.id),slug:String(c.slug||'').replace(/[^a-z0-9-]/gi,''),cat:CATS.some(x=>x.id===c.category_id)?c.category_id:'info',icon:esc(String(c.icon||cat.icon).slice(0,8)),grad:cat.grad,title:{fr:c.title,ht:c.title_ht||c.title,en:c.title_en||c.title},level:c.level||'beginner',hours:c.hours||10,rating:Number(c.rating)||4.8,students:c.students_count||0,price:Number(c.price)||0,oldPrice:c.old_price?Number(c.old_price):0,badge:c.badge||(Number(c.price)===0?'free':''),desc:c.description||'',modules:stored.length?stored:getModules(c.slug,c.category_id)};
@@ -1321,7 +1321,7 @@ function viewHome(){
   }
   const featured = state.courses.slice(0,8);
   const heroFeatured = CATS.map(cat => state.courses.find(c => c.cat === cat.id)).filter(Boolean);
-  const totalLessons = state.courses.reduce((a,c) => a + c.modules.reduce((x,m)=>x+m.lessons.length,0), 0);
+  const totalLessons = state.courses.reduce((a,c) => a + (Array.isArray(c.modules)?c.modules:[]).reduce((x,m)=>x + (Array.isArray(m?.lessons)?m.lessons.length:(Array.isArray(m?.ls)?m.ls.length:0)),0), 0);
   return `
   <section class="hero"><div class="container"><div class="hgrid">
     <div>
@@ -1383,10 +1383,11 @@ function viewCourses(q){
 function viewCourse(slug){
   const c = state.courses.find(x => x.slug === slug);
   if(!c) return viewNotFound();
+  const modules = Array.isArray(c.modules) ? c.modules.filter(m=>m&&typeof m==='object').map(m=>({...m,ls:Array.isArray(m.ls)?m.ls:(Array.isArray(m.lessons)?m.lessons:[]),lessons:Array.isArray(m.lessons)?m.lessons:(Array.isArray(m.ls)?m.ls:[])})) : [];
   const cat = CATS.find(x => x.id === c.cat) || CATS[0];
   const enrolled = state.favorites.includes(c.id);
   const title = c.title[state.lang] || c.title.fr;
-  const total = c.modules.reduce((a,m)=>a+m.lessons.length, 0);
+  const total = modules.reduce((a,m)=>a+m.lessons.length, 0);
   const p = courseProgress(slug);
   const cert = getCert(slug);
   return `
@@ -1408,7 +1409,7 @@ function viewCourse(slug){
         </div>
         <div style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:22px;margin-bottom:20px">
           <h2 style="font-size:19px;font-weight:800;margin-bottom:16px">📚 Programme complet</h2>
-          ${c.modules.map((m, mi) => `
+          ${modules.map((m, mi) => `
             <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:14px;margin-bottom:10px">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
                 <div style="font-weight:800;font-size:14.5px">${esc(m.t)}</div>
@@ -1479,8 +1480,8 @@ function viewLearn(slug, lessonIdx){
       <aside>
         <div class="lside">
           <h3 style="font-size:14.5px;font-weight:800;margin-bottom:14px">📚 Programme</h3>
-          ${c.modules.map((m, mi) => {
-            const start = c.modules.slice(0, mi).reduce((a,x)=>a+x.lessons.length, 0);
+          ${modules.map((m, mi) => {
+            const start = modules.slice(0, mi).reduce((a,x)=>a+x.lessons.length, 0);
             return '<div class="mod"><div class="mtitle"><span>' + esc(m.t) + '</span><span class="lvl">' + t(m.lvl) + '</span></div>' +
             m.lessons.map((l, li) => {
               const gi = start + li;
