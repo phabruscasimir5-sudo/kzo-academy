@@ -1214,7 +1214,7 @@ function parseHash(){
   return { parts:path.split('/').filter(Boolean), q:new URLSearchParams(qs||'') };
 }
  
-async function render(){ try{ await renderInner(); }catch(err){ console.error(err); $('#app').innerHTML='<section style="padding-top:120px;text-align:center"><div class="container"><h1 style="font-size:24px;font-weight:900">Une erreur est survenue</h1><p style="color:var(--mut);margin:12px 0 20px">Rechargez la page ou revenez à l\'accueil.</p><a href="#/" class="btn bp">Accueil</a></div></section>'; } }
+async function render(){ try{ await renderInner(); }catch(err){ console.error('KZO Academy render error:',err); const msg=String(err?.message||err||'Erreur inconnue'); const safe=esc(msg); $('#app').innerHTML='<section style="padding:120px 20px 40px;text-align:center"><div class="container"><h1 style="font-size:24px;font-weight:900">Erreur de chargement</h1><p style="color:var(--mut);margin:12px 0 20px">Le site a rencontré un problème technique.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:12px;max-width:720px;margin:0 auto 20px">'+safe+'</pre><a href="#/" class="btn bp">Accueil</a></div></section>'; } }
 async function renderInner(){
   const { parts, q } = parseHash();
   const root = parts[0] || '';
