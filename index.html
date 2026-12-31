@@ -1187,10 +1187,13 @@ function groupCourseVideos(rows){
 async function loadCourses(){
   let supa=[];
   try{
-    const [courseRes,videoRes]=await Promise.all([
+    // Pa kite yon demann rezo ki bloke anpeche sit la louvri.
+    const requests = Promise.all([
       sb.from('courses').select('*').order('sort_order').order('created_at',{ascending:false}),
       sb.from('course_videos').select('*').eq('published',true).order('sort_order')
     ]);
+    const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Delè koneksyon Supabase depase')), 9000));
+    const [courseRes,videoRes]=await Promise.race([requests, timeout]);
     if(!courseRes.error && Array.isArray(courseRes.data)){
       const byCourse=new Map();
       if(!videoRes.error && Array.isArray(videoRes.data)) for(const v of videoRes.data){ if(v && !byCourse.has(v.course_id)) byCourse.set(v.course_id,[]); if(v) byCourse.get(v.course_id).push(v); }
@@ -2072,24 +2075,52 @@ window.addEventListener('offline', () => {
   if(sl && I18N[sl]) state.lang = sl;
   if(['fr','ht','en'].includes(scl)) state.courseLang = scl;
   if(st) state.theme = st; else if(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) state.theme = 'light';
-  state.reduceMotion = localStorage.getItem('kzo_motion')==='off' || matchMedia('(prefers-reduced-motion: reduce)').matches; applyMotion();
+  state.reduceMotion = localStorage.getItem('kzo_motion')==='off' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  applyMotion();
   document.documentElement.dataset.theme = state.theme;
-  
-  state.courses = await loadCourses();
-  
+
+  // Montre paj la touswit ak kontni lokal, menm si entènèt/Supabase ralanti.
+  state.courses = RAW.map(c=>({...c,modules:[]}));
+  const loader = $('#loading');
+  if(loader) loader.style.display = 'none';
+  initParticles();
+  render();
+
+  // Chaje done yo an aryè-plan. Yon erè pa dwe bloke paj prensipal la.
   try {
-    const { data: { session } } = await sb.auth.getSession();
-    if(session){
-      state.user = { 
-        id:session.user.id, email:session.user.email, 
-        name:session.user.user_metadata?.full_name || session.user.email 
-      };
-      state.courses = await loadCourses();
-      await loadProgressFromServer();
-      await flushSyncQueue();
+    const loaded = await loadCourses();
+    if(Array.isArray(loaded) && loaded.length) {
+      state.courses = loaded;
+      render();
     }
-  } catch(e){ console.warn('Auth init:', e); }
-  
+  } catch(e) {
+    console.warn('KZO courses background load:', e);
+    toast('Koneksyon an pran tan. Paj la ouvè, men kou yo ka parèt pita.', 'info', 6000);
+  }
+
+  try {
+    const authTimeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Delè verifikasyon sesyon an depase')), 6000));
+    const sessionResult = await Promise.race([sb.auth.getSession(), authTimeout]);
+    const session = sessionResult?.data?.session;
+    if(session){
+      state.user = {
+        id:session.user.id, email:session.user.email,
+        name:session.user.user_metadata?.full_name || session.user.email
+      };
+      try {
+        const loaded = await loadCourses();
+        if(Array.isArray(loaded) && loaded.length) state.courses = loaded;
+        await loadProgressFromServer();
+        await flushSyncQueue();
+      } catch(syncError) {
+        console.warn('KZO initial account sync:', syncError);
+      }
+      render();
+    }
+  } catch(e) {
+    console.warn('KZO auth init:', e);
+  }
+
   sb.auth.onAuthStateChange((event, session) => {
     if(event === 'SIGNED_IN' && session){
       state.user = {
@@ -2097,16 +2128,16 @@ window.addEventListener('offline', () => {
         name:session.user.user_metadata?.full_name || session.user.email
       };
       render();
-      // Evite d'attendre des requêtes Supabase dans le callback Auth.
       setTimeout(async () => {
         try {
-          state.courses = await loadCourses();
+          const loaded = await loadCourses();
+          if(Array.isArray(loaded) && loaded.length) state.courses = loaded;
           await loadProgressFromServer();
           await flushSyncQueue();
           render();
         } catch(authLoadError) {
           console.error('KZO post-login load error:', authLoadError);
-          toast('Connexion réussie, mais le chargement des cours a échoué. Rechargez la page.', 'err', 7000);
+          toast('Koneksyon reyisi, men done yo poko senkronize. Eseye rafrechi paj la.', 'err', 7000);
         }
       }, 0);
       return;
@@ -2114,11 +2145,7 @@ window.addEventListener('offline', () => {
     if(event === 'SIGNED_OUT'){ state.user = null; clearLocalUserData(); }
     render();
   });
-  
-  initParticles();
-  setTimeout(() => { const l = $('#loading'); if(l) l.style.display = 'none'; }, 400);
-  render();
-})();
+})();;
 window.addEventListener('hashchange', render);
 </script>
 <!-- ==================== KZO IMAGES + LOGO PATCH ==================== -->
