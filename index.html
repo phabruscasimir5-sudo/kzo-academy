@@ -1795,7 +1795,7 @@ document.addEventListener('click', async (e) => {
   if(e.target.closest('#gbtn')){
     e.preventDefault();
     try {
-      const r = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:'https://kzo-academy-ht.vercel.app/' } });
+      const r = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:'https://kzo-academy-ht.vercel.app/', queryParams:{ prompt:'select_account' } } });
       if(r.error) toast('Erreur: ' + r.error.message, 'err');
     } catch(err){ toast('Erreur: ' + err.message, 'err'); }
   }
@@ -1833,9 +1833,23 @@ document.addEventListener('submit', async (e) => {
     const em = $('#lem').value.trim(), pw = $('#lpw').value, btn = $('#lbtn');
     if(!em || !pw){ toast('Remplissez les champs', 'err'); return; }
     btn.disabled = true; btn.textContent = 'Connexion…';
-    const { data, error } = await sb.auth.signInWithPassword({ email:em, password:pw });
-    btn.disabled = false; btn.textContent = 'Se connecter';
-    if(error){ toast('Email ou mot de passe incorrect', 'err'); return; }
+    try {
+      const { data, error } = await sb.auth.signInWithPassword({ email:em, password:pw });
+      if(error) throw error;
+      if(!data?.session || !data?.user) throw new Error('Koneksyon an pa retounen yon sesyon. Verifye si ou konfime adrès email ou.');
+      toast('✓ Connecté !', 'ok');
+      state.user = { id:data.user.id, email:data.user.email, name:data.user.user_metadata?.full_name || data.user.email };
+      location.hash = '#/dashboard';
+    } catch(error) {
+      console.error('KZO email login:', error);
+      const msg = error?.message || 'Erè koneksyon';
+      if(/email not confirmed/i.test(msg)) toast('Ou dwe konfime adrès email ou anvan ou konekte. Tcheke bwat resepsyon ou.', 'err', 7000);
+      else if(/invalid login credentials/i.test(msg)) toast('Email oswa modpas la pa koresponn. Verifye tou si ou te konfime email ou.', 'err', 7000);
+      else toast('Koneksyon echwe: ' + msg, 'err', 8000);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Se connecter';
+    }
+    return;
     toast('✓ Connecté !', 'ok');
     state.user = { id:data.user.id, email:data.user.email, name:data.user.user_metadata?.full_name || data.user.email };
     location.hash = '#/dashboard';
@@ -1846,13 +1860,31 @@ document.addEventListener('submit', async (e) => {
     const n = $('#rn').value.trim(), em = $('#rem').value.trim(), pw = $('#rpw').value, btn = $('#rbtn');
     if(!n || n.length > 80 || !em || pw.length < 8 || !/[A-Za-z]/.test(pw) || !/\d/.test(pw)){ toast('Nom requis ; mot de passe de 8+ caractères avec lettres et chiffres', 'err'); return; }
     btn.disabled = true; btn.textContent = 'Création…';
-    const { data, error } = await sb.auth.signUp({ email:em, password:pw, options:{ data:{ full_name:n } } });
-    btn.disabled = false; btn.textContent = 'Créer mon compte';
-    if(error){ toast('Erreur: ' + error.message, 'err'); return; }
-    if(!data.session){ toast('Compte créé — vérifiez votre email pour confirmer', 'ok', 6000); location.hash = '#/login'; return; }
-    toast('✓ Compte créé !', 'ok');
-    state.user = { id:data.user.id, email:em, name:n };
-    location.hash = '#/dashboard';
+    try {
+      const { data, error } = await sb.auth.signUp({
+        email:em,
+        password:pw,
+        options:{
+          data:{ full_name:n },
+          emailRedirectTo:'https://kzo-academy-ht.vercel.app/'
+        }
+      });
+      if(error) throw error;
+      if(!data?.user) throw new Error('Supabase pa retounen kont lan.');
+      if(!data.session){
+        toast('Kont la kreye. Konfime email ou anvan ou konekte. Gade nan bwat resepsyon ak spam ou.', 'ok', 8000);
+        location.hash = '#/login';
+        return;
+      }
+      toast('✓ Kont kreye avèk siksè !', 'ok');
+      state.user = { id:data.user.id, email:em, name:n };
+      location.hash = '#/dashboard';
+    } catch(error) {
+      console.error('KZO signup:', error);
+      toast('Kreyasyon kont echwe: ' + (error?.message || 'Erè enkoni'), 'err', 8000);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Créer mon compte';
+    }
     return;
   }
   if(e.target.matches('.gsearch')){
