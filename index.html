@@ -522,7 +522,7 @@ const sb = supabase.createClient(KZO.supabaseUrl, KZO.supabaseKey, { auth:{ pers
 // STATE
 // ============================================================
 const state = {
-  lang:'fr', theme:'light', user:null,
+  lang:'fr', courseLang:'fr', theme:'light', user:null,
   courses:[], favorites:[], progress:{}, certificates:[],
   searchQ:'', online: navigator.onLine,
   syncQueue: []
@@ -1128,7 +1128,8 @@ function courseProgress(slug){
   if(!c) return {done:[],percent:0,total:0,allLessons:[]};
   const allLessons = [];
   c.modules.forEach((m,mi) => m.lessons.forEach((l,li) => allLessons.push({...l, mi, li, gi:allLessons.length, mod:m.t, lvl:m.lvl})));
-  const done = state.progress[slug] || [];
+  const progressKey = slug + '::' + (state.courseLang || state.lang || 'fr');
+  const done = state.progress[progressKey] || [];
   const total = allLessons.length;
   const percent = total ? Math.round((done.length/total)*100) : 0;
   return {done, percent, total, allLessons};
@@ -1138,9 +1139,10 @@ async function markDone(slug, idx){
   const pr=courseProgress(slug);
   const course=state.courses.find(x=>x.slug===slug);
   if(!course || !Number.isInteger(idx) || idx<0 || idx>=pr.total || (idx>0 && !pr.done.includes(idx-1))) return;
-  if(!state.progress[slug]) state.progress[slug]=[];
-  if(state.progress[slug].includes(idx)) return;
-  state.progress[slug].push(idx);
+  const progressKey = slug + '::' + (state.courseLang || state.lang || 'fr');
+  if(!state.progress[progressKey]) state.progress[progressKey]=[];
+  if(state.progress[progressKey].includes(idx)) return;
+  state.progress[progressKey].push(idx);
   saveLocal();
   const lesson=pr.allLessons[idx];
   if(state.user && lesson?.videoId) await syncLessonProgress(course.id,lesson.videoId);
@@ -1194,8 +1196,8 @@ async function loadCourses(){
       if(!videoRes.error && Array.isArray(videoRes.data)) for(const v of videoRes.data){ if(v && !byCourse.has(v.course_id)) byCourse.set(v.course_id,[]); if(v) byCourse.get(v.course_id).push(v); }
       supa=courseRes.data.filter(c=>c&&typeof c==='object').map(c=>{
         const cat=CATS.find(x=>x.id===c.category_id)||CATS[0];
-        const stored=groupCourseVideos(byCourse.get(c.id)||[]);
-        return {id:String(c.id),slug:String(c.slug||'').replace(/[^a-z0-9-]/gi,''),cat:CATS.some(x=>x.id===c.category_id)?c.category_id:'info',icon:esc(String(c.icon||cat.icon).slice(0,8)),grad:cat.grad,title:{fr:c.title,ht:c.title_ht||c.title,en:c.title_en||c.title},level:c.level||'beginner',hours:c.hours||10,rating:Number(c.rating)||4.8,students:c.students_count||0,price:Number(c.price)||0,oldPrice:c.old_price?Number(c.old_price):0,badge:c.badge||(Number(c.price)===0?'free':''),desc:c.description||'',modules:stored.length?stored:getModules(c.slug,c.category_id)};
+        const stored=groupCourseVideos((byCourse.get(c.id)||[]).filter(v=>v.lang===state.courseLang));
+        return {id:String(c.id),slug:String(c.slug||'').replace(/[^a-z0-9-]/gi,''),cat:CATS.some(x=>x.id===c.category_id)?c.category_id:'info',icon:esc(String(c.icon||cat.icon).slice(0,8)),grad:cat.grad,title:{fr:c.title,ht:c.title_ht||c.title,en:c.title_en||c.title},level:c.level||'beginner',hours:c.hours||10,rating:Number(c.rating)||4.8,students:c.students_count||0,price:Number(c.price)||0,oldPrice:c.old_price?Number(c.old_price):0,badge:c.badge||(Number(c.price)===0?'free':''),desc:c.description||'',modules:stored};
       });
     }
   }catch(e){console.warn('Supabase error:',e);}
@@ -1361,6 +1363,11 @@ function viewHome(){
   </div></div></section>`;
 }
  
+function courseLanguagePicker(){
+  const langs=[['fr','Français'],['ht','Kreyòl'],['en','English']];
+  return '<div class="reveal" style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:20px 22px;margin:0 0 22px"><div style="font-weight:800;margin-bottom:6px">🌍 Langue de la formation</div><p style="font-size:13px;color:var(--mut);margin:0 0 12px">Chwazi lang ou vle suiv kou yo. Videyo yo ap adapte ak chwa sa a.</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+langs.map(([code,label])=>'<button type="button" class="chip '+(state.courseLang===code?'on':'')+'" data-course-lang="'+code+'">'+label+'</button>').join('')+'</div></div>';
+}
+
 function viewCourses(q){
   const catF = q.get('cat') || 'all';
   const sq = q.get('q') || '';
@@ -1370,6 +1377,7 @@ function viewCourses(q){
   return `
   <section style="padding-top:56px"><div class="container">
     <div class="sec-head reveal"><div class="eyebrow">📚 ${t('courses')}</div><h2>${sq ? 'Résultats « ' + esc(sq) + ' »' : t('courses')}</h2><p>${list.length} cours</p></div>
+    ${courseLanguagePicker()}
     <div class="reveal" style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:24px;margin-bottom:36px">
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="chip ${catF==='all'?'on':''}" data-cat="all">${t('all')}</button>
@@ -1389,6 +1397,7 @@ function viewCourse(slug){
   const title = c.title[state.lang] || c.title.fr;
   const total = modules.reduce((a,m)=>a+m.lessons.length, 0);
   const p = courseProgress(slug);
+  const langOptions = [['fr','Français'],['ht','Kreyòl'],['en','English']];
   const cert = getCert(slug);
   return `
   <section style="padding-top:56px"><div class="container" style="max-width:1050px">
@@ -1409,6 +1418,8 @@ function viewCourse(slug){
         </div>
         <div style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:22px;margin-bottom:20px">
           <h2 style="font-size:19px;font-weight:800;margin-bottom:16px">📚 Programme complet</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px">${langOptions.map(([code,label])=>'<button type="button" class="chip '+(state.courseLang===code?'on':'')+'" data-course-lang="'+code+'">'+label+'</button>').join('')}</div>
+          ${total===0 ? '<div style="padding:18px;border:1px dashed var(--brd);border-radius:12px;color:var(--mut);font-size:13px">Pa gen videyo ki pibliye nan lang sa a pou kou sa a ankò. Chwazi yon lòt lang oswa kontakte administratè a.</div>' : ''}
           ${modules.map((m, mi) => `
             <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:14px;margin-bottom:10px">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap">
@@ -1775,6 +1786,17 @@ document.addEventListener('click', async (e) => {
     $('#pinst').scrollIntoView({behavior:'smooth', block:'start'});
     return;
   }
+  const clb = e.target.closest('[data-course-lang]');
+  if(clb){
+    const nextLang=clb.dataset.courseLang;
+    if(['fr','ht','en'].includes(nextLang) && nextLang!==state.courseLang){
+      state.courseLang=nextLang;
+      try{localStorage.setItem('kzo_course_lang',nextLang)}catch(x){}
+      state.courses=await loadCourses();
+      render();
+    }
+    return;
+  }
   const lb = e.target.closest('[data-lang]');
   if(lb){ state.lang = lb.dataset.lang; try { localStorage.setItem('kzo_lang', state.lang); } catch(x){}; render(); return; }
   if(e.target.closest('#themebtn, [data-theme-toggle]')){
@@ -2045,8 +2067,10 @@ window.addEventListener('offline', () => {
 (async function boot(){
   loadLocal();
   const sl = localStorage.getItem('kzo_lang');
+  const scl = localStorage.getItem('kzo_course_lang');
   const st = localStorage.getItem('kzo_theme_v2');
   if(sl && I18N[sl]) state.lang = sl;
+  if(['fr','ht','en'].includes(scl)) state.courseLang = scl;
   if(st) state.theme = st; else if(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) state.theme = 'light';
   state.reduceMotion = localStorage.getItem('kzo_motion')==='off' || matchMedia('(prefers-reduced-motion: reduce)').matches; applyMotion();
   document.documentElement.dataset.theme = state.theme;
