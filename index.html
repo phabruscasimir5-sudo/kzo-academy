@@ -1308,7 +1308,7 @@ function courseCard(c, delay){
       '<span class="cptag">' + (c.price===0 ? t('free') : '$' + c.price) + '</span></div>' +
     '<div class="cbody"><div class="ccat">' + esc(cat.name[state.lang]) + '</div>' +
       '<h3>' + esc(title) + '</h3>' +
-      '<div class="cmeta"><span>📚 ' + p.total + '</span><span>⏱ ' + c.hours + 'h</span><span>⭐ ' + c.rating + '</span></div>' +
+      '<div class="cmeta"><span>📚 ' + p.total + '</span><span>⏱ ' + (c.hours ? c.hours + 'h' : '—')</span><span>⭐ ' + c.rating + '</span></div>' +
       (p.percent>0 ? '<div style="margin-top:6px"><div class="pbar" style="height:5px"><div style="width:' + p.percent + '%"></div></div><div style="font-size:11px;color:var(--mut);margin-top:4px">' + p.percent + '%</div></div>' : '') +
       '<div class="cfoot"><span class="cpr">' + (c.price===0 ? t('free') : '$' + c.price) + (c.oldPrice ? '<s>$' + c.oldPrice + '</s>' : '') + '</span>' +
       '<span class="btn bp bs">' + (p.percent>0 ? t('continue') : t('enroll')) + '</span></div></div></a>';
@@ -1414,7 +1414,7 @@ function viewCourse(slug){
         <div style="display:flex;gap:20px;flex-wrap:wrap;font-size:13.5px;color:var(--mut);margin-bottom:28px">
           <span>⭐ <b style="color:var(--txt)">${c.rating}</b></span>
           <span>📚 <b style="color:var(--txt)">${total}</b> leçons</span>
-          <span>⏱ <b style="color:var(--txt)">${c.hours}h</b></span>
+          <span>⏱ <b style="color:var(--txt)">${c.hours ? c.hours+'h' : '—'}</b></span>
         </div>
         <div style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:22px;margin-bottom:20px">
           <h2 style="font-size:19px;font-weight:800;margin-bottom:16px">📚 Programme complet</h2>
@@ -1426,7 +1426,7 @@ function viewCourse(slug){
                 <div style="font-weight:800;font-size:14.5px">${esc(m.t)}</div>
                 <span style="font-size:10px;padding:4px 9px;border-radius:6px;background:rgba(37,99,235,.15);color:var(--cyan);font-weight:700;text-transform:uppercase">${t(m.lvl)}</span>
               </div>
-              ${m.ls.map((l, li) => '<div style="display:flex;gap:9px;padding:6px 0;font-size:13px;color:var(--soft);align-items:center"><span style="color:var(--cyan)">▶</span><span>' + esc(l.t) + '</span><span style="margin-left:auto;color:var(--mut);font-size:11.5px">' + Math.round(l.d/60) + ' min</span>' + platBadge(l.p) + '</div>').join('')}
+              ${m.ls.map((l, li) => '<div style="display:flex;gap:9px;padding:6px 0;font-size:13px;color:var(--soft);align-items:center"><span style="color:var(--cyan)">▶</span><span>' + esc(l.t) + '</span><span style="margin-left:auto;color:var(--mut);font-size:11.5px">' + (l.d ? Math.round(l.d/60) + ' min' : '—') + '</span>' + platBadge(l.p) + '</div>').join('')}
             </div>
           `).join('')}
         </div>
@@ -1479,7 +1479,7 @@ function viewLearn(slug, lessonIdx){
             ${platBadge(cur.p || 'youtube')}
           </div>
           <h1>${esc(cur.t)}</h1>
-          <p style="margin-top:6px;color:var(--mut);font-size:13px">${esc(cur.mod)} · Leçon ${idx+1}/${all.length} · ${Math.round(cur.d/60)} min</p>
+          <p style="margin-top:6px;color:var(--mut);font-size:13px">${esc(cur.mod)} · Leçon ${idx+1}/${all.length} · ${cur.d ? Math.round(cur.d/60) + ' min' : 'Durée non indiquée'}</p>
           ${platAttrib(cur.p || 'youtube')}
           <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn ${isDone ? 'bgr' : 'bp'}" data-action="mark-done" data-idx="${idx}">${isDone ? '✓ ' + t('completed') : '✓ ' + t('mark_done')}</button>
@@ -1501,7 +1501,7 @@ function viewLearn(slug, lessonIdx){
               const active = gi === idx;
               const canAccess = gi === 0 || p.done.includes(gi-1) || done;
               const style = canAccess ? '' : 'opacity:.4;pointer-events:none;';
-              return '<a href="' + (canAccess ? '#/learn/' + c.slug + '/' + gi : '#') + '" onclick="' + (canAccess ? '' : 'toast(\'Terminez les leçons précédentes\',\'err\');return false;') + '" class="lesson ' + (done?'done':'') + ' ' + (active?'active':'') + '" style="' + style + '"><span class="ico">' + (canAccess ? '▶' : '🔒') + '</span><div class="info"><b>' + esc(l.t) + '</b><small>' + Math.round(l.d/60) + ' min</small></div><span class="chk">' + (done ? '✓' : (canAccess ? '○' : '🔒')) + '</span></a>';
+              return '<a href="' + (canAccess ? '#/learn/' + c.slug + '/' + gi : '#') + '" onclick="' + (canAccess ? '' : 'toast(\'Terminez les leçons précédentes\',\'err\');return false;') + '" class="lesson ' + (done?'done':'') + ' ' + (active?'active':'') + '" style="' + style + '"><span class="ico">' + (canAccess ? '▶' : '🔒') + '</span><div class="info"><b>' + esc(l.t) + '</b><small>' + (l.d ? Math.round(l.d/60) + ' min' : '—') + '</small></div><span class="chk">' + (done ? '✓' : (canAccess ? '○' : '🔒')) + '</span></a>';
             }).join('') + '</div>';
           }).join('')}
           <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--brd)">
