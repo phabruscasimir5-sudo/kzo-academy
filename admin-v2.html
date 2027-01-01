@@ -104,6 +104,63 @@ a{color:#9dbbff;text-decoration:none}a:hover{text-decoration:underline}
 }
 @media(max-width:360px){.cards{gap:7px}.card{padding:10px}.metric{font-size:23px}.sidebottom button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Responsive layout refinement: phones and tablets */
+@media (max-width:850px){
+ .side{gap:2px}
+ .nav{flex-wrap:wrap;overflow:visible;max-height:none}
+ .nav button{justify-content:center;flex:1 1 auto;min-width:max-content}
+ .sidebottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .main{min-width:0;width:100%}
+ .topactions{width:100%;gap:8px}
+ .topactions button{flex:1 1 145px}
+}
+@media (max-width:680px){
+ .side{position:relative;top:auto;padding:10px 10px 9px}
+ .logo{padding:2px 4px 9px;font-size:17px}
+ .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:2px 0 8px}
+ .nav button{min-width:0;width:100%;justify-content:flex-start;white-space:normal;text-align:left;font-size:11px;line-height:1.25;padding:10px 9px;min-height:42px}
+ .sidebottom{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:8px}
+ .sidebottom button{width:100%;min-width:0}
+ .main{padding:15px 10px 28px}
+ .top{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:14px;padding-bottom:13px}
+ .top h1{font-size:25px}
+ .topactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .topactions button{min-width:0;width:100%;font-size:10px;padding:9px 7px;white-space:normal}
+ .topactions .status{grid-column:1/-1;justify-self:start}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .card{min-width:0;padding:11px;min-height:96px}
+ .metric{font-size:clamp(21px,7vw,27px);overflow-wrap:anywhere}
+ .box{padding:11px;margin-top:11px;min-width:0}
+ .box .row{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+ .box .row>*{width:100%;max-width:none!important;flex:0 0 auto}
+ .field{min-width:0}
+ .field input,.field select,.search{width:100%;max-width:100%;min-width:0}
+ .actions{min-width:0}
+ .actions button{flex:1 1 auto}
+ .tablewrap{overflow:visible;border:0;background:transparent}
+ .tablewrap table{display:block;width:100%;min-width:0;border-collapse:separate;border-spacing:0 9px}
+ .tablewrap thead{display:none}
+ .tablewrap tbody{display:grid;gap:9px}
+ .tablewrap tr{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid #2a3c59;border-radius:12px;background:#0d1728;overflow:hidden;min-width:0}
+ .tablewrap td{display:grid;grid-template-columns:minmax(88px,34%) minmax(0,1fr);gap:9px;align-items:start;white-space:normal;overflow-wrap:anywhere;padding:9px 10px;border-bottom:1px solid #22334d;font-size:11px;min-width:0}
+ .tablewrap td:before{content:attr(data-label);color:#9bacc7;font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.04em}
+ .tablewrap td:last-child{border-bottom:0}
+ .tablewrap td.empty{display:block;text-align:center}
+ .tablewrap td.empty:before{display:none}
+ .tablewrap td .actions{grid-column:1/-1}
+ .tablewrap td select,.tablewrap td input{max-width:100%;min-width:0}
+ .notice{padding:11px;font-size:12px}
+}
+@media (max-width:380px){
+ .nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav button{font-size:10px;padding:9px 7px}
+ .cards{gap:6px}
+ .card{padding:9px}
+ .label{font-size:8px}
+ .tablewrap td{grid-template-columns:minmax(72px,32%) minmax(0,1fr);gap:6px;padding:8px}
+ .topactions{gap:6px}
+}
 </style></head><body>
 <section id="login" class="login"><div class="loginbox">
 <div class="brand">🛡️ KZO <span>CONTROL</span></div><h1>Koneksyon Admin</h1><p>Antre nan espas administrasyon KZO Academy.</p>
@@ -187,7 +244,7 @@ async function refreshData(){
  [cache.students,cache.courses,cache.videos,cache.payments,cache.enrollments,cache.progress,cache.notifications]=results;
  const unread=cache.notifications.filter(n=>!n.read_at).length;const nav=$('notificationNav');if(nav){if(unread)nav.dataset.count=String(unread);else nav.removeAttribute('data-count')}
 }
-function table(headers,rows){return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.join(''):'<tr><td colspan="'+headers.length+'" class="empty">Pa gen done pou montre.</td></tr>')+'</tbody></table></div>'}
+function table(headers,rows){const labelled=rows.map(row=>row.replace(/<td(\\s[^>]*)?>([\\s\\S]*?)<\\/td>/g,(cell,attrs,body,index)=>cell));const prepared=rows.map(row=>{let i=0;return row.replace(/<td(\\s[^>]*)?>([\\s\\S]*?)<\\/td>/g,(cell,attrs='',body)=>{const label=headers[i++]||'';return '<td'+attrs+' data-label="'+safe(label)+'">'+body+'</td>'})});return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(prepared.length?prepared.join(''):'<tr><td colspan="'+headers.length+'" class="empty">Pa gen done pou montre.</td></tr>')+'</tbody></table></div>'}
 async function render(){
  $('heading').textContent=({dashboard:'Dashboard',students:'Jesyon elèv',courses:'Jesyon kou',videos:'Videyo pa lang',payments:'Peman ak prèv',access:'Bay aksè gratis'})[page];
  $('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
