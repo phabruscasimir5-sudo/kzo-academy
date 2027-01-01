@@ -128,7 +128,7 @@ const REDIRECT=location.origin+'/admin-v2.html';
 const $=id=>document.getElementById(id);
 const sb=window.supabase?.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
 let user=null,profile=null,page='dashboard',realtimeChannel=null,installPrompt=null,swRegistration=null,adminEvents=[];
-let cache={students:[],courses:[],videos:[],payments:[],enrollments:[],progress:[]};
+let cache={students:[],courses:[],videos:[],payments:[],enrollments:[],progress:[],notifications:[]};
 function err(e){return e?.message||String(e||'Erè enkoni')}
 function showError(s){$('loginError').textContent=s}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -138,6 +138,7 @@ function notice(s){$('content').innerHTML='<div class="notice">'+safe(s)+'</div>
 function pushEvent(title,body,type='info'){
  const item={id:Date.now()+Math.random(),title,body,type,at:new Date().toISOString()};
  adminEvents.unshift(item);adminEvents=adminEvents.slice(0,80);
+ if(user)sb.from('notifications').insert({user_id:user.id,title,body,type}).select('id,user_id,title,body,type,read_at,created_at').single().then(({data,error})=>{if(!error&&data){cache.notifications.unshift(data);cache.notifications=cache.notifications.slice(0,100);if(page==='notifications')renderNotifications()}});
  const nav=$('notificationNav');if(nav)nav.dataset.count=String(adminEvents.length);
  const area=$('toastArea');if(area){const el=document.createElement('div');el.className='admin-toast';el.innerHTML='<strong>'+safe(title)+'</strong><small>'+safe(body)+'</small>';area.prepend(el);setTimeout(()=>el.remove(),7000)}
  if('Notification' in window&&Notification.permission==='granted'){try{if(swRegistration&&swRegistration.showNotification)swRegistration.showNotification(title,{body,icon:'/admin-icon.svg',badge:'/admin-icon.svg',tag:item.id.toString()});else new Notification(title,{body,icon:'/admin-icon.svg'})}catch(e){}}
@@ -146,8 +147,9 @@ function pushEvent(title,body,type='info'){
 function renderNotifications(){
  $('heading').textContent='Notifikasyon';
  $('content').innerHTML='<div class="box"><div class="row"><h2>Alèt an tan reyèl</h2><button id="clearEvents" class="gray small">Efase lis la</button></div>'+
- (adminEvents.length?adminEvents.map(n=>'<div class="notification-row"><strong>'+safe(n.title)+'</strong><div>'+safe(n.body)+'</div><small>'+new Date(n.at).toLocaleString()+'</small></div>').join(''):'<div class="empty">Ou poko resevwa okenn notifikasyon.</div>')+'</div>';
- $('clearEvents').onclick=()=>{adminEvents=[];$('notificationNav').removeAttribute('data-count');renderNotifications()};
+ (cache.notifications.length?cache.notifications.map(n=>'<div class="notification-row"><strong>'+safe(n.title)+'</strong><div>'+safe(n.body)+'</div><small>'+new Date(n.created_at).toLocaleString()+(n.read_at?' · Li':' · Nouvo')+'</small></div>').join(''):'<div class="empty">Ou poko resevwa okenn notifikasyon.</div>')+'</div>';
+ $('clearEvents').textContent='Make tout li';
+ $('clearEvents').onclick=async()=>{const ids=cache.notifications.filter(n=>!n.read_at).map(n=>n.id);if(ids.length){const {error}=await sb.from('notifications').update({read_at:new Date().toISOString()}).in('id',ids);if(error){alert('Pa kapab make notifikasyon yo kòm li: '+err(error));return}}await render()};
 }
 async function startRealtime(){
  if(realtimeChannel)await sb.removeChannel(realtimeChannel);
@@ -179,9 +181,11 @@ async function refreshData(){
   load('course_videos','id,course_id,title,youtube_id,module_title,level,lang,platform,duration_seconds,sort_order,published,created_at'),
   load('payments','id,user_id,course_id,method,transaction_id,amount,proof_url,status,comment,created_at'),
   load('enrollments','id,user_id,course_id,enrolled_at','enrolled_at'),
-  load('lesson_progress','user_id,course_id,video_id,completed_at','completed_at')
+  load('lesson_progress','user_id,course_id,video_id,completed_at','completed_at'),
+  load('notifications','id,user_id,title,body,type,read_at,created_at')
  ]);
- [cache.students,cache.courses,cache.videos,cache.payments,cache.enrollments,cache.progress]=results;
+ [cache.students,cache.courses,cache.videos,cache.payments,cache.enrollments,cache.progress,cache.notifications]=results;
+ const unread=cache.notifications.filter(n=>!n.read_at).length;const nav=$('notificationNav');if(nav){if(unread)nav.dataset.count=String(unread);else nav.removeAttribute('data-count')}
 }
 function table(headers,rows){return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.join(''):'<tr><td colspan="'+headers.length+'" class="empty">Pa gen done pou montre.</td></tr>')+'</tbody></table></div>'}
 async function render(){
