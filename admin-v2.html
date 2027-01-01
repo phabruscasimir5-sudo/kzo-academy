@@ -244,7 +244,7 @@ async function refreshData(){
  [cache.students,cache.courses,cache.videos,cache.payments,cache.enrollments,cache.progress,cache.notifications]=results;
  const unread=cache.notifications.filter(n=>!n.read_at).length;const nav=$('notificationNav');if(nav){if(unread)nav.dataset.count=String(unread);else nav.removeAttribute('data-count')}
 }
-function table(headers,rows){const labelled=rows.map(row=>row.replace(/<td(\\s[^>]*)?>([\\s\\S]*?)<\\/td>/g,(cell,attrs,body,index)=>cell));const prepared=rows.map(row=>{let i=0;return row.replace(/<td(\\s[^>]*)?>([\\s\\S]*?)<\\/td>/g,(cell,attrs='',body)=>{const label=headers[i++]||'';return '<td'+attrs+' data-label="'+safe(label)+'">'+body+'</td>'})});return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(prepared.length?prepared.join(''):'<tr><td colspan="'+headers.length+'" class="empty">Pa gen done pou montre.</td></tr>')+'</tbody></table></div>'}
+function table(headers,rows){const prepared=rows.map(row=>{let i=0;return row.replace(/<td(\s[^>]*)?>([\s\S]*?)<\/td>/g,(cell,attrs='',body)=>{const label=headers[i++]||'';return '<td'+attrs+' data-label="'+safe(label)+'">'+body+'</td>'})});return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(prepared.length?prepared.join(''):'<tr><td colspan="'+headers.length+'" class="empty">Pa gen done pou montre.</td></tr>')+'</tbody></table></div>'}
 async function render(){
  $('heading').textContent=({dashboard:'Dashboard',students:'Jesyon elèv',courses:'Jesyon kou',videos:'Videyo pa lang',payments:'Peman ak prèv',access:'Bay aksè gratis'})[page];
  $('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
