@@ -2,7 +2,7 @@
 <html lang="ht">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>KZO Admin | KZO Academy</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080d19"><link rel="manifest" href="/admin-manifest.json"><link rel="apple-touch-icon" href="/admin-icon.svg"><title>KZO Admin | KZO Academy</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#080d19;--surface:#101a2c;--surface2:#14213a;--line:#263753;--muted:#91a3bf;--text:#f4f7ff;--blue:#4b86ff;--violet:#8b5cf6;--green:#22c58b;--red:#e45b70}
@@ -59,6 +59,13 @@ tbody tr:hover{background:#182944}tr:last-child td{border:0}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
 .notice{padding:14px 16px;border:1px solid #35557f;background:#132844;border-radius:13px;color:#d2e3ff;margin:12px 0}
 .empty{padding:30px;text-align:center;color:var(--muted)}
+.topactions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.topactions button{font-size:11px;padding:9px 12px}
+.notify-bell{position:relative}.notify-bell[data-count]:after{content:attr(data-count);position:absolute;right:-5px;top:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#e45b70;color:#fff;font-size:10px;display:grid;place-items:center}
+#toastArea{position:fixed;right:16px;bottom:16px;z-index:1000;display:grid;gap:9px;width:min(370px,calc(100vw - 28px));pointer-events:none}
+.admin-toast{padding:14px 16px;border:1px solid #45628b;border-radius:14px;background:#12233b;box-shadow:0 16px 40px #0008;color:#f4f7ff;animation:toastIn .2s ease}
+.admin-toast strong{display:block;margin-bottom:3px}.admin-toast small{color:#a8bbd5}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.notification-row{padding:14px 0;border-bottom:1px solid #263650}.notification-row:last-child{border:0}.notification-row strong{display:block}.notification-row small{color:var(--muted)}
 a{color:#9dbbff;text-decoration:none}a:hover{text-decoration:underline}
 #grantBtn{min-height:45px}
 @media(max-width:1050px){.layout{grid-template-columns:220px minmax(0,1fr)}.side{padding:20px 12px}.main{padding:25px 20px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -109,10 +116,10 @@ a{color:#9dbbff;text-decoration:none}a:hover{text-decoration:underline}
 </div></section>
 <section id="app" class="layout hide">
 <aside class="side"><div class="logo">KZO <span>CONTROL</span></div><nav class="nav" id="nav">
-<button data-page="dashboard" class="active">📊 Dashboard</button><button data-page="students">👥 Elèv yo</button><button data-page="courses">📚 Kou yo</button><button data-page="videos">🎬 Videyo pa lang</button><button data-page="payments">💳 Peman ak prèv</button><button data-page="access">🎓 Aksè gratis</button>
+<button data-page="dashboard" class="active">📊 Dashboard</button><button data-page="students">👥 Elèv yo</button><button data-page="courses">📚 Kou yo</button><button data-page="videos">🎬 Videyo pa lang</button><button data-page="payments">💳 Peman ak prèv</button><button data-page="access">🎓 Aksè gratis</button><button data-page="notifications" class="notify-bell" id="notificationNav">🔔 Notifikasyon</button>
 </nav><div class="sidebottom"><button id="refresh" class="gray">↻ Rafrechi</button><button id="logout" class="red">Dekonekte</button></div></aside>
-<main class="main"><header class="top"><div><h1 id="heading">Dashboard</h1><div class="muted" id="adminEmail"></div></div><span class="status approved">Administratè verifye</span></header><div id="content"></div></main>
-</section>
+<main class="main"><header class="top"><div><h1 id="heading">Dashboard</h1><div class="muted" id="adminEmail"></div></div><div class="topactions"><button id="enableNotifications" class="gray">🔔 Aktive alèt</button><button id="installApp" class="gray hide">⬇ Enstale Admin</button><span class="status approved">Administratè verifye</span></div></header><div id="content"></div></main>
+</section><div id="toastArea" aria-live="polite" aria-atomic="false"></div>
 <script>
 (function(){
 const URL='https://fppqdvmqirertpukikjq.supabase.co';
@@ -120,13 +127,42 @@ const KEY='sb_publishable_QI7lcpa-3GwyIjDw_eCshg_MMahkv7m';
 const REDIRECT=location.origin+'/admin-v2.html';
 const $=id=>document.getElementById(id);
 const sb=window.supabase?.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
-let user=null,profile=null,page='dashboard',cache={students:[],courses:[],videos:[],payments:[],enrollments:[],progress:[]};
+let user=null,profile=null,page='dashboard',realtimeChannel=null,installPrompt=null,swRegistration=null,adminEvents=[];
+let cache={students:[],courses:[],videos:[],payments:[],enrollments:[],progress:[]};
 function err(e){return e?.message||String(e||'Erè enkoni')}
 function showError(s){$('loginError').textContent=s}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function money(n){return '$'+Number(n||0).toFixed(2)}
 function date(s){return s?new Date(s).toLocaleDateString('fr-FR'):'—'}
 function notice(s){$('content').innerHTML='<div class="notice">'+safe(s)+'</div>'}
+function pushEvent(title,body,type='info'){
+ const item={id:Date.now()+Math.random(),title,body,type,at:new Date().toISOString()};
+ adminEvents.unshift(item);adminEvents=adminEvents.slice(0,80);
+ const nav=$('notificationNav');if(nav)nav.dataset.count=String(adminEvents.length);
+ const area=$('toastArea');if(area){const el=document.createElement('div');el.className='admin-toast';el.innerHTML='<strong>'+safe(title)+'</strong><small>'+safe(body)+'</small>';area.prepend(el);setTimeout(()=>el.remove(),7000)}
+ if('Notification' in window&&Notification.permission==='granted'){try{if(swRegistration&&swRegistration.showNotification)swRegistration.showNotification(title,{body,icon:'/admin-icon.svg',badge:'/admin-icon.svg',tag:item.id.toString()});else new Notification(title,{body,icon:'/admin-icon.svg'})}catch(e){}}
+ if(page==='notifications')renderNotifications();
+}
+function renderNotifications(){
+ $('heading').textContent='Notifikasyon';
+ $('content').innerHTML='<div class="box"><div class="row"><h2>Alèt an tan reyèl</h2><button id="clearEvents" class="gray small">Efase lis la</button></div>'+
+ (adminEvents.length?adminEvents.map(n=>'<div class="notification-row"><strong>'+safe(n.title)+'</strong><div>'+safe(n.body)+'</div><small>'+new Date(n.at).toLocaleString()+'</small></div>').join(''):'<div class="empty">Ou poko resevwa okenn notifikasyon.</div>')+'</div>';
+ $('clearEvents').onclick=()=>{adminEvents=[];$('notificationNav').removeAttribute('data-count');renderNotifications()};
+}
+async function startRealtime(){
+ if(realtimeChannel)await sb.removeChannel(realtimeChannel);
+ realtimeChannel=sb.channel('kzo-admin-live-events')
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'profiles'},payload=>{const p=payload.new||{};if(p.role==='student')pushEvent('Nouvo elèv enskri',(p.full_name||'Yon nouvo elèv')+' · '+(p.email||'Email pa disponib'),'signup')})
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'payments'},payload=>{const p=payload.new||{};pushEvent('Nouvo prèv peman','Montan '+money(p.amount)+' · '+(p.method||'Metòd pa presize'),'payment')})
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'enrollments'},payload=>{const e=payload.new||{};const student=cache.students.find(s=>s.id===e.user_id);const course=cache.courses.find(k=>k.id===e.course_id);pushEvent('Nouvo enskripsyon nan kou',(student?.full_name||student?.email||'Yon elèv')+' · '+(course?.title||'Yon kou'),'enrollment')})
+ .subscribe(status=>{if(status==='SUBSCRIBED')console.info('KZO Admin realtime active')});
+}
+async function enableBrowserNotifications(){
+ if(!('Notification' in window)){alert('Navigatè sa a pa sipòte notifikasyon.');return}
+ const permission=await Notification.requestPermission();
+ if(permission==='granted'){$('enableNotifications').textContent='🔔 Alèt aktive';pushEvent('Notifikasyon aktive','KZO Admin ap voye alèt lè li resevwa nouvo aktivite.')}
+ else alert('Ou pa bay pèmisyon notifikasyon. Aktive li nan paramèt navigatè a.');
+}
 async function load(table,select='*',order='created_at'){let q=sb.from(table).select(select);if(order)q=q.order(order,{ascending:false});const {data,error}=await q.limit(500);if(error)throw error;return data||[]}
 async function authorize(session){
  if(!session){user=null;profile=null;$('app').classList.add('hide');$('login').classList.remove('hide');return}
@@ -134,7 +170,7 @@ async function authorize(session){
  const {data,error}=await sb.from('profiles').select('id,email,full_name,role').eq('id',user.id).maybeSingle();
  if(error)throw error;
  if(!data||data.role!=='admin'){await sb.auth.signOut();throw new Error('Kont sa a pa gen dwa administratè. Itilize kont admin ki deja anrejistre a.')}
- profile=data;$('login').classList.add('hide');$('app').classList.remove('hide');$('adminEmail').textContent=profile.email||user.email;await render()
+ profile=data;$('login').classList.add('hide');$('app').classList.remove('hide');$('adminEmail').textContent=profile.email||user.email;await render();await startRealtime();if('Notification' in window&&Notification.permission==='granted')$('enableNotifications').textContent='🔔 Alèt aktive'
 }
 async function refreshData(){
  const results=await Promise.all([
@@ -154,7 +190,7 @@ async function render(){
  $('content').innerHTML='<div class="notice">Ap chaje done yo...</div>';
  try{await refreshData()}catch(e){notice('Nou pa kapab li done yo: '+err(e));return}
  const c=$('content');
- if(page==='dashboard'){
+ if(page==='notifications'){renderNotifications();return}else if(page==='dashboard'){
  const pending=cache.payments.filter(x=>x.status==='pending').length;
  c.innerHTML='<div class="cards">'+[['Elèv',cache.students.filter(x=>x.role==='student').length],['Kou',cache.courses.length],['Enskripsyon',cache.enrollments.length],['Peman an atant',pending]].map(x=>'<div class="card"><div class="label">'+x[0]+'</div><div class="metric">'+x[1]+'</div></div>').join('')+'</div><div class="box"><h2>Dènye peman</h2>'+table(['Dat','Transaction','Montan','Estati'],cache.payments.slice(0,8).map(p=>'<tr><td>'+date(p.created_at)+'</td><td>'+safe(p.transaction_id)+'</td><td>'+money(p.amount)+'</td><td><span class="status '+safe(p.status)+'">'+safe(p.status)+'</span></td></tr>'))+'</div>';
  }else if(page==='students'){
@@ -187,8 +223,13 @@ async function reviewPayment(id,status){
 }
 $('loginBtn').onclick=async()=>{showError('');const b=$('loginBtn');b.disabled=true;try{const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await authorize(data.session)}catch(e){showError(err(e))}finally{b.disabled=false}};
 $('google').onclick=async()=>{showError('');try{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:REDIRECT,queryParams:{prompt:'select_account'}}});if(error)throw error}catch(e){showError(err(e))}};
-$('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('logout').onclick=async()=>{if(realtimeChannel)await sb.removeChannel(realtimeChannel);await sb.auth.signOut();location.reload()};
 $('refresh').onclick=()=>render();
+$('enableNotifications').onclick=enableBrowserNotifications;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').classList.remove('hide')});
+$('installApp').onclick=async()=>{if(!installPrompt){alert('Sou iPhone/iPad, ouvri meni pataje a epi chwazi Add to Home Screen. Sou Android, sèvi ak meni navigatè a epi chwazi Install app.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installApp').classList.add('hide')};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/admin-sw.js',{scope:'/'}).then(r=>{swRegistration=r}).catch(e=>console.warn('Service worker pa anrejistre',e)))}
+
 $('nav').onclick=e=>{const b=e.target.closest('button[data-page]');if(!b)return;page=b.dataset.page;render()};
 (async()=>{if(!sb){showError('Bibliyotèk koneksyon an pa chaje. Verifye entènèt la epi rechaje.');return}try{const {data,error}=await sb.auth.getSession();if(error)throw error;if(data.session)await authorize(data.session)}catch(e){showError(err(e))}sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){user=null;profile=null;$('app').classList.add('hide');$('login').classList.remove('hide')}else if(event==='SIGNED_IN'){setTimeout(()=>authorize(session).catch(e=>showError(err(e))),0)}})})();
 })();
