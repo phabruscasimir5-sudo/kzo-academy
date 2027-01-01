@@ -2209,11 +2209,49 @@ window.addEventListener('hashchange', render);
       // Kategori a soti dirèkteman nan done kou a.
       var cat = card.dataset.cat || 'prog';
       var catEl = card.querySelector('.ccat');
-      var pool = COURSE_IMAGES[cat] || COURSE_IMAGES['prog'];
-      var titleText = (card.querySelector('.cbody h3') || card).textContent || '';
-      var hash = 0;
-      for(var hi=0;hi<titleText.length;hi++) hash = ((hash<<5)-hash+titleText.charCodeAt(hi))|0;
-      var imgUrl = pool[Math.abs(hash)%pool.length];
+      var titleText = ((card.querySelector('.cbody h3') || card).textContent || '').toLowerCase();
+      var href = card.getAttribute('href') || '';
+      var slug = href.indexOf('#/course/') === 0 ? href.slice(9).toLowerCase() : '';
+      var topic = slug + ' ' + titleText;
+      var COURSE_IMAGE_RULES = [
+        ['entretien depannage maintenance repair ordinateur pc', 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=900&q=88'],
+        ['windows formatage installation', 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=900&q=88'],
+        ['reseau wifi network internet routeur', 'https://images.unsplash.com/photo-1551703599-6b3e8379aa8f?w=900&q=88'],
+        ['securite cyber proteger protection', 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&q=88'],
+        ['android telephone mobile smartphone ios', 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900&q=88'],
+        ['sauvegarde restauration backup', 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=88'],
+        ['html css javascript web developpement programmation python java php mysql sql c++ git github linux wordpress code', 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&q=88'],
+        ['intelligence artificielle ia artificial intelligence', 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=88'],
+        ['microsoft word document traitement de texte', 'https://images.unsplash.com/photo-1455390582262-044c649c8a9d?w=900&q=88'],
+        ['excel tableur spreadsheet', 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=88'],
+        ['powerpoint presentation diaporama', 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=88'],
+        ['access base de donnees database', 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=900&q=88'],
+        ['outlook email e-mail courriel', 'https://images.unsplash.com/photo-1557200134-90327ee9f7f0?w=900&q=88'],
+        ['dropshipping e-commerce shopify boutique commerce', 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=88'],
+        ['marketing facebook instagram tiktok publicite ads', 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&q=88'],
+        ['trading crypto forex analyse technique bourse', 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&q=88'],
+        ['photographie photography studio photo-mariage wedding', 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=900&q=88'],
+        ['lightroom retouche photoshop', 'https://images.unsplash.com/photo-1502982520700-bfff97f2ecac?w=900&q=88'],
+        ['photo-produit product-photography', 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=88'],
+        ['montage-video video-editing capcut premiere davinci after-effects vfx etalonnage', 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=900&q=88'],
+        ['carte-bancaire banking-card paiement', 'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=900&q=88'],
+        ['creation-comptes gmail icloud comptes', 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=88'],
+        ['electronique arduino circuit', 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=88'],
+        ['raspberry iot domotique', 'https://images.unsplash.com/photo-1553406830-ef2513450d76?w=900&q=88'],
+        ['robotique robot robotics', 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900&q=88']
+      ];
+      var imgUrl = '';
+      for(var ri=0;ri<COURSE_IMAGE_RULES.length;ri++){
+        var terms = COURSE_IMAGE_RULES[ri][0].split(' ');
+        for(var ti=0;ti<terms.length;ti++){
+          if(terms[ti] && topic.indexOf(terms[ti]) !== -1){ imgUrl = COURSE_IMAGE_RULES[ri][1]; break; }
+        }
+        if(imgUrl) break;
+      }
+      if(!imgUrl){
+        var pool = COURSE_IMAGES[cat] || COURSE_IMAGES['prog'];
+        imgUrl = pool[0];
+      }
 
       // Kreye imaj la
       var img = document.createElement('img');
