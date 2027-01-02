@@ -1874,6 +1874,7 @@ document.addEventListener('submit', async (e) => {
     if(!session){location.hash='#/login';return}
     const comment=form.elements.comment.value.trim(),fileUrl=form.elements.file_url.value.trim()||null;
     if(comment.length<3){toast('Ekri yon repons anvan ou voye travay la.','err');return}
+    if(fileUrl){try{const parsed=new URL(fileUrl);if(parsed.protocol!=='https:')throw new Error('https only')}catch(_){toast('Lyen fichye a dwe yon adrès HTTPS ki valab.','err');return}}
     button.disabled=true;button.textContent='Ap voye...';
     const {error}=await sb.from('submissions').insert({assignment_id:form.dataset.assignmentId,user_id:session.user.id,comment,file_url:fileUrl,status:'pending'});
     if(error){toast('Travay la pa voye: '+(error.message||'erè'), 'err',7000);button.disabled=false;button.textContent='Voye travay la';return}
