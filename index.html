@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050D1F">
-<meta name="description" content="KZO Academy — Plateforme de formation moderne. Apprenez, pratiquez et réussissez avec des cours en français, créole et anglais.">
+<meta name="description" content="KZO Academy propose des formations pratiques en français, kreyòl et anglais. Apprenez la programmation, le numérique et des compétences professionnelles.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://kzo-academy-ht.vercel.app/">
 <title>KZO Academy — Apprendre • Pratiquer • Réussir</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23111D32'/%3E%3Cpath d='M9 18c8-3 15-2 23 3v34c-8-5-15-6-23-3zM55 18c-8-3-15-2-23 3v34c8-5 15-6 23-3z' fill='none' stroke='%23F7FAFF' stroke-width='3'/%3E%3Cpath d='m23 32 5-5-5-5m18 0-5 5 5 5' fill='none' stroke='%2372D6F5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
@@ -1228,6 +1230,7 @@ async function renderInner(){
     case '': html = viewHome(); break;
     case 'courses': html = viewCourses(q); break;
     case 'course': html = viewCourse(parts[1]); break;
+    case 'assignments': html = await viewAssignments(parts[1]); break;
     case 'learn': html = viewLearn(parts[1], parts[2] ? parseInt(parts[2]) : 0); break;
     case 'payment': html = viewPayment(parts[1]); break;
     case 'certificate': html = viewCert(parts[1]); break;
@@ -1443,6 +1446,7 @@ function viewCourse(slug){
               : p.percent>0 ? '<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:6px"><span>' + t('progress') + '</span><span>' + p.percent + '%</span></div><div class="pbar"><div style="width:' + p.percent + '%"></div></div></div><a href="#/learn/' + c.slug + '" class="btn bp bb bl">' + t('continue') + ' →</a>'
               : enrolled ? '<a href="#/learn/' + c.slug + '" class="btn bp bb bl">Commencer</a>'
               : '<button id="enrollBtn" data-id="' + c.id + '" data-price="' + c.price + '" data-slug="' + c.slug + '" class="btn bp bb bl">' + (c.price===0 ? 'Commencer gratuitement' : 'S\'inscrire — $' + c.price) + '</button>'}
+            ${enrolled ? '<a href="#/assignments/' + c.slug + '" class="btn bg bb">📝 Travay pratik ak egzèsis</a>' : ''}
             <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--brd);display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--mut)">
               <div>📹 Vidéos à vie</div><div>📱 Mobile friendly</div><div>🏆 Certificat à la fin</div><div>💬 Support IA</div><div>🌍 FR · KR · EN</div>
             </div>
@@ -1517,6 +1521,26 @@ function viewLearn(slug, lessonIdx){
   </div></section>`;
 }
  
+async function viewAssignments(slug){
+  const c=state.courses.find(x=>x.slug===slug);
+  if(!c)return viewNotFound();
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){location.hash='#/login';return '<section class="container" style="padding:100px 20px;text-align:center">Connectez-vous pour accéder aux exercices.</section>'}
+  if(!state.favorites.includes(c.id)&&c.price>0)return '<section class="container" style="padding:100px 20px;text-align:center"><h1>Inscription requise</h1><a class="btn bp" href="#/course/'+esc(c.slug)+'">Voir le cours</a></section>';
+  const {data:items,error}=await sb.from('assignments').select('id,title,description,due_at').eq('course_id',c.id).eq('published',true).order('created_at',{ascending:false});
+  if(error)throw error;
+  const ids=(items||[]).map(x=>x.id);
+  let submissions=[];
+  if(ids.length){const r=await sb.from('submissions').select('assignment_id,status,score,feedback,comment,file_url,submitted_at').eq('user_id',session.user.id).in('assignment_id',ids);if(r.error)throw r.error;submissions=r.data||[]}
+  const rows=(items||[]).map(a=>{
+    const s=submissions.find(x=>x.assignment_id===a.id);
+    return '<article style="background:var(--surf);border:1px solid var(--brd);border-radius:16px;padding:20px;margin:14px 0"><h3 style="font-size:17px;margin-bottom:8px">'+esc(a.title)+'</h3><p style="color:var(--mut);white-space:pre-wrap;margin-bottom:12px">'+esc(a.description||'')+'</p><p style="font-size:12px;color:var(--mut);margin-bottom:12px">Dat limit: '+(a.due_at?new Date(a.due_at).toLocaleString():'Pa gen dat limit')+'</p>'+
+    (s?'<div style="padding:14px;border-radius:10px;background:var(--bg2)"><b>Estati: '+esc(s.status)+'</b>'+(s.score!==null?'<p>Note: '+Number(s.score)+'/100</p>':'')+(s.feedback?'<p>Remak pwofesè: '+esc(s.feedback)+'</p>':'')+'<p style="font-size:12px;color:var(--mut)">Soumèt: '+new Date(s.submitted_at).toLocaleString()+'</p></div>':
+    '<form data-assignment-form data-assignment-id="'+a.id+'"><label style="display:block;font-size:12px;margin:8px 0 6px">Repons ou</label><textarea name="comment" required minlength="3" maxlength="4000" rows="5" style="width:100%;padding:12px;border-radius:10px;background:var(--bg2);border:1px solid var(--brd);color:var(--txt);resize:vertical" placeholder="Ekri repons ou oswa eksplike travay ou..."></textarea><label style="display:block;font-size:12px;margin:10px 0 6px">Lyen fichye (opsyonèl)</label><input name="file_url" type="url" maxlength="1000" placeholder="https://..." style="width:100%;padding:12px;border-radius:10px;background:var(--bg2);border:1px solid var(--brd);color:var(--txt)"><button class="btn bp" type="submit" style="margin-top:12px">Voye travay la</button></form>')+'</article>';
+  }).join('');
+  return '<section style="padding:56px 0 80px"><div class="container" style="max-width:900px"><a href="#/course/'+esc(c.slug)+'" style="color:var(--cyan)">← Retounen nan kou a</a><div class="sec-head" style="margin-top:24px"><div class="eyebrow">📝 Travay pratik</div><h1>Egzèsis ak travay kou a</h1><p>'+esc(c.title[state.lang]||c.title.fr)+'</p></div>'+(rows||'<div class="box" style="padding:24px;text-align:center;color:var(--mut)">Pa gen travay pibliye pou kou sa a ankò.</div>')+'</div></section>';
+}
+
 function viewCert(slug){
   const cert = getCert(slug);
   if(!cert) return viewNotFound();
@@ -1843,6 +1867,18 @@ document.addEventListener('click', async (e) => {
 });
  
 document.addEventListener('submit', async (e) => {
+  if(e.target.matches('[data-assignment-form]')){
+    e.preventDefault();
+    const form=e.target,button=form.querySelector('button[type="submit"]');
+    const {data:{session}}=await sb.auth.getSession();
+    if(!session){location.hash='#/login';return}
+    const comment=form.elements.comment.value.trim(),fileUrl=form.elements.file_url.value.trim()||null;
+    if(comment.length<3){toast('Ekri yon repons anvan ou voye travay la.','err');return}
+    button.disabled=true;button.textContent='Ap voye...';
+    const {error}=await sb.from('submissions').insert({assignment_id:form.dataset.assignmentId,user_id:session.user.id,comment,file_url:fileUrl,status:'pending'});
+    if(error){toast('Travay la pa voye: '+(error.message||'erè'), 'err',7000);button.disabled=false;button.textContent='Voye travay la';return}
+    toast('Travay ou a voye avèk siksè.','ok');await render();return;
+  }
   if(e.target.id === 'payform'){
     e.preventDefault();
     const btn = $('#psub');
