@@ -525,7 +525,7 @@ const sb = supabase.createClient(KZO.supabaseUrl, KZO.supabaseKey, { auth:{ pers
 // ============================================================
 const state = {
   lang:'fr', courseLang:'fr', theme:'light', user:null,
-  courses:[], favorites:[], progress:{}, certificates:[], lessonContent:[], quizzes:[], quizPassed:{}, quizScores:{},
+  courses:[], favorites:[], progress:{}, certificates:[], lessonContent:[], quizzes:[], courseSources:[], quizPassed:{}, quizScores:{},
   searchQ:'', online: navigator.onLine,
   syncQueue: []
 };
@@ -1204,12 +1204,12 @@ async function loadCourses(){
       sb.from('courses').select('*').order('sort_order').order('created_at',{ascending:false}),
       sb.from('course_videos').select('*').eq('published',true).order('sort_order'),
       sb.from('course_lesson_content').select('*').eq('published',true),
-      sb.from('course_quizzes').select('*').eq('published',true)
+      sb.from('course_quizzes').select('*').eq('published',true), sb.from('course_learning_sources').select('*').eq('verified',true).order('source_order')
     ]);
     const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Delè koneksyon Supabase depase')), 9000));
-    const [courseRes,videoRes,lessonRes,quizRes]=await Promise.race([requests, timeout]);
+    const [courseRes,videoRes,lessonRes,quizRes,sourceRes]=await Promise.race([requests, timeout]);
     state.lessonContent=(!lessonRes?.error && Array.isArray(lessonRes?.data))?lessonRes.data:[];
-    state.quizzes=(!quizRes?.error && Array.isArray(quizRes?.data))?quizRes.data:[];
+    state.quizzes=(!quizRes?.error && Array.isArray(quizRes?.data))?quizRes.data:[]; state.courseSources=(!sourceRes?.error && Array.isArray(sourceRes?.data))?sourceRes.data:[];
     if(!courseRes.error && Array.isArray(courseRes.data)){
       const byCourse=new Map();
       if(!videoRes.error && Array.isArray(videoRes.data)) for(const v of videoRes.data){ if(v && !byCourse.has(v.course_id)) byCourse.set(v.course_id,[]); if(v) byCourse.get(v.course_id).push(v); }
@@ -1431,6 +1431,7 @@ function viewCourse(slug){
         </div>
         <h1 style="font-size:clamp(26px,4vw,40px);font-weight:900;letter-spacing:-1.5px;line-height:1.15;margin-bottom:14px">${esc(title)}</h1>
         <p style="color:var(--soft);font-size:15.5px;line-height:1.7;margin-bottom:22px">${esc(c.desc || (state.lang==='ht'?'Pwogram kou a ap devlope etap pa etap.':state.lang==='en'?'This course is being released step by step.':'Le programme est publié progressivement.'))}</p>
+        ${courseSources.length ? '<div style="background:var(--surf);border:1px solid var(--brd);border-radius:14px;padding:18px;margin-bottom:22px"><h2 style="font-size:17px;font-weight:850;margin-bottom:12px">'+(state.lang==='en'?'Verified full courses and learning paths':'Formations complètes et parcours vérifiés')+'</h2>'+courseSources.map(s=>'<a href="'+esc(s.source_url)+'" target="_blank" rel="noopener noreferrer" style="display:block;padding:12px;border:1px solid var(--brd);border-radius:10px;margin-top:8px;text-decoration:none;color:var(--txt)"><div style="font-weight:800">'+esc(s.title)+'</div><div style="font-size:12px;color:var(--mut);margin-top:5px">'+esc(s.provider)+' · '+esc(s.duration_text||'')+'</div><div style="font-size:12px;color:var(--soft);margin-top:6px;line-height:1.5">'+esc(s.curriculum_summary||'')+'</div><div style="font-size:12px;color:var(--cyan);margin-top:7px">'+(state.lang==='en'?'Open original course ↗':'Ouvrir la formation originale ↗')+'</div></a>').join('')+'</div>' : ''}
         <div style="display:flex;gap:20px;flex-wrap:wrap;font-size:13.5px;color:var(--mut);margin-bottom:28px">
           <span>⭐ <b style="color:var(--txt)">${c.rating}</b></span>
           <span>📚 <b style="color:var(--txt)">${total}</b> leçons</span>
