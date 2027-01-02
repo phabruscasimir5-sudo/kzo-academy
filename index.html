@@ -507,7 +507,7 @@ body{background:var(--bg);color:var(--txt)}
  
 <button id="kzocb" aria-label="Ouvrir l'assistant KZO">💬</button>
 <div id="kzocp" role="dialog" aria-label="Assistant KZO">
-<div class="ch"><div class="av" aria-hidden="true">🤖</div><div class="chbrand"><b>KZO Academy IA</b><small id="kzomodesub">Chwazi asistan ou</small></div><label class="chmode-label" for="kzomode">IA</label><select id="kzomode" class="chmode" aria-label="Chwazi asistan"><option value="kzo">KZO Assistant</option><option value="chatgpt">ChatGPT</option></select><button class="cls" id="kzoclose" aria-label="Fermer">×</button></div>
+<div class="ch"><div class="av" aria-hidden="true">🤖</div><div class="chbrand"><b>KZO Academy IA</b><small id="kzomodesub">Chwazi asistan ou</small></div><label class="chmode-label" for="kzomode">IA</label><select id="kzomode" class="chmode" aria-label="Chwazi asistan"><option value="kzo">KZO Assistant</option><option value="gemini">Gemini</option><option value="chatgpt">ChatGPT</option></select><button class="cls" id="kzoclose" aria-label="Fermer">×</button></div>
 <div class="cbody2" id="kzobody" role="log" aria-live="polite" aria-relevant="additions"><div class="cmsg a">Bonjour 👋 Posez-moi une question sur nos formations !</div></div>
 <div class="chfoot"><input id="kzoinput" maxlength="1200" placeholder="Posez votre question…" aria-label="Votre message"><button id="kzosend" aria-label="Envoyer">➤</button></div>
 </div>
@@ -2074,7 +2074,7 @@ function initParticles(){
     const mode = $('#kzomode') ? $('#kzomode').value : 'kzo';
     const thinking = document.createElement('div');
     thinking.className = 'cmsg a';
-    thinking.textContent = mode === 'chatgpt' ? 'ChatGPT ap reflechi…' : 'KZO Assistant ap reflechi…';
+    thinking.textContent = mode === 'chatgpt' ? 'ChatGPT ap reflechi…' : mode === 'gemini' ? 'Gemini ap reflechi…' : 'KZO Assistant ap reflechi…';
     body.appendChild(thinking);
     body.scrollTop = body.scrollHeight;
     try {
@@ -2093,21 +2093,21 @@ function initParticles(){
         add('a', local);
       } else {
         const { data, error } = await sb.functions.invoke('kzo-assistant', {
-          body: { message: q, language: state.lang, provider: 'chatgpt' }
+          body: { message: q, language: state.lang, provider: mode }
         });
         thinking.remove();
         if(error) throw error;
         if(!data || typeof data.answer !== 'string') throw new Error('Réponse invalide');
         if(data.mode !== 'ai') {
-          add('a', 'ChatGPT pa disponib pou kounye a. Chwazi KZO Assistant pou jwenn èd sou kou yo ak sèvis platfòm nan.');
+          add('a', (mode === 'gemini' ? 'Gemini' : 'ChatGPT') + ' pa aktive pou kounye a. KZO Assistant rete disponib.');
         } else {
           add('a', data.answer);
         }
       }
     } catch(err) {
       thinking.remove();
-      add('a', mode === 'chatgpt'
-        ? 'ChatGPT pa rive konekte. Eseye ankò oswa chwazi KZO Assistant.'
+      add('a', mode !== 'kzo'
+        ? (mode === 'gemini' ? 'Gemini' : 'ChatGPT') + ' pa rive konekte. Eseye ankò oswa chwazi KZO Assistant.'
         : 'KZO Assistant pa disponib pou kounye a. Eseye ankò.');
       console.error('KZO assistant request failed:', err);
     } finally {
