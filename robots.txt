@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin-v2.html
+Sitemap: https://kzo-academy-ht.vercel.app/sitemap.xml
