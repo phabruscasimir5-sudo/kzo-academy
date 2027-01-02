@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050D1F">
-<meta name="description" content="KZO Academy propose des formations pratiques en français, kreyòl et anglais. Apprenez la programmation, le numérique et des compétences professionnelles.">
+<meta name="description" content="KZO Academy propose des formations pratiques en français et en anglais. Apprenez la programmation, le numérique et des compétences professionnelles.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://kzo-academy-ht.vercel.app/">
 <title>KZO Academy — Apprendre • Pratiquer • Réussir</title>
@@ -656,7 +656,7 @@ function initCounters(){
 })();
 function viewSettings(){
   const row = (l,d,c) => '<div class="set-row"><div><b>'+l+'</b><div style="color:var(--mut);font-size:13px">'+d+'</div></div>'+c+'</div>';
-  const langs = [['fr','Français'],['ht','Kreyòl'],['en','English']].map(([c,l]) => '<button class="chip '+(state.lang===c?'on':'')+'" data-lang="'+c+'">'+l+'</button>').join(' ');
+  const langs = [['fr','Français'],['en','English']].map(([c,l]) => '<button class="chip '+(state.lang===c?'on':'')+'" data-lang="'+c+'">'+l+'</button>').join(' ');
   return '<section style="padding-top:56px"><div class="container" style="max-width:720px"><div class="sec-head"><h2>Paramètres</h2><p>Langue, apparence et données personnelles.</p></div><div style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rxl);padding:8px 28px">'
   + row('Langue','Langue de l\'interface',langs)
   + row('Thème','Clair ou sombre','<button class="btn bg bs" data-theme-toggle>'+(state.theme==='dark'?'Passer en clair':'Passer en sombre')+'</button>')
@@ -1384,7 +1384,7 @@ function viewHome(){
 }
  
 function courseLanguagePicker(){
-  const langs=[['fr','Français'],['ht','Kreyòl'],['en','English']];
+  const langs=[['fr','Français'],['en','English']];
   return '<div class="reveal" style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rl);padding:20px 22px;margin:0 0 22px"><div style="font-weight:800;margin-bottom:6px">🌍 Langue de la formation</div><p style="font-size:13px;color:var(--mut);margin:0 0 12px">Chwazi lang ou vle suiv kou yo. Videyo yo ap adapte ak chwa sa a.</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+langs.map(([code,label])=>'<button type="button" class="chip '+(state.courseLang===code?'on':'')+'" data-course-lang="'+code+'">'+label+'</button>').join('')+'</div></div>';
 }
 
@@ -1417,7 +1417,7 @@ function viewCourse(slug){
   const title = c.title[state.lang] || c.title.fr;
   const total = modules.reduce((a,m)=>a+m.lessons.length, 0);
   const p = courseProgress(slug);
-  const langOptions = [['fr','Français'],['ht','Kreyòl'],['en','English']];
+  const langOptions = [['fr','Français'],['en','English']];
   const cert = getCert(slug);
   return `
   <section style="padding-top:56px"><div class="container" style="max-width:1050px">
@@ -1859,7 +1859,7 @@ document.addEventListener('click', async (e) => {
   const clb = e.target.closest('[data-course-lang]');
   if(clb){
     const nextLang=clb.dataset.courseLang;
-    if(['fr','ht','en'].includes(nextLang) && nextLang!==state.courseLang){
+    if(['fr','en'].includes(nextLang) && nextLang!==state.courseLang){
       state.courseLang=nextLang;
       try{localStorage.setItem('kzo_course_lang',nextLang)}catch(x){}
       state.courses=await loadCourses();
@@ -2087,7 +2087,7 @@ function initParticles(){
     { test:/(ia|intelligence|ai|chatgpt)/i, reply:'<b>Introduction à l\'IA</b> (6h, GRATUIT). <a href="#/course/ia-intro-2">Voir →</a>' },
     { test:/(informatique|pc|depannage|ordinateur)/i, reply:'<b>Entretien & Dépannage PC</b> (14h). <a href="#/course/entretien-informatique">Voir →</a>' },
     { test:/(compte|gmail|apple|microsoft)/i, reply:'<b>Créer tous vos comptes</b> (8h). <a href="#/course/creation-comptes">Voir →</a>' },
-    { test:/(language|langue|kreyol|francais|anglais)/i, reply:'Tous nos cours en <b>3 langues</b>: FR 🇫🇷, KR 🇭🇹, EN 🇬🇧.' },
+    { test:/(language|langue|kreyol|francais|anglais)/i, reply:'Les supports de formation sont proposés en <b>français et anglais</b>: FR 🇫🇷, EN 🇬🇧.' },
     { test:/(niveau|débutant|intermédiaire|avancé)/i, reply:'Chaque cours en 3 niveaux: Débutant → Intermédiaire → Avancé.' },
     { test:/(merci|thanks|mèsi)/i, reply:'Avec plaisir ! 🎓 Bonne formation !' },
     { test:/(qui|about|propos)/i, reply:'KZO Academy — plateforme haïtienne, 48 cours, 6 catégories. <a href="#/about">En savoir plus →</a>' },
@@ -2186,7 +2186,7 @@ window.addEventListener('offline', () => {
   const scl = localStorage.getItem('kzo_course_lang');
   const st = localStorage.getItem('kzo_theme_v2');
   if(sl && I18N[sl]) state.lang = sl;
-  if(['fr','ht','en'].includes(scl)) state.courseLang = scl;
+  if(['fr','en'].includes(scl)) state.courseLang = scl; else if(scl==='ht') state.courseLang='fr';
   if(st) state.theme = st; else if(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) state.theme = 'light';
   state.reduceMotion = localStorage.getItem('kzo_motion')==='off' || matchMedia('(prefers-reduced-motion: reduce)').matches;
   applyMotion();
