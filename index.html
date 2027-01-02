@@ -1157,7 +1157,9 @@ async function markDone(slug, idx){
   const lesson=pr.allLessons[idx];
   if(state.user && lesson?.videoId) await syncLessonProgress(course.id,lesson.videoId);
   const p=courseProgress(slug);
-  if(p.percent>=100){
+  if(p.percent>=100 && !course.curriculumComplete){
+    toast(state.lang==='ht'?'Ou fini nivo ki disponib la. Pwochen nivo a poko pibliye.':'You finished the available level. The next level has not been published yet.','ok',5000);
+  } else if(p.percent>=100){
     if(state.user && state.online){
       const cert=await genCertSecure(slug);
       if(cert){ confetti(); toast('🎉 Félicitations ! Sètifika verifyab la pare.','ok',5000); }
@@ -1170,7 +1172,7 @@ async function genCertSecure(slug){
   const existing=state.certificates.find(c=>c.slug===slug);
   if(existing) return existing;
   const c=state.courses.find(x=>x.slug===slug);
-  if(!c || !state.user || !state.online || courseProgress(slug).percent<100) return null;
+  if(!c || !c.curriculumComplete || !state.user || !state.online || courseProgress(slug).percent<100) return null;
   const {data,error}=await sb.rpc('issue_course_certificate',{p_course_id:c.id});
   if(error){ console.warn('Certificate RPC rejected:',error); return null; }
   const row=Array.isArray(data)?data[0]:data;
@@ -1214,7 +1216,7 @@ async function loadCourses(){
       supa=courseRes.data.filter(c=>c&&typeof c==='object').map(c=>{
         const cat=CATS.find(x=>x.id===c.category_id)||CATS[0];
         const stored=groupCourseVideos((byCourse.get(c.id)||[]).filter(v=>v.lang===state.courseLang));
-        return {id:String(c.id),slug:String(c.slug||'').replace(/[^a-z0-9-]/gi,''),cat:CATS.some(x=>x.id===c.category_id)?c.category_id:'info',icon:esc(String(c.icon||cat.icon).slice(0,8)),grad:cat.grad,title:{fr:c.title,ht:c.title_ht||c.title,en:c.title_en||c.title},level:c.level||'beginner',hours:c.hours||10,rating:Number(c.rating)||4.8,students:c.students_count||0,price:Number(c.price)||0,oldPrice:c.old_price?Number(c.old_price):0,badge:c.badge||(Number(c.price)===0?'free':''),desc:c.description||'',modules:stored};
+        return {id:String(c.id),slug:String(c.slug||'').replace(/[^a-z0-9-]/gi,''),cat:CATS.some(x=>x.id===c.category_id)?c.category_id:'info',icon:esc(String(c.icon||cat.icon).slice(0,8)),grad:cat.grad,title:{fr:c.title,ht:c.title_ht||c.title,en:c.title_en||c.title},level:c.level||'beginner',hours:c.hours||10,rating:Number(c.rating)||4.8,students:c.students_count||0,price:Number(c.price)||0,oldPrice:c.old_price?Number(c.old_price):0,badge:c.badge||(Number(c.price)===0?'free':''),desc:c.description||'',modules:stored,curriculumComplete:c.curriculum_complete===true};
       });
     }
   }catch(e){console.warn('Supabase error:',e);}
@@ -1520,7 +1522,7 @@ function viewLearn(slug, lessonIdx){
             ${idx>0 ? '<a href="#/learn/' + c.slug + '/' + (idx-1) + '" class="btn bg">← Précédent</a>' : ''}
             ${idx<all.length-1 && isDone ? '<a href="#/learn/' + c.slug + '/' + (idx+1) + '" class="btn bg">Suivant →</a>' : (idx<all.length-1 ? '<span style="font-size:12px;color:var(--mut);align-self:center">Fini leson sa a pou debloke pwochen an.</span>' : '')}
           </div>
-          ${p.percent>=100 ? '<div style="margin-top:22px;padding:18px;background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(16,185,129,.05));border:1px solid rgba(16,185,129,.3);border-radius:14px;text-align:center"><div style="font-size:38px;margin-bottom:6px">🏆</div><div style="font-weight:800;color:#10B981;font-size:14.5px;margin-bottom:10px">' + t('cert_ready') + '</div><a href="#/certificate/' + c.slug + '" class="btn bgr">' + t('view_cert') + '</a></div>' : ''}
+          ${p.percent>=100 && c.curriculumComplete ? '<div style="margin-top:22px;padding:18px;background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(16,185,129,.05));border:1px solid rgba(16,185,129,.3);border-radius:14px;text-align:center"><div style="font-size:38px;margin-bottom:6px">🏆</div><div style="font-weight:800;color:#10B981;font-size:14.5px;margin-bottom:10px">' + t('cert_ready') + '</div><a href="#/certificate/' + c.slug + '" class="btn bgr">' + t('view_cert') + '</a></div>' : (p.percent>=100 ? '<div style="margin-top:22px;padding:16px;border:1px solid var(--brd2);border-radius:14px;text-align:center;color:var(--mut);font-size:13px">'+(state.lang==='ht'?'Ou fini tout leson ki disponib nan nivo sa a. Pwochen nivo a ap parèt lè li pare.':'You completed all lessons currently available in this level. The next level will appear when it is ready.')+'</div>' : '')}
         </div>
       </div>
       <aside>
