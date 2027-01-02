@@ -2078,32 +2078,31 @@ function initParticles(){
     body.appendChild(thinking);
     body.scrollTop = body.scrollHeight;
     try {
-      {
-        const { data, error } = await sb.functions.invoke('kzo-assistant', {
-        await new Promise(resolve => setTimeout(resolve, 120));
-        thinking.remove();
-        const local = reply(q)
-          .replace(/<a\\s+href=["']([^"']+)["'][^>]*>(.*?)<\\/a>/gi, '$2 ($1)')
-          .replace(/<[^>]*>/g, '')
-          .replace(/&nbsp;/g, ' ')
-          .replace(/&amp;/g, '&')
-          .replace(/&lt;/g, '<')
-          .replace(/&gt;/g, '>')
-          .replace(/&quot;/g, '"')
-          .replace(/&#39;/g, "'");
-        add('a', local);
-      {
-        const { data, error } = await sb.functions.invoke('kzo-assistant', {
-          body: { message: q, language: state.lang, provider: mode, lesson: (() => { const match = location.hash.match(/^#\/learn\/([^/]+)\/?(\d+)?/); if(!match) return null; const slug=decodeURIComponent(match[1]); const course=state.courses.find(x=>x.slug===slug); const lesson=courseProgress(slug).allLessons[Number(match[2]||0)]; return course&&lesson ? {course_slug:slug,course_title:course.title[state.lang]||course.title.fr,lesson_title:lesson.t,module_title:lesson.mod,video_id:lesson.yt||lesson.videoId||'',language:state.courseLang||state.lang} : null; })() }
-        });
-        thinking.remove();
-        if(error) throw error;
-        if(!data || typeof data.answer !== 'string') throw new Error('Réponse invalide');
-        if(!['ai','course-context'].includes(data.mode)) {
-          add('a', data.answer || 'Asistan an pa disponib pou kounye a.');
-        } else {
-          add('a', data.answer);
-        }
+      const lesson = (() => {
+        const match = location.hash.match(/^#\/learn\/([^/]+)\/?(\d+)?/);
+        if(!match) return null;
+        const slug = decodeURIComponent(match[1]);
+        const course = state.courses.find(x => x.slug === slug);
+        const currentLesson = courseProgress(slug).allLessons[Number(match[2] || 0)];
+        return course && currentLesson ? {
+          course_slug: slug,
+          course_title: course.title[state.lang] || course.title.fr,
+          lesson_title: currentLesson.t,
+          module_title: currentLesson.mod,
+          video_id: currentLesson.yt || currentLesson.videoId || '',
+          language: state.courseLang || state.lang
+        } : null;
+      })();
+      const { data, error } = await sb.functions.invoke('kzo-assistant', {
+        body: { message: q, language: state.lang, provider: mode, lesson }
+      });
+      thinking.remove();
+      if(error) throw error;
+      if(!data || typeof data.answer !== 'string') throw new Error('Réponse invalide');
+      if(!['ai','course-context'].includes(data.mode)) {
+        add('a', data.answer || 'Asistan an pa disponib pou kounye a.');
+      } else {
+        add('a', data.answer);
       }
     } catch(err) {
       thinking.remove();
