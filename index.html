@@ -1466,7 +1466,13 @@ function viewLearn(slug, lessonIdx){
   const p = courseProgress(slug);
   const all = p.allLessons;
   if(all.length===0) return '<section><div class="container" style="padding-top:120px;text-align:center"><div style="font-size:68px;margin-bottom:18px">📚</div><h1 style="font-size:22px;font-weight:900">Aucune leçon</h1></div></section>';
-  const idx = Math.max(0, Math.min(lessonIdx || 0, all.length-1));
+  const idx = Math.max(0, Math.min(Number(lessonIdx) || 0, all.length-1));
+  const firstIncomplete = all.findIndex((_, i) => !p.done.includes(i));
+  const canAccess = idx === 0 || all.slice(0, idx).every((_, i) => p.done.includes(i));
+  if(!canAccess){
+    const nextRequired = firstIncomplete < 0 ? 0 : firstIncomplete;
+    return '<section><div class="container" style="padding-top:120px;text-align:center;max-width:680px"><div style="font-size:64px;margin-bottom:18px">🔒</div><h1 style="font-size:24px;font-weight:900;margin-bottom:12px">Leson sa a poko debloke</h1><p style="color:var(--mut);margin-bottom:22px">Ou dwe fini tout leson ki vini anvan yo nan lòd. Kontinye ak premye leson ki poko fini an.</p><a href="#/learn/' + esc(c.slug) + '/' + nextRequired + '" class="btn bp bl">Kontinye leson obligatwa a</a></div></section>';
+  }
   const cur = all[idx];
   const isDone = p.done.includes(idx);
   const cat = CATS.find(x => x.id === c.cat) || CATS[0];
@@ -1491,7 +1497,7 @@ function viewLearn(slug, lessonIdx){
           <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn ${isDone ? 'bgr' : 'bp'}" data-action="mark-done" data-idx="${idx}">${isDone ? '✓ ' + t('completed') : '✓ ' + t('mark_done')}</button>
             ${idx>0 ? '<a href="#/learn/' + c.slug + '/' + (idx-1) + '" class="btn bg">← Précédent</a>' : ''}
-            ${idx<all.length-1 ? '<a href="#/learn/' + c.slug + '/' + (idx+1) + '" class="btn bg">Suivant →</a>' : ''}
+            ${idx<all.length-1 && isDone ? '<a href="#/learn/' + c.slug + '/' + (idx+1) + '" class="btn bg">Suivant →</a>' : (idx<all.length-1 ? '<span style="font-size:12px;color:var(--mut);align-self:center">Fini leson sa a pou debloke pwochen an.</span>' : '')}
           </div>
           ${p.percent>=100 ? '<div style="margin-top:22px;padding:18px;background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(16,185,129,.05));border:1px solid rgba(16,185,129,.3);border-radius:14px;text-align:center"><div style="font-size:38px;margin-bottom:6px">🏆</div><div style="font-weight:800;color:#10B981;font-size:14.5px;margin-bottom:10px">' + t('cert_ready') + '</div><a href="#/certificate/' + c.slug + '" class="btn bgr">' + t('view_cert') + '</a></div>' : ''}
         </div>
