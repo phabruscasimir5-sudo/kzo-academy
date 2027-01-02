@@ -2330,4 +2330,33 @@ window.addEventListener('hashchange', render);
 })();
 </script>
 <!-- ==================== FIN KZO IMAGES + LOGO PATCH ==================== -->
+<script>
+(function(){
+  try {
+    if (location.pathname.toLowerCase().startsWith('/admin')) return;
+    if (navigator.webdriver || /bot|crawler|spider|headless|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent||'')) return;
+    if (typeof sb === 'undefined' || !sb || !sb.from) return;
+    const makeId=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+    const stored=(storage,key)=>{try{let v=storage.getItem(key);if(!v){v=makeId();storage.setItem(key,v)}return v}catch(e){return makeId()}};
+    const visitorId=stored(localStorage,'kzo_analytics_visitor_v1');
+    const sessionId=stored(sessionStorage,'kzo_analytics_session_v1');
+    let lastPath='';
+    function track(){
+      const path=(location.pathname+(location.hash?location.hash.split('?')[0]:'' )).slice(0,500)||'/';
+      if(path===lastPath)return;
+      lastPath=path;
+      let referrerHost=null;
+      try{if(document.referrer){const host=new URL(document.referrer).hostname;if(host&&host!==location.hostname)referrerHost=host.slice(0,253)}}catch(e){}
+      sb.from('site_visits').insert({visitor_id:visitorId,session_id:sessionId,path,referrer_host:referrerHost})
+        .then(({error})=>{if(error)console.warn('[KZO analytics] Vizit la pa anrejistre:',error.message)});
+    }
+    track();
+    window.addEventListener('hashchange',track);
+    window.addEventListener('popstate',track);
+    const push=history.pushState,replace=history.replaceState;
+    history.pushState=function(){const result=push.apply(this,arguments);setTimeout(track,0);return result};
+    history.replaceState=function(){const result=replace.apply(this,arguments);setTimeout(track,0);return result};
+  } catch(e) { console.warn('[KZO analytics] Tracker pa aktive:',e); }
+})();
+</script>
 </body>
