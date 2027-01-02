@@ -1429,7 +1429,7 @@ function viewCourse(slug){
                 <div style="font-weight:800;font-size:14.5px">${esc(m.t)}</div>
                 <span style="font-size:10px;padding:4px 9px;border-radius:6px;background:rgba(37,99,235,.15);color:var(--cyan);font-weight:700;text-transform:uppercase">${t(m.lvl)}</span>
               </div>
-              ${m.ls.map((l, li) => '<div style="display:flex;gap:9px;padding:6px 0;font-size:13px;color:var(--soft);align-items:center"><span style="color:var(--cyan)">▶</span><span>' + esc(l.t) + '</span><span style="margin-left:auto;color:var(--mut);font-size:11.5px">' + (l.d ? Math.round(l.d/60) + ' min' : '—') + '</span>' + platBadge(l.p) + '</div>').join('')}
+              ${m.ls.map((l, li) => '<a class="course-lesson-link" href="#/learn/' + c.slug + '/' + (modules.slice(0,mi).reduce((a,x)=>a+x.ls.length,0)+li) + '" style="display:flex;gap:9px;padding:8px 10px;margin:2px -10px;border-radius:9px;font-size:13px;color:var(--soft);align-items:center;text-decoration:none;transition:background .2s"><span style="color:var(--cyan)">▶</span><span>' + esc(l.t) + '</span><span style="margin-left:auto;color:var(--mut);font-size:11.5px">' + (l.d ? Math.round(l.d/60) + ' min' : '—') + '</span></a>').join('')}
             </div>
           `).join('')}
         </div>
@@ -1451,7 +1451,7 @@ function viewCourse(slug){
       </aside>
     </div>
   </div></section>
-  <style>@media(max-width:900px){.cdg{grid-template-columns:1fr!important}}</style>`;
+  <style>.course-lesson-link:hover{background:rgba(37,99,235,.12);color:var(--txt)!important}@media(max-width:900px){.cdg{grid-template-columns:1fr!important}}</style>`;
 }
  
 function viewLearn(slug, lessonIdx){
@@ -1479,11 +1479,11 @@ function viewLearn(slug, lessonIdx){
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
             <span style="background:var(--surf);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700">${cat.icon} ${cat.name[state.lang]}</span>
             <span style="background:rgba(37,99,235,.15);color:var(--cyan);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700">${t(cur.lvl)}</span>
-            ${platBadge(cur.p || 'youtube')}
+            
           </div>
           <h1>${esc(cur.t)}</h1>
           <p style="margin-top:6px;color:var(--mut);font-size:13px">${esc(cur.mod)} · Leçon ${idx+1}/${all.length} · ${cur.d ? Math.round(cur.d/60) + ' min' : 'Durée non indiquée'}</p>
-          ${platAttrib(cur.p || 'youtube')}
+          
           <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn ${isDone ? 'bgr' : 'bp'}" data-action="mark-done" data-idx="${idx}">${isDone ? '✓ ' + t('completed') : '✓ ' + t('mark_done')}</button>
             ${idx>0 ? '<a href="#/learn/' + c.slug + '/' + (idx-1) + '" class="btn bg">← Précédent</a>' : ''}
@@ -1690,7 +1690,7 @@ async function submitPayment(courseId, methodId, txnId, file, comment){
   } catch(e){ return {ok:false, error:e.message}; }
 }
  
-function viewAbout(){ return '<section style="padding-top:80px"><div class="container" style="max-width:900px"><div class="sec-head reveal"><div class="eyebrow">ℹ️ À propos</div><h2>À propos de KZO Academy</h2><p>Nous formons la nouvelle génération de talents digitaux.</p></div><div style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rxl);padding:40px"><p style="font-size:15px;color:var(--soft);line-height:1.8;margin-bottom:18px">KZO Academy propose des formations pratiques en informatique, programmation, photographie, montage vidéo, e-commerce et trading.</p><p style="font-size:15px;color:var(--soft);line-height:1.8;margin-bottom:18px">Nos cours sont disponibles en 3 langues — français, créole haïtien et anglais — et sont organisés en 3 niveaux : débutant, intermédiaire et avancé.</p><p style="font-size:15px;color:var(--soft);line-height:1.8">Chaque cours délivre un certificat vérifiable à la fin. Nous nous appuyons sur des ressources éducatives gratuites (YouTube, Khan Academy, freeCodeCamp, TED-Ed) pour offrir une formation de qualité accessible à tous.</p></div></div></section>'; }
+function viewAbout(){ return '<section style="padding-top:80px"><div class="container" style="max-width:900px"><div class="sec-head reveal"><div class="eyebrow">ℹ️ À propos</div><h2>À propos de KZO Academy</h2><p>Nous formons la nouvelle génération de talents digitaux.</p></div><div style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rxl);padding:40px"><p style="font-size:15px;color:var(--soft);line-height:1.8;margin-bottom:18px">KZO Academy propose des formations pratiques en informatique, programmation, photographie, montage vidéo, e-commerce et trading.</p><p style="font-size:15px;color:var(--soft);line-height:1.8;margin-bottom:18px">Nos cours sont disponibles en 3 langues — français, créole haïtien et anglais — et sont organisés en 3 niveaux : débutant, intermédiaire et avancé.</p><p style="font-size:15px;color:var(--soft);line-height:1.8">Chaque cours délivre un certificat vérifiable à la fin. Nos formations regroupent des leçons pratiques et des exercices guidés pour vous aider à progresser à votre rythme.</p></div></div></section>'; }
  
 function viewContact(){ return '<section style="padding-top:100px;text-align:center"><div class="container"><h1 style="font-size:28px;margin-bottom:12px">Kontakte KZO Academy</h1><p style="color:var(--mut);margin-bottom:20px">Sèvi ak fòm kontak la pou voye demann ou an.</p><a class="btn bp" href="contact.html">Louvri fòm kontak la</a></div></section>'; }
  
