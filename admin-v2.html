@@ -183,7 +183,7 @@ a{color:#9dbbff;text-decoration:none}a:hover{text-decoration:underline}
 </div></section>
 <section id="app" class="layout hide">
 <aside class="side"><div class="logo">KZO <span>CONTROL</span></div><nav class="nav" id="nav">
-<button data-page="dashboard" class="active">📊 Dashboard</button><button data-page="students">👥 Elèv yo</button><button data-page="courses">📚 Kou yo</button><button data-page="videos">🎬 Videyo pa lang</button><button data-page="payments">💳 Peman ak prèv</button><button data-page="publishers">💰 Revni piblikatè</button><button data-page="access">🎓 Aksè gratis</button><button data-page="visitors">📈 Estatistik vizitè</button><button data-page="notifications" class="notify-bell" id="notificationNav">🔔 Notifikasyon</button>
+<button data-page="dashboard" class="active">📊 Dashboard</button><button data-page="students">👥 Elèv yo</button><button data-page="courses">📚 Kou yo</button><button data-page="videos">🎬 Videyo pa lang</button><button data-page="payments">💳 Peman ak prèv</button><button data-page="assignments">📝 Egzèsis ak travay</button><button data-page="messages">✉️ Mesaj sipò</button><button data-page="publishers">💰 Revni piblikatè</button><button data-page="access">🎓 Aksè gratis</button><button data-page="visitors">📈 Estatistik vizitè</button><button data-page="notifications" class="notify-bell" id="notificationNav">🔔 Notifikasyon</button>
 </nav><div class="sidebottom"><button id="refresh" class="gray">↻ Rafrechi</button><button id="logout" class="red">Dekonekte</button></div></aside>
 <main class="main"><header class="top"><div><h1 id="heading">Dashboard</h1><div class="muted" id="adminEmail"></div></div><div class="topactions"><button id="enableNotifications" class="gray">🔔 Aktive alèt</button><button id="installApp" class="gray hide">⬇ Enstale Admin</button><span class="status approved">Administratè verifye</span></div></header><div id="content"></div></main>
 </section><div id="toastArea" aria-live="polite" aria-atomic="false"></div>
@@ -195,7 +195,7 @@ const REDIRECT=location.origin+'/admin-v2.html';
 const $=id=>document.getElementById(id);
 const sb=window.supabase?.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
 let user=null,profile=null,page='dashboard',realtimeChannel=null,installPrompt=null,swRegistration=null,adminEvents=[];
-let cache={students:[],courses:[],videos:[],payments:[],earnings:[],enrollments:[],progress:[],notifications:[],analytics:null};
+let cache={students:[],courses:[],videos:[],payments:[],earnings:[],enrollments:[],progress:[],notifications:[],assignments:[],submissions:[],messages:[],analytics:null};
 function err(e){return e?.message||String(e||'Erè enkoni')}
 function showError(s){$('loginError').textContent=s}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -224,6 +224,8 @@ async function startRealtime(){
  .on('postgres_changes',{event:'INSERT',schema:'public',table:'profiles'},payload=>{const p=payload.new||{};if(p.role==='student')pushEvent('Nouvo elèv enskri',(p.full_name||'Yon nouvo elèv')+' · '+(p.email||'Email pa disponib'),'signup')})
  .on('postgres_changes',{event:'INSERT',schema:'public',table:'payments'},payload=>{const p=payload.new||{};pushEvent('Nouvo prèv peman','Montan '+money(p.amount)+' · '+(p.method||'Metòd pa presize'),'payment')})
  .on('postgres_changes',{event:'INSERT',schema:'public',table:'enrollments'},payload=>{const e=payload.new||{};const student=cache.students.find(s=>s.id===e.user_id);const course=cache.courses.find(k=>k.id===e.course_id);pushEvent('Nouvo enskripsyon nan kou',(student?.full_name||student?.email||'Yon elèv')+' · '+(course?.title||'Yon kou'),'enrollment')})
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'contact_messages'},payload=>{const m=payload.new||{};pushEvent('Nouvo mesaj sipò',(m.name||'Vizitè')+' · '+(m.subject||'Demann'),'support')})
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'submissions'},payload=>{const s=payload.new||{};pushEvent('Nouvo travay elèv','Yon elèv soumèt yon travay.','assignment')})
  .subscribe(status=>{if(status==='SUBSCRIBED')console.info('KZO Admin realtime active')});
 }
 async function enableBrowserNotifications(){
@@ -250,9 +252,12 @@ async function refreshData(){
   load('instructor_earnings','id,payment_id,course_id,instructor_id,gross_amount,share_percent,amount_owed,payout_status,payout_reference,paid_at,paid_by,created_at'),
   load('enrollments','id,user_id,course_id,enrolled_at','enrolled_at'),
   load('lesson_progress','user_id,course_id,video_id,completed_at','completed_at'),
-  load('notifications','id,user_id,title,body,type,read_at,created_at')
+  load('notifications','id,user_id,title,body,type,read_at,created_at'),
+  load('assignments','id,course_id,title,description,due_at,published,created_at'),
+  load('submissions','id,assignment_id,user_id,file_url,comment,status,score,feedback,submitted_at,graded_at,graded_by','submitted_at'),
+  load('contact_messages','id,name,email,subject,message,created_at')
  ]);
- [cache.students,cache.courses,cache.videos,cache.payments,cache.earnings,cache.enrollments,cache.progress,cache.notifications]=results;
+ [cache.students,cache.courses,cache.videos,cache.payments,cache.earnings,cache.enrollments,cache.progress,cache.notifications,cache.assignments,cache.submissions,cache.messages]=results;
  const unread=cache.notifications.filter(n=>!n.read_at).length;const nav=$('notificationNav');if(nav){if(unread)nav.dataset.count=String(unread);else nav.removeAttribute('data-count')}
 }
 function renderVisitorAnalytics(data){
@@ -265,12 +270,22 @@ function renderVisitorAnalytics(data){
 }
 function table(headers,rows){const prepared=rows.map(row=>{let i=0;return row.replace(/<td(\s[^>]*)?>([\s\S]*?)<\/td>/g,(cell,attrs='',body)=>{const label=headers[i++]||'';return '<td'+attrs+' data-label="'+safe(label)+'">'+body+'</td>'})});return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(prepared.length?prepared.join(''):'<tr><td colspan="'+headers.length+'" class="empty">Pa gen done pou montre.</td></tr>')+'</tbody></table></div>'}
 async function render(){
- $('heading').textContent=({dashboard:'Dashboard',students:'Jesyon elèv',courses:'Jesyon kou',videos:'Videyo pa lang',payments:'Peman ak prèv',publishers:'Revni piblikatè',access:'Bay aksè gratis',visitors:'Estatistik vizitè'})[page];
+ $('heading').textContent=({dashboard:'Dashboard',students:'Jesyon elèv',courses:'Jesyon kou',videos:'Videyo pa lang',payments:'Peman ak prèv',assignments:'Egzèsis ak travay',messages:'Mesaj sipò',publishers:'Revni piblikatè',access:'Bay aksè gratis',visitors:'Estatistik vizitè'})[page];
  $('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
  $('content').innerHTML='<div class="notice">Ap chaje done yo...</div>';
  try{await refreshData();if(page==='dashboard'||page==='visitors'){const {data,error}=await sb.rpc('admin_site_analytics',{p_days:30});if(error)throw error;cache.analytics=data||{}}}catch(e){notice('Nou pa kapab li done yo: '+err(e));return}
  const c=$('content');
- if(page==='notifications'){renderNotifications();return}else if(page==='visitors'){c.innerHTML=renderVisitorAnalytics(cache.analytics);return}else if(page==='dashboard'){
+ if(page==='notifications'){renderNotifications();return}else if(page==='visitors'){c.innerHTML=renderVisitorAnalytics(cache.analytics);return}else if(page==='assignments'){
+ const courseOptions=cache.courses.map(k=>'<option value="'+k.id+'">'+safe(k.title)+'</option>').join('');
+ c.innerHTML='<div class="box"><h2>Pibliye yon travay oswa egzèsis</h2><p class="muted">Travay la ap parèt sèlman pou elèv ki enskri nan kou a.</p><div class="field"><label>KOU</label><select id="assignmentCourse" class="search"><option value="">Chwazi kou</option>'+courseOptions+'</select></div><div class="field"><label>TIT</label><input id="assignmentTitle" class="search" maxlength="160" placeholder="Egzanp: Kreye premye paj HTML ou"></div><div class="field"><label>ENSTRIKSYON</label><textarea id="assignmentDescription" class="search" rows="4" maxlength="4000" placeholder="Eksplike travay elèv la dwe fè..."></textarea></div><div class="field"><label>DAT LIMIT (OPSIONÈL)</label><input id="assignmentDue" class="search" type="datetime-local"></div><button id="createAssignment" class="primary">Pibliye travay la</button><div id="assignmentMsg" class="muted" style="margin-top:10px"></div></div>'+
+ '<div class="box"><h2>Travay pibliye</h2>'+table(['Travay','Kou','Dat limit','Soumèt'],cache.assignments.map(a=>'<tr><td>'+safe(a.title)+'</td><td>'+safe(cache.courses.find(k=>k.id===a.course_id)?.title||'Kou')+'</td><td>'+date(a.due_at)+'</td><td>'+cache.submissions.filter(s=>s.assignment_id===a.id).length+'</td></tr>'))+'</div>'+
+ '<div class="box"><h2>Travay elèv yo</h2>'+table(['Elèv','Travay','Repons','Lyen','Nòt','Estati','Aksyon'],cache.submissions.map(s=>{const person=cache.students.find(x=>x.id===s.user_id),a=cache.assignments.find(x=>x.id===s.assignment_id);return '<tr><td>'+safe(person?.full_name||person?.email||'Elèv')+'</td><td>'+safe(a?.title||'Travay')+'</td><td>'+safe(s.comment).slice(0,220)+'</td><td>'+(s.file_url?'<a target="_blank" rel="noopener" href="'+safe(s.file_url)+'">Louvri</a>':'—')+'</td><td>'+(s.score===null?'—':s.score+'/100')+'</td><td>'+safe(s.status)+'</td><td>'+(s.status==='pending'?'<button class="small green" data-grade-submission="'+s.id+'">Korije</button><button class="small red" data-refuse-submission="'+s.id+'">Refize</button>':'—')+'</td></tr>'}))+'</div>';
+ $('createAssignment').onclick=async()=>{const courseId=$('assignmentCourse').value,title=$('assignmentTitle').value.trim(),description=$('assignmentDescription').value.trim(),due=$('assignmentDue').value,msg=$('assignmentMsg'),b=$('createAssignment');if(!courseId||title.length<3){msg.textContent='Chwazi yon kou epi antre yon tit.';return}b.disabled=true;msg.textContent='Ap pibliye...';const {error}=await sb.from('assignments').insert({course_id:courseId,title,description,due_at:due?new Date(due).toISOString():null,published:true});if(error){msg.textContent='Erè: '+err(error);b.disabled=false;return}await render()};
+ c.querySelectorAll('[data-grade-submission]').forEach(b=>b.onclick=async()=>{const score=Number(prompt('Mete nòt la ant 0 ak 100:'));if(!Number.isInteger(score)||score<0||score>100){alert('Nòt la dwe yon nonb antye ant 0 ak 100.');return}const feedback=prompt('Remak pou elèv la:')||'';b.disabled=true;const {error}=await sb.from('submissions').update({status:'validated',score,feedback,graded_at:new Date().toISOString(),graded_by:user.id}).eq('id',b.dataset.gradeSubmission);if(error){alert('Pa kapab sove koreksyon an: '+err(error));b.disabled=false;return}await render()});
+ c.querySelectorAll('[data-refuse-submission]').forEach(b=>b.onclick=async()=>{const feedback=prompt('Eksplike poukisa ou refize travay la:');if(feedback===null)return;b.disabled=true;const {error}=await sb.from('submissions').update({status:'refused',feedback,graded_at:new Date().toISOString(),graded_by:user.id}).eq('id',b.dataset.refuseSubmission);if(error){alert('Pa kapab refize travay la: '+err(error));b.disabled=false;return}await render()});
+ }else if(page==='messages'){
+ c.innerHTML='<div class="box"><h2>Mesaj ki soti nan fòm kontak la</h2><p class="muted">Nouvo demann elèv ak vizitè yo.</p>'+table(['Dat','Non','Email','Sijè','Mesaj','Reponn'],cache.messages.map(m=>'<tr><td>'+date(m.created_at)+'</td><td>'+safe(m.name)+'</td><td>'+safe(m.email)+'</td><td>'+safe(m.subject)+'</td><td style="white-space:pre-wrap">'+safe(m.message)+'</td><td><a class="small" href="mailto:'+encodeURIComponent(m.email)+'?subject='+encodeURIComponent('Re: '+m.subject)+'">Reponn</a></td></tr>'))+'</div>';
+ }else if(page==='dashboard'){
  const pending=cache.payments.filter(x=>x.status==='pending').length;
  c.innerHTML='<div class="cards">'+[['Elèv',cache.students.filter(x=>x.role==='student').length],['Kou',cache.courses.length],['Enskripsyon',cache.enrollments.length],['Peman an atant',pending],['Vizitè jodi a',cache.analytics?.totals?.visitors_today||0],['Vizitè 30 jou',cache.analytics?.totals?.visitors_30d||0]].map(x=>'<div class="card"><div class="label">'+x[0]+'</div><div class="metric">'+Number(x[1]||0).toLocaleString('fr-FR')+'</div></div>').join('')+'</div><a class="analytics-link" href="#" id="openVisitorStats">📈 Gade tout estatistik vizitè yo</a><div class="box"><h2>Dènye peman</h2>'+table(['Dat','Transaction','Montan','Estati'],cache.payments.slice(0,8).map(p=>'<tr><td>'+date(p.created_at)+'</td><td>'+safe(p.transaction_id)+'</td><td>'+money(p.amount)+'</td><td><span class="status '+safe(p.status)+'">'+safe(p.status)+'</span></td></tr>'))+'</div>';
  $('openVisitorStats').onclick=e=>{e.preventDefault();page='visitors';render()};
