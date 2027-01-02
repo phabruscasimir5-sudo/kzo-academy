@@ -1695,7 +1695,7 @@ function viewAbout(){ return '<section style="padding-top:80px"><div class="cont
 function viewContact(){ return '<section style="padding-top:100px;text-align:center"><div class="container"><h1 style="font-size:28px;margin-bottom:12px">Kontakte KZO Academy</h1><p style="color:var(--mut);margin-bottom:20px">Sèvi ak fòm kontak la pou voye demann ou an.</p><a class="btn bp" href="contact.html">Louvri fòm kontak la</a></div></section>'; }
  
 function viewLogin(){
-  return '<section style="padding-top:80px;min-height:70vh"><div class="container" style="max-width:440px"><div style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rxl);padding:38px"><div style="text-align:center;margin-bottom:24px"><h1 style="font-size:24px;font-weight:900">Connexion</h1></div><button id="gbtn" class="btn bg bb bl" style="background:#fff;color:#333;border-color:#dadce0;margin-bottom:14px;font-weight:700">Continuer avec Google</button><div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;color:var(--dim);font-size:12px"><div style="flex:1;height:1px;background:var(--brd)"></div> OU <div style="flex:1;height:1px;background:var(--brd)"></div></div><form id="loginform"><div style="margin-bottom:14px"><label style="display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">Email</label><input type="email" id="lem" required style="width:100%;padding:13px 15px;border-radius:10px;background:var(--bg2);border:1px solid var(--brd);color:var(--txt);outline:none;font-size:14.5px"></div><div style="margin-bottom:20px"><label style="display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">Mot de passe</label><input type="password" id="lpw" required style="width:100%;padding:13px 15px;border-radius:10px;background:var(--bg2);border:1px solid var(--brd);color:var(--txt);outline:none;font-size:14.5px"></div><button type="submit" id="lbtn" class="btn bp bb bl">Se connecter</button></form><p style="text-align:center;margin-top:16px;color:var(--mut);font-size:13.5px">Pas de compte ? <a href="#/register" style="color:var(--cyan);font-weight:800">S\'inscrire</a></p></div></div></section>';
+  return '<section style="padding-top:80px;min-height:70vh"><div class="container" style="max-width:440px"><div style="background:var(--surf);border:1px solid var(--brd);border-radius:var(--rxl);padding:38px"><div style="text-align:center;margin-bottom:24px"><h1 style="font-size:24px;font-weight:900">Connexion</h1></div><button id="gbtn" class="btn bg bb bl" style="background:#fff;color:#333;border-color:#dadce0;margin-bottom:14px;font-weight:700">Continuer avec Google</button><div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;color:var(--dim);font-size:12px"><div style="flex:1;height:1px;background:var(--brd)"></div> OU <div style="flex:1;height:1px;background:var(--brd)"></div></div><form id="loginform"><div style="margin-bottom:14px"><label style="display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">Email</label><input type="email" id="lem" required style="width:100%;padding:13px 15px;border-radius:10px;background:var(--bg2);border:1px solid var(--brd);color:var(--txt);outline:none;font-size:14.5px"></div><div style="margin-bottom:20px"><label style="display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px">Mot de passe</label><input type="password" id="lpw" required style="width:100%;padding:13px 15px;border-radius:10px;background:var(--bg2);border:1px solid var(--brd);color:var(--txt);outline:none;font-size:14.5px"></div><button type="submit" id="lbtn" class="btn bp bb bl">Se connecter</button></form><button type="button" id="resendConfirmBtn" class="btn bg bb" style="margin-top:12px;font-size:12.5px">Renvoyer l’email de confirmation</button><p style="text-align:center;margin-top:16px;color:var(--mut);font-size:13.5px">Pas de compte ? <a href="#/register" style="color:var(--cyan);font-weight:800">S\'inscrire</a></p></div></div></section>';
 }
  
 function viewRegister(){
@@ -1817,6 +1817,21 @@ document.addEventListener('click', async (e) => {
     if(a==='export-data'){ exportMyData(); return; }
     if(a==='clear-local'){ if(confirm('Effacer les données enregistrées sur cet appareil ?')){ clearLocalUserData(); toast('Données locales effacées','ok'); render(); } return; }
     if(a==='toggle-motion'){ state.reduceMotion = !state.reduceMotion; try{ localStorage.setItem('kzo_motion', state.reduceMotion?'off':'on'); }catch(x){} applyMotion(); render(); return; }
+  }
+  if(e.target.closest('#resendConfirmBtn')){
+    e.preventDefault();
+    const email = $('#lem').value.trim();
+    const btn = e.target.closest('#resendConfirmBtn');
+    if(!email){ toast('Entrez votre email avant de renvoyer la confirmation.', 'err'); return; }
+    btn.disabled = true; btn.textContent = 'Envoi…';
+    try {
+      const { error } = await sb.auth.resend({ type:'signup', email, options:{ emailRedirectTo:'https://kzo-academy-ht.vercel.app/' } });
+      if(error) throw error;
+      toast('Email de confirmation renvoyé. Vérifiez aussi vos courriers indésirables.', 'ok', 7000);
+    } catch(error) {
+      toast('Impossible de renvoyer l’email: ' + (error?.message || 'Erreur inconnue'), 'err', 7000);
+    } finally { btn.disabled = false; btn.textContent = 'Renvoyer l’email de confirmation'; }
+    return;
   }
   if(e.target.closest('#gbtn')){
     e.preventDefault();
