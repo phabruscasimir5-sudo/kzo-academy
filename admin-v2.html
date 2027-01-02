@@ -59,6 +59,16 @@ tbody tr:hover{background:#182944}tr:last-child td{border:0}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
 .notice{padding:14px 16px;border:1px solid #35557f;background:#132844;border-radius:13px;color:#d2e3ff;margin:12px 0}
 .empty{padding:30px;text-align:center;color:var(--muted)}
+.analytics-bars{height:190px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:7px;align-items:end;padding:12px 4px 0;border-bottom:1px solid var(--line)}
+.analytics-day{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}
+.analytics-bar{width:min(100%,22px);min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#79cbe6,#4b86ff);box-shadow:0 0 14px #4b86ff25}
+.analytics-day small{font-size:9px;color:var(--muted);white-space:nowrap}
+.analytics-legend{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:11px;margin-top:12px}
+.analytics-dot{width:8px;height:8px;border-radius:50%;background:#4b86ff}
+.analytics-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.analytics-panels .box{margin-top:14px}
+.analytics-link{display:inline-flex;margin-top:12px;padding:9px 12px;border-radius:10px;border:1px solid #38527b;color:#cfe1ff;background:#14243b;font-weight:750;font-size:12px}
+@media(max-width:560px){.analytics-bars{gap:3px;height:150px}.analytics-day small{font-size:8px}.analytics-panels{grid-template-columns:1fr}}
 .topactions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.topactions button{font-size:11px;padding:9px 12px}
 .notify-bell{position:relative}.notify-bell[data-count]:after{content:attr(data-count);position:absolute;right:-5px;top:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#e45b70;color:#fff;font-size:10px;display:grid;place-items:center}
 #toastArea{position:fixed;right:16px;bottom:16px;z-index:1000;display:grid;gap:9px;width:min(370px,calc(100vw - 28px));pointer-events:none}
@@ -173,7 +183,7 @@ a{color:#9dbbff;text-decoration:none}a:hover{text-decoration:underline}
 </div></section>
 <section id="app" class="layout hide">
 <aside class="side"><div class="logo">KZO <span>CONTROL</span></div><nav class="nav" id="nav">
-<button data-page="dashboard" class="active">📊 Dashboard</button><button data-page="students">👥 Elèv yo</button><button data-page="courses">📚 Kou yo</button><button data-page="videos">🎬 Videyo pa lang</button><button data-page="payments">💳 Peman ak prèv</button><button data-page="access">🎓 Aksè gratis</button><button data-page="notifications" class="notify-bell" id="notificationNav">🔔 Notifikasyon</button>
+<button data-page="dashboard" class="active">📊 Dashboard</button><button data-page="students">👥 Elèv yo</button><button data-page="courses">📚 Kou yo</button><button data-page="videos">🎬 Videyo pa lang</button><button data-page="payments">💳 Peman ak prèv</button><button data-page="access">🎓 Aksè gratis</button><button data-page="visitors">📈 Estatistik vizitè</button><button data-page="notifications" class="notify-bell" id="notificationNav">🔔 Notifikasyon</button>
 </nav><div class="sidebottom"><button id="refresh" class="gray">↻ Rafrechi</button><button id="logout" class="red">Dekonekte</button></div></aside>
 <main class="main"><header class="top"><div><h1 id="heading">Dashboard</h1><div class="muted" id="adminEmail"></div></div><div class="topactions"><button id="enableNotifications" class="gray">🔔 Aktive alèt</button><button id="installApp" class="gray hide">⬇ Enstale Admin</button><span class="status approved">Administratè verifye</span></div></header><div id="content"></div></main>
 </section><div id="toastArea" aria-live="polite" aria-atomic="false"></div>
@@ -185,7 +195,7 @@ const REDIRECT=location.origin+'/admin-v2.html';
 const $=id=>document.getElementById(id);
 const sb=window.supabase?.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
 let user=null,profile=null,page='dashboard',realtimeChannel=null,installPrompt=null,swRegistration=null,adminEvents=[];
-let cache={students:[],courses:[],videos:[],payments:[],enrollments:[],progress:[],notifications:[]};
+let cache={students:[],courses:[],videos:[],payments:[],enrollments:[],progress:[],notifications:[],analytics:null};
 function err(e){return e?.message||String(e||'Erè enkoni')}
 function showError(s){$('loginError').textContent=s}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -244,16 +254,25 @@ async function refreshData(){
  [cache.students,cache.courses,cache.videos,cache.payments,cache.enrollments,cache.progress,cache.notifications]=results;
  const unread=cache.notifications.filter(n=>!n.read_at).length;const nav=$('notificationNav');if(nav){if(unread)nav.dataset.count=String(unread);else nav.removeAttribute('data-count')}
 }
+function renderVisitorAnalytics(data){
+ const a=data||{},t=a.totals||{},daily=a.daily||[],pages=a.top_pages||[],sources=a.referrers||[];
+ const max=Math.max(1,...daily.map(x=>Number(x.visitors||0)));
+ const bars=daily.map(x=>'<div class="analytics-day" title="'+safe(x.day)+': '+Number(x.visitors||0)+' vizitè, '+Number(x.views||0)+' vizit"><div class="analytics-bar" style="height:'+Math.max(3,Math.round(Number(x.visitors||0)/max*100))+'%"></div><small>'+new Date(x.day+'T12:00:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})+'</small></div>').join('');
+ const pageRows=pages.map(x=>'<tr><td>'+safe(x.path)+'</td><td>'+Number(x.views||0)+'</td><td>'+Number(x.visitors||0)+'</td></tr>');
+ const sourceRows=sources.map(x=>'<tr><td>'+safe(x.source)+'</td><td>'+Number(x.visits||0)+'</td></tr>');
+ return '<div class="cards">'+[['Vizitè jodi a',t.visitors_today],['Vizitè 7 jou',t.visitors_7d],['Vizitè 30 jou',t.visitors_30d],['Vizitè total',t.visitors_all],['Vizit paj jodi a',t.pageviews_today],['Vizit paj total',t.pageviews_all],['Sesyon aktif 5 min',t.active_sessions_5m]].map(x=>'<div class="card"><div class="label">'+x[0]+'</div><div class="metric">'+Number(x[1]||0).toLocaleString('fr-FR')+'</div></div>').join('')+'</div><div class="box"><h2>Vizitè pa jou, 30 dènye jou</h2><div class="analytics-bars">'+bars+'</div><div class="analytics-legend"><span class="analytics-dot"></span> Vizitè inik pa jou</div><p class="muted" style="font-size:11px;margin:9px 0 0">Yon vizitè konte yon sèl fwa pa peryòd, menm si li vizite plizyè paj.</p></div><div class="analytics-panels"><div class="box"><h2>Paj moun vizite plis</h2>'+table(['Paj','Vizit','Vizitè'],pageRows)+'</div><div class="box"><h2>Kote vizit yo soti</h2>'+table(['Sous','Vizit'],sourceRows)+'</div></div>';
+}
 function table(headers,rows){const prepared=rows.map(row=>{let i=0;return row.replace(/<td(\s[^>]*)?>([\s\S]*?)<\/td>/g,(cell,attrs='',body)=>{const label=headers[i++]||'';return '<td'+attrs+' data-label="'+safe(label)+'">'+body+'</td>'})});return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(prepared.length?prepared.join(''):'<tr><td colspan="'+headers.length+'" class="empty">Pa gen done pou montre.</td></tr>')+'</tbody></table></div>'}
 async function render(){
- $('heading').textContent=({dashboard:'Dashboard',students:'Jesyon elèv',courses:'Jesyon kou',videos:'Videyo pa lang',payments:'Peman ak prèv',access:'Bay aksè gratis'})[page];
+ $('heading').textContent=({dashboard:'Dashboard',students:'Jesyon elèv',courses:'Jesyon kou',videos:'Videyo pa lang',payments:'Peman ak prèv',access:'Bay aksè gratis',visitors:'Estatistik vizitè'})[page];
  $('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
  $('content').innerHTML='<div class="notice">Ap chaje done yo...</div>';
- try{await refreshData()}catch(e){notice('Nou pa kapab li done yo: '+err(e));return}
+ try{await refreshData();if(page==='dashboard'||page==='visitors'){const {data,error}=await sb.rpc('admin_site_analytics',{p_days:30});if(error)throw error;cache.analytics=data||{}}}catch(e){notice('Nou pa kapab li done yo: '+err(e));return}
  const c=$('content');
- if(page==='notifications'){renderNotifications();return}else if(page==='dashboard'){
+ if(page==='notifications'){renderNotifications();return}else if(page==='visitors'){c.innerHTML=renderVisitorAnalytics(cache.analytics);return}else if(page==='dashboard'){
  const pending=cache.payments.filter(x=>x.status==='pending').length;
- c.innerHTML='<div class="cards">'+[['Elèv',cache.students.filter(x=>x.role==='student').length],['Kou',cache.courses.length],['Enskripsyon',cache.enrollments.length],['Peman an atant',pending]].map(x=>'<div class="card"><div class="label">'+x[0]+'</div><div class="metric">'+x[1]+'</div></div>').join('')+'</div><div class="box"><h2>Dènye peman</h2>'+table(['Dat','Transaction','Montan','Estati'],cache.payments.slice(0,8).map(p=>'<tr><td>'+date(p.created_at)+'</td><td>'+safe(p.transaction_id)+'</td><td>'+money(p.amount)+'</td><td><span class="status '+safe(p.status)+'">'+safe(p.status)+'</span></td></tr>'))+'</div>';
+ c.innerHTML='<div class="cards">'+[['Elèv',cache.students.filter(x=>x.role==='student').length],['Kou',cache.courses.length],['Enskripsyon',cache.enrollments.length],['Peman an atant',pending],['Vizitè jodi a',cache.analytics?.totals?.visitors_today||0],['Vizitè 30 jou',cache.analytics?.totals?.visitors_30d||0]].map(x=>'<div class="card"><div class="label">'+x[0]+'</div><div class="metric">'+Number(x[1]||0).toLocaleString('fr-FR')+'</div></div>').join('')+'</div><a class="analytics-link" href="#" id="openVisitorStats">📈 Gade tout estatistik vizitè yo</a><div class="box"><h2>Dènye peman</h2>'+table(['Dat','Transaction','Montan','Estati'],cache.payments.slice(0,8).map(p=>'<tr><td>'+date(p.created_at)+'</td><td>'+safe(p.transaction_id)+'</td><td>'+money(p.amount)+'</td><td><span class="status '+safe(p.status)+'">'+safe(p.status)+'</span></td></tr>'))+'</div>';
+ $('openVisitorStats').onclick=e=>{e.preventDefault();page='visitors';render()};
  }else if(page==='students'){
  c.innerHTML='<div class="box"><div class="row"><input id="studentSearch" class="search" placeholder="Chèche non oswa email elèv..."><span class="muted">'+cache.students.length+' kont total</span></div><div id="studentTable" style="margin-top:14px"></div></div>';
  const draw=()=>{const q=$('studentSearch').value.toLowerCase();const rows=cache.students.filter(s=>s.role==='student'&&((s.full_name||'').toLowerCase().includes(q)||(s.email||'').toLowerCase().includes(q))).map(s=>'<tr><td>'+safe(s.full_name||'San non')+'</td><td>'+safe(s.email)+'</td><td>'+safe(s.plan)+'</td><td>'+date(s.created_at)+'</td><td>'+cache.enrollments.filter(e=>e.user_id===s.id).length+'</td></tr>');$('studentTable').innerHTML=table(['Elèv','Email','Plan','Kreye','Kou'],rows)};$('studentSearch').addEventListener('input',draw);draw();
