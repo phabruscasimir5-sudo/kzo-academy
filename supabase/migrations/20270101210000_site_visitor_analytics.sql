@@ -33,7 +33,6 @@ create or replace function public.admin_site_analytics(p_days integer default 30
 returns jsonb
 language plpgsql
 stable
-security definer
 set search_path = ''
 as $$
 declare
