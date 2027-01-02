@@ -1415,6 +1415,7 @@ function viewCourse(slug){
   const cat = CATS.find(x => x.id === c.cat) || CATS[0];
   const enrolled = state.favorites.includes(c.id);
   const title = c.title[state.lang] || c.title.fr;
+  const courseSources = state.courseSources.filter(s=>s.course_id===c.id && s.lang===state.courseLang);
   const total = modules.reduce((a,m)=>a+m.lessons.length, 0);
   const p = courseProgress(slug);
   const langOptions = [['fr','Français'],['en','English']];
